@@ -1,0 +1,55 @@
+226:     };
+227: }
+228: export class USPSTracker {
+229:     timeoutMs;
+230:     #trawl;
+231:     #fetcher;
+232:     #recorder;
+233:     constructor(options = {}) {
+234:         if (options.timeoutMs !== undefined && (!Number.isFinite(options.timeoutMs) || options.timeoutMs <= 0)) {
+235:             throw new TypeError('USPS timeout must be positive');
+236:         }
+237:         this.timeoutMs = options.timeoutMs ?? DEFAULT_TIMEOUT_MS;
+238:         this.#trawl = options.trawl ?? null;
+239:         this.#fetcher = options.fetcher;
+240:         this.#recorder = options.recorder ?? NOOP_RECORDER;
+241:     }
+242:     async fetch(trackingNumber, context = {}) {
+243:         const number = normalizeUSPSNumber(trackingNumber);
+244:         // Akamai refuses every non-browser client, so a direct attempt only burns
+245:         // time. There is one step, and it is the browser.
+246:         const trawl = this.#trawl;
+247:         if (!trawl) {
+248:             throw new ChallengeError('USPS', 'USPS challenged direct tracking; configure FLARESOLVERR_URL for browser fallback');
+249:         }
+250:         const result = await runSteps({
+251:             // Without a caller's budget the lookup leaves the service its own time and
+252:             // the request the allowance to bring the answer back.
+253:             carrier: 'usps', budgetMs: context.budgetMs ?? this.timeoutMs + TRAWL_TRANSPORT_ALLOWANCE_MS, signal: context.signal,
+254:             recorder: this.#recorder,
+255:         }, [
+256:             { id: 'trawl', run: ({ remainingMs, signal }) => this.#trawlResult(trawl, number, Math.max(1, Math.floor(Math.min(this.timeoutMs, remainingMs))), signal) },
+257:             { id: 'trawl', recovers: error => error instanceof ChallengeError && RECOVERABLE_PAGES.has(error.reason ?? ''),
+258:                 run: ({ remainingMs, signal }) => this.#trawlResult(trawl, number, Math.max(1, Math.floor(Math.min(this.timeoutMs, remainingMs))), signal) },
+259:         ]);
+260:         // A typed routing barcode opens with the recipient's ZIP code. The package
+261:         // identifier after it is the number USPS tracks, so consumers can keep that.
+262:         return cleanUSPSNumber(trackingNumber) !== number ? { ...result, canonical_tracking_number: number } : result;
+263:     }
+264:     /** Read the browser's rendered page without replaying its session. An
+265:      * unresolved challenge remains an error so universal fallback can run. */
+266:     async #trawlResult(trawl, number, timeoutMs, signal) {
+267:         const page = await trawl.scrape({
+268:             url: uspsTrackingUrl(number),
+269:             skipHttp: true,
+270:             maxTier: 3,
+271:             maxTimeout: timeoutMs,
+272:             // The verification page can become idle before it reloads into tracking.
+273:             contentWaitForSelector: '#trackingNum',
+274:         }, {
+275:             provider: 'TRAWL while fetching USPS',
+276:             timeoutMs,
+277:             maxBytes: MAX_BYTES,
+278:             fetcher: this.#fetcher,
+279:             signal,
+280:         });

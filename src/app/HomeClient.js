@@ -439,6 +439,7 @@ export default function Home({ latestGuides }) {
   const [carrierQuery, setCarrierQuery] = useState("");
   const [carrierOptions, setCarrierOptions] = useState([]);
   const [selectedCarrier, setSelectedCarrier] = useState(null);
+  const [carrierFields, setCarrierFields] = useState({});
   const [carrierSearchLoading, setCarrierSearchLoading] =
     useState(false);
 
@@ -446,7 +447,7 @@ export default function Home({ latestGuides }) {
   useEffect(() => {
     const query = carrierQuery.trim();
 
-    if (!needsCarrierSelection || query.length < 2) {
+    if (query.length < 2) {
       setCarrierOptions([]);
       setCarrierSearchLoading(false);
       return;
@@ -485,8 +486,7 @@ export default function Home({ latestGuides }) {
       clearTimeout(timeoutId);
       controller.abort();
     };
-  }, [carrierQuery, needsCarrierSelection]);
-
+ }, [carrierQuery]);
   const shipmentStatus = trackingResult
     ? getStatus(trackingResult)
     : null;
@@ -546,18 +546,21 @@ const handleTrack = async (carrierId = null) => {
   setLoading(true);
 
   try {
+    console.log("TRACKING MODE:", carrierId ? "MANUAL" : "AUTOMATIC");
+console.log("CARRIER ID SENT:", carrierId);
     const response = await fetch("/api/track", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify({
-        trackingNumber: cleanTrackingNumber,
-        ...(carrierId ? { carrier: carrierId } : {}),
-        ...(currentAnalyticsRequestId
-          ? { analyticsRequestId: currentAnalyticsRequestId }
-          : {}),
-      }),
+    body: JSON.stringify({
+  trackingNumber: cleanTrackingNumber,
+  ...(carrierId ? { carrier: carrierId } : {}),
+  ...(carrierId ? { carrierFields } : {}),
+  ...(currentAnalyticsRequestId
+    ? { analyticsRequestId: currentAnalyticsRequestId }
+    : {}),
+}),
     });
 
     const result = await response.json().catch(() => null);
@@ -606,14 +609,21 @@ const handleTrack = async (carrierId = null) => {
   setSelectedCarrier(null);
   setCarrierQuery("");
   setCarrierOptions([]);
+  setCarrierFields({});
 };
 
-  const handleSelectCarrier = (carrier) => {
-    setSelectedCarrier(carrier);
-    setCarrierQuery(carrier.name);
-    setCarrierOptions([]);
-    setError("");
-  };
+const handleSelectCarrier = (carrier) => {
+  console.log("COURIER SELECTED:", {
+    id: carrier.id,
+    name: carrier.name,
+  });
+
+  setSelectedCarrier(carrier);
+  setCarrierQuery(carrier.name);
+  setCarrierOptions([]);
+  setCarrierFields({});
+  setError("");
+};
 
   
   return (
@@ -801,7 +811,7 @@ const handleTrack = async (carrierId = null) => {
             </label>
 
            
-<div className="grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
+<div>
   <input
     id="tracking-number"
     type="text"
@@ -811,62 +821,17 @@ const handleTrack = async (carrierId = null) => {
     }
     onKeyDown={(event) => {
       if (event.key === "Enter" && !loading) {
-        handleTrack();
+        handleTrack(selectedCarrier?.id || null);
       }
     }}
     placeholder="Enter tracking number"
     autoComplete="off"
     maxLength={100}
-    className="min-w-0 rounded-2xl border border-[#E8DED3] bg-[#FFFCF8] px-4 py-4 text-base text-[#211D1A] outline-none transition placeholder:text-[#A69A90] hover:border-[#D8C5B6] focus:border-[#7A1717] focus:ring-4 focus:ring-[#7A1717]/10"
+    className="w-full min-w-0 rounded-2xl border border-[#E8DED3] bg-[#FFFCF8] px-4 py-4 text-base text-[#211D1A] outline-none transition placeholder:text-[#A69A90] hover:border-[#D8C5B6] focus:border-[#7A1717] focus:ring-4 focus:ring-[#7A1717]/10"
   />
-
-  <button
-    type="button"
-    onClick={() => handleTrack()}
-    disabled={loading}
-    className="flex items-center justify-center gap-2 whitespace-nowrap rounded-2xl bg-[#7A1717] px-7 py-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(122,23,23,0.16)] transition hover:-translate-y-0.5 hover:bg-[#5F1010] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
-  >
-    {loading ? "Checking..." : "Track Shipment"}
-    {!loading && <span aria-hidden="true">→</span>}
-  </button>
 </div>
-
-
-            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#82766D]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="text-[#7A1717]">✓</span>
-                Automatic courier detection
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="text-[#7A1717]">✓</span>
-                Manual courier selection
-              </span>
-            </div>
-
-            {/* ERROR */}
-            {error && (
-              <div
-                role="alert"
-                className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-5"
-              >
-                <div className="flex items-start gap-3">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-100 font-bold text-red-700">
-                    !
-                  </span>
-                  <div>
-                    <h3 className="font-bold text-red-900">
-                      Tracking information unavailable
-                    </h3>
-                    <p className="mt-1 text-sm leading-6 text-red-800">
-                      {error}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* MANUAL COURIER SELECTION */}
-            {needsCarrierSelection && !trackingResult && (
+ {/* MANUAL COURIER SELECTION */}
+            {!trackingResult && (
               <div className="mt-7 rounded-2xl border border-[#E8D9CD] bg-[#FFFCF8] p-5 sm:p-6">
                 <div className="flex items-start gap-3">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F7EAE5] text-[#7A1717]">
@@ -888,13 +853,14 @@ const handleTrack = async (carrierId = null) => {
                   </div>
 
                   <div>
-                    <h3 className="font-bold">
-                      Let's find your courier
-                    </h3>
-                    <p className="mt-1 text-sm leading-6 text-[#82766D]">
-                      Automatic detection wasn't successful.
-                      Search and select your courier below.
-                    </p>
+                  
+<h3 className="font-bold">
+  Select your courier
+</h3>
+<p className="mt-1 text-sm leading-6 text-[#82766D]">
+  Enter your courier name below to continue tracking your shipment.
+</p>
+
                   </div>
                 </div>
 
@@ -970,6 +936,56 @@ const handleTrack = async (carrierId = null) => {
                         </p>
                       </div>
 
+                    {(selectedCarrier.requirements || [])
+                      .filter(
+                        (requirement) =>
+                          requirement.required !== false
+                      )
+                      .map((requirement) => (
+                        <div
+                          key={requirement.field}
+                          className="mt-4"
+                        >
+                          <label
+                            htmlFor={`carrier-field-${requirement.field}`}
+                            className="mb-2 block text-sm font-bold text-[#342C27]"
+                          >
+                            {requirement.label || requirement.field}
+                          </label>
+
+                          <input
+                            id={`carrier-field-${requirement.field}`}
+                            type={requirement.type || "text"}
+                            value={
+                              carrierFields[requirement.field] || ""
+                            }
+                            onChange={(event) =>
+                              setCarrierFields((previous) => ({
+                                ...previous,
+                                [requirement.field]: event.target.value,
+                              }))
+                            }
+                            placeholder={
+                              requirement.label || requirement.field
+                            }
+                            maxLength={requirement.maxLength || undefined}
+                            pattern={requirement.pattern || undefined}
+                            inputMode={requirement.inputMode || "text"}
+                            autoComplete={
+                              requirement.autoComplete || "off"
+                            }
+                            className="w-full rounded-xl border border-[#E8DED3] bg-white px-4 py-3.5 outline-none transition placeholder:text-[#A69A90] focus:border-[#7A1717] focus:ring-4 focus:ring-[#7A1717]/10"
+                          />
+
+                          {requirement.help && (
+                            <p className="mt-2 text-xs leading-5 text-[#82766D]">
+                              {requirement.help}
+                            </p>
+                          )}
+                        </div>
+                      ))}
+
+
                       <button
                         type="button"
                         onClick={() => {
@@ -983,20 +999,57 @@ const handleTrack = async (carrierId = null) => {
                       </button>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleTrack(selectedCarrier.id)}
-                      disabled={loading}
-                      className="mt-4 w-full rounded-xl bg-[#7A1717] px-5 py-3.5 font-bold text-white transition hover:bg-[#5F1010] disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      {loading
-                        ? "Checking shipment..."
-                        : `Track with ${selectedCarrier.name}`}
-                    </button>
+                
                   </div>
                 )}
               </div>
             )}
+
+{!trackingResult && (
+  <button
+    type="button"
+    onClick={() => handleTrack(selectedCarrier?.id || null)}
+    disabled={loading}
+    className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#7A1717] px-7 py-4 text-sm font-bold text-white shadow-[0_8px_20px_rgba(122,23,23,0.16)] transition hover:-translate-y-0.5 hover:bg-[#5F1010] hover:shadow-lg disabled:cursor-not-allowed disabled:opacity-60"
+  >
+    {loading ? "Checking..." : "Track Shipment"}
+    {!loading && <span aria-hidden="true">→</span>}
+  </button>
+)}
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-[#82766D]">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-[#7A1717]">✓</span>
+                Automatic courier detection
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="text-[#7A1717]">✓</span>
+                Manual courier selection
+              </span>
+            </div>
+
+            {/* ERROR */}
+            {error && (
+              <div
+                role="alert"
+                className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-5"
+              >
+                <div className="flex items-start gap-3">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-100 font-bold text-red-700">
+                    !
+                  </span>
+                  <div>
+                    <h3 className="font-bold text-red-900">
+                      Tracking information unavailable
+                    </h3>
+                    <p className="mt-1 text-sm leading-6 text-red-800">
+                      {error}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+           
 
             {/* TRACKING RESULTS */}
             {trackingResult && (

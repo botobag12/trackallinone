@@ -2,21 +2,58 @@
 import { SELECTABLE_CARRIERS } from "universal-parcel-scraper";
 
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import { getAdminUser } from "@/lib/supabase/admin-auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Get all couriers and their availability.
-export async function GET() {
-  try {
-    const admin = await getAdminUser();
+// Website courier IDs mapped to native scraper IDs.
+const CARRIER_MAP = {
+  tcs: "tcs-pakistan",
+  leopards: "leopards-courier",
+  blueex: "blueex",
+  mp: "m-and-p",
+  "pakistan-post": "pakistan-post",
+  trax: "slgtrax",
 
-    if (!admin) {
-      return Response.json(
-        { success: false, message: "Unauthorized." },
-        { status: 401 }
-      );
+  usps: "usps",
+  fedex: "fedex",
+  ups: "ups",
+
+  dhl: "dhl",
+  aramex: "aramex",
+  "sf-express": "sf-express",
+
+  "royal-mail": "royal-mail",
+  evri: "evri",
+  dpd: "dpd-uk",
+  "canada-post": "canada-post",
+  "australia-post": "australia-post",
+  "japan-post": "japan-post",
+  "india-post": "india-post",
+  "poste-italiane": "poste-italiane",
+  correos: "correos-spain",
+};
+
+const REVERSE_CARRIER_MAP = Object.fromEntries(
+  Object.entries(CARRIER_MAP).map(([websiteId, scraperId]) => [
+    scraperId,
+    websiteId,
+  ])
+);
+
+export async function GET(request) {
+  try {
+    const { searchParams } = new URL(request.url);
+
+    const query = (searchParams.get("q") || "")
+      .trim()
+      .toLowerCase();
+
+    if (!query) {
+      return Response.json({
+        success: true,
+        carriers: [],
+      });
     }
 
     const { data: settings, error } = await supabaseAdmin
@@ -28,99 +65,66 @@ export async function GET() {
     }
 
     const settingsMap = new Map(
-      settings.map((item) => [item.courier_id, item.enabled])
+      (settings || []).map((item) => [
+        item.courier_id,
+        item.enabled,
+      ])
     );
 
-    const couriers = SELECTABLE_CARRIERS.map((carrier) => ({
-      id: carrier.id,
-      name: carrier.name,
-      enabled: settingsMap.get(carrier.id) ?? true,
-    }));
-
-    return Response.json({
-      success: true,
-      couriers,
-    });
-  } catch (error) {
-    console.error("Courier loading error:", error.message);
-
-    return Response.json(
-      { success: false, message: "Unable to load couriers." },
-      { status: 500 }
-    );
-  }
-}
-
-// Enable or disable a courier.
-export async function PATCH(request) {
-  try {
-    const admin = await getAdminUser();
-
-    if (!admin) {
-      return Response.json(
-        { success: false, message: "Unauthorized." },
-        { status: 401 }
-      );
-    }
-
-    const body = await request.json();
-
-    const courierId =
-      typeof body.courierId === "string"
-        ? body.courierId.trim()
-        : "";
-
-    const enabled = body.enabled;
-
-    if (
-      !courierId ||
-      typeof enabled !== "boolean"
-    ) {
-      return Response.json(
-        { success: false, message: "Invalid courier settings." },
-        { status: 400 }
-      );
-    }
-
-    const courierExists = SELECTABLE_CARRIERS.some(
-      (carrier) => carrier.id === courierId
-    );
-
-    if (!courierExists) {
-      return Response.json(
-        { success: false, message: "Courier not found." },
-        { status: 404 }
-      );
-    }
-
-    const { error } = await supabaseAdmin
-      .from("courier_settings")
-      .upsert(
-        {
-          courier_id: courierId,
-          enabled,
-          updated_at: new Date().toISOString(),
-        },
-        {
-          onConflict: "courier_id",
+    const carriers = SELECTABLE_CARRIERS
+      .filter((carrier) => {
+        if (carrier.capabilities?.selectable !== true) {
+          return false;
         }
-      );
 
-    if (error) {
-      throw error;
-    }
+        const websiteId = REVERSE_CARRIER_MAP[carrier.id];
+
+        // Featured website couriers respect their admin settings.
+        // Other catalog carriers are enabled by default.
+        if (
+          websiteId &&
+          settingsMap.get(websiteId) === false
+        ) {
+          return false;
+        }
+
+        const searchableText = [
+          carrier.id,
+          carrier.name,
+          ...(carrier.aliases || []),
+          ...(carrier.countries || []),
+        ]
+          .join(" ")
+          .toLowerCase();
+
+        return searchableText.includes(query);
+      })
+      .slice(0, 30)
+      .map((carrier) => ({
+        id: carrier.id,
+        name: carrier.name,
+        aliases: carrier.aliases || [],
+        countries: carrier.countries || [],
+        trackingMode:
+          carrier.capabilities?.tracking?.mode || "unknown",
+        requirements:
+          carrier.capabilities?.tracking?.requirements || [],
+      }));
 
     return Response.json({
       success: true,
-      message: "Courier setting updated.",
-      courierId,
-      enabled,
+      carriers,
     });
   } catch (error) {
-    console.error("Courier update error:", error.message);
+    console.error("Carrier search error:", {
+      message: error?.message,
+    });
 
     return Response.json(
-      { success: false, message: "Unable to update courier setting." },
+      {
+        success: false,
+        message: "Unable to load carriers.",
+      },
       { status: 500 }
     );
   }
