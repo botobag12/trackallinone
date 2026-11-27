@@ -1,12 +1,79 @@
+
 "use client";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import couriers from "../../data/couriers";
 import styles from "./guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
-import Image from "next/image";
 
+const guideTopics = [
+  {
+    number: "01",
+    icon: "⌕",
+    title: "Shipment tracking",
+    description:
+      "Learn where to enter your tracking number, how to follow shipment progress, and what to check when tracking information is unavailable.",
+    tags: ["Tracking instructions", "Tracking numbers"],
+  },
+  {
+    number: "02",
+    icon: "↗",
+    title: "Tracking statuses explained",
+    description:
+      "Understand common shipment updates, including accepted, in transit, out for delivery, delivered, and exception statuses.",
+    tags: ["Status meanings", "Delivery progress"],
+  },
+  {
+    number: "03",
+    icon: "⚑",
+    title: "Delivery problems and solutions",
+    description:
+      "Explore guidance for delayed shipments, missing updates, unsuccessful delivery attempts, and other common tracking problems.",
+    tags: ["Troubleshooting", "Delivery issues"],
+  },
+  {
+    number: "04",
+    icon: "¤",
+    title: "Shipping charges and pricing",
+    description:
+      "Find information about the factors that can affect shipping costs, such as parcel weight, dimensions, destination, and service type.",
+    tags: ["Shipping costs", "Service options"],
+  },
+  {
+    number: "05",
+    icon: "▣",
+    title: "Courier services and coverage",
+    description:
+      "Explore courier profiles and learn about the services, destinations, and delivery options described in each courier's guide.",
+    tags: ["Courier services", "Destinations"],
+  },
+  {
+    number: "06",
+    icon: "⌘",
+    title: "Business and API integrations",
+    description:
+      "Explore integration guidance for businesses that want to connect shipping operations, manage tracking information, or work with courier APIs.",
+    tags: ["Business tools", "API guidance"],
+  },
+  {
+    number: "07",
+    icon: "◷",
+    title: "Service updates and notices",
+    description:
+      "Check courier-specific guide pages for published service notices, operational information, and updates where available.",
+    tags: ["Service notices", "Updates"],
+  },
+  {
+    number: "08",
+    icon: "?",
+    title: "Frequently asked questions",
+    description:
+      "Find answers to common questions about tracking numbers, shipment progress, delivery information, and courier services.",
+    tags: ["Quick answers", "Helpful information"],
+  },
+];
 
 function getInitials(name) {
   return name
@@ -35,42 +102,117 @@ export default function GuidesExplorer() {
   }, [search]);
 
   return (
-    <div className={styles.page}>
-      <Breadcrumbs
-  items={[
-    { label: "Guides", href: "/guides" },
-  ]}
-/>
-      <section className={styles.hero}>
-        <div className={styles.heroContent}>
-          <span className={styles.eyebrow}>
-            TRACKALLINONE RESOURCE CENTRE
-          </span>
+    <div className={`${styles.page} ${styles.guidesLanding}`}>
+      <Breadcrumbs items={[{ label: "Guides", href: "/guides" }]} />
 
-          <h1>
-            Courier Guides
-            <br />
-            <span>Information for Every Courier</span>
-          </h1>
+     
+<header className={styles.guidesHero}>
+  <div className={styles.guidesHeroMain}>
+    <span className={styles.landingEyebrow}>
+      TRACKALLINONE RESOURCE CENTRE
+    </span>
 
-          <p className={styles.heroText}>
-            Choose your courier to explore relevant tracking instructions,
-            delivery information, and helpful articles specific to that service.
-          </p>
+    <h1>
+      Everything you need to know about courier services.
+    </h1>
 
-          <form
-            className={styles.searchBox}
-            onSubmit={(event) => event.preventDefault()}
-            role="search"
-          >
-            <span className={styles.searchIcon} aria-hidden="true">
-              ⌕
+    <p>
+      Explore practical courier information, shipment tracking
+      instructions, delivery statuses, common problems, shipping
+      information, and business integration guides.
+    </p>
+
+   <button
+  type="button"
+  className={styles.heroBrowseButton}
+  onClick={() => {
+    document.getElementById("courier-directory")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }}
+>
+  Find your courier <span aria-hidden="true">↓</span>
+</button>
+  </div>
+
+  <div className={styles.guidesHeroPanel}>
+    <span className={styles.heroPanelEyebrow}>
+      INSIDE OUR GUIDES
+    </span>
+
+    <h2>Explore useful courier information</h2>
+
+    <div className={styles.heroFeatureList}>
+      <div>
+        <span>01</span>
+        <p>Shipment tracking instructions</p>
+      </div>
+      <div>
+        <span>02</span>
+        <p>Tracking statuses and delivery stages</p>
+      </div>
+      <div>
+        <span>03</span>
+        <p>Common problems and solutions</p>
+      </div>
+      <div>
+        <span>04</span>
+        <p>Shipping information and integrations</p>
+      </div>
+    </div>
+  </div>
+
+  <div className={styles.heroBottom}>
+    <div>
+      <span className={styles.heroBottomIcon}>⌕</span>
+      <div>
+        <strong>Find a courier</strong>
+        <small>Browse courier profiles</small>
+      </div>
+    </div>
+
+    <div>
+      <span className={styles.heroBottomIcon}>▤</span>
+      <div>
+        <strong>Learn and understand</strong>
+        <small>Explore detailed guides</small>
+      </div>
+    </div>
+
+    <div>
+      <span className={styles.heroBottomIcon}>↗</span>
+      <div>
+        <strong>Track a shipment</strong>
+        <small>Check available tracking updates</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+      <div className={styles.landingLayout}>
+        <aside
+  className={styles.courierSidebar}
+  id="courier-directory"
+>
+          <div className={styles.sidebarHeading}>
+            <div>
+              <span className={styles.landingEyebrow}>FIND A COURIER</span>
+              <h2>Browse couriers</h2>
+            </div>
+
+            <span className={styles.sidebarCount}>
+              {filteredCouriers.length}
             </span>
+          </div>
 
+          <div className={styles.sidebarSearch}>
+            <span aria-hidden="true">⌕</span>
             <input
               type="search"
-              aria-label="Search couriers"
-              placeholder="Search by courier name or country..."
+              aria-label="Search couriers by name or country"
+              placeholder="Search couriers..."
               value={search}
               onChange={(event) => setSearch(event.target.value)}
             />
@@ -78,126 +220,125 @@ export default function GuidesExplorer() {
             {search && (
               <button
                 type="button"
-                className={styles.clearButton}
                 onClick={() => setSearch("")}
+                aria-label="Clear courier search"
               >
-                Clear
+                ×
               </button>
             )}
-          </form>
-
-          <div className={styles.heroNote}>
-            <span aria-hidden="true">✓</span> Courier-specific information
-            <span aria-hidden="true">✓</span> Official resources where relevant
-          </div>
-        </div>
-
-        <div className={styles.heroDecoration} aria-hidden="true">
-          <div className={styles.orbit}>
-            <div className={styles.packageIcon}>📦</div>
-            <div className={styles.orbitDot}>↗</div>
-            <div className={styles.orbitLabel}>TRACK • LEARN • DELIVER</div>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.content}>
-        <div className={styles.sectionHeading}>
-          <div>
-            <span className={styles.sectionEyebrow}>
-              BROWSE BY COURIER
-            </span>
-            <h2>Choose your courier</h2>
-            <p>
-              Each courier has its own services, tracking process, and delivery
-              information. Select one to explore its guides.
-            </p>
           </div>
 
-          <span className={styles.resultCount}>
-            {filteredCouriers.length}{" "}
-            {filteredCouriers.length === 1 ? "courier" : "couriers"}
-          </span>
-        </div>
-
-        {filteredCouriers.length > 0 ? (
-          <div className={styles.grid}>
-            {filteredCouriers.map((courier, index) => (
-              <article className={`${styles.card} group`} key={courier.id}>
-                
-<div className={styles.cardVisual}>
-  <Image
-    src={`/images/couriers/${courier.id}.webp`}
-    alt={`${courier.name} courier delivery illustration`}
-    fill
-    sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 280px"
-    className="object-contain p-3 transition-transform duration-300 group-hover:scale-105"
-  />
-
-  
-</div>
-
-
-                <div className={styles.cardBody}>
-                  <div className={styles.cardMeta}>
-                    <span className={styles.categoryTag}>
-                      {courier.country}
+          <div className={styles.courierList}>
+            {filteredCouriers.length > 0 ? (
+              filteredCouriers.map((courier) => (
+                <Link
+                  href={`/guides/${courier.id}`}
+                  className={styles.courierListItem}
+                  key={courier.id}
+                >
+                  <span className={styles.courierAvatar}>
+                    <span className={styles.courierInitials}>
+                      {getInitials(courier.name)}
                     </span>
-                  </div>
 
-                  <h3>{courier.name}</h3>
+                    <Image
+                      src={`/images/couriers/${courier.id}.webp`}
+                      alt=""
+                      fill
+                      sizes="48px"
+                      className={styles.courierAvatarImage}
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </span>
 
-                  <p className={styles.excerpt}>
-                    Explore tracking guidance and information relevant to{" "}
-                    {courier.name}.
-                  </p>
+                  <span className={styles.courierListText}>
+                    <strong>{courier.name}</strong>
+                    <small>{courier.country}</small>
+                  </span>
 
-                  <Link
-                    href={`/guides/${courier.id}`}
-                    className={styles.readLink}
-                    aria-label={`Explore ${courier.name} guides`}
-                  >
-                    Explore guides <span aria-hidden="true">→</span>
-                  </Link>
+                  <span className={styles.courierListArrow} aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              ))
+            ) : (
+              <div className={styles.sidebarEmpty}>
+                <strong>No couriers found</strong>
+                <p>Try another courier name or country.</p>
+                <button type="button" onClick={() => setSearch("")}>
+                  Show all couriers
+                </button>
+              </div>
+            )}
+          </div>
+
+          <p className={styles.sidebarNote}>
+            Select a courier to open its dedicated guide.
+          </p>
+        </aside>
+
+        <main className={styles.landingMain}>
+          <section className={styles.topicsIntro}>
+            <span className={styles.landingEyebrow}>EXPLORE OUR RESOURCES</span>
+            <h2>What can you learn from our courier guides?</h2>
+            <p>
+              Each courier guide brings together relevant information for
+              that service. Available details vary by courier and are
+              presented on the individual guide pages.
+            </p>
+          </section>
+
+          <div className={styles.topicGrid}>
+            {guideTopics.map((topic) => (
+              <article className={styles.topicCard} key={topic.number}>
+                <div className={styles.topicCardTop}>
+                  <span className={styles.topicIcon} aria-hidden="true">
+                    {topic.icon}
+                  </span>
+                  <span className={styles.topicNumber}>{topic.number}</span>
+                </div>
+
+                <h3>{topic.title}</h3>
+                <p>{topic.description}</p>
+
+                <div className={styles.topicTags}>
+                  {topic.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
                 </div>
               </article>
             ))}
           </div>
-        ) : (
-          <div className={styles.emptyState}>
-            <span className={styles.emptyIcon}>⌕</span>
-            <h3>No couriers found</h3>
+
+          <section className={styles.landingCallout}>
+            <div>
+              <span className={styles.landingEyebrow}>NEED TO TRACK A PARCEL?</span>
+              <h2>Go straight to shipment tracking.</h2>
+              <p>
+                Enter your tracking number on TrackAllInOne to check for
+                available shipment updates.
+              </p>
+            </div>
+
+            <Link href="/" className={styles.landingCta}>
+              Track a parcel <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+
+          <section className={styles.directoryNote}>
+            <h2>Looking for a courier profile?</h2>
             <p>
-              Check the spelling or try searching by a different country.
+              Visit our courier directory to explore company profiles and
+              available courier information.
             </p>
-
-            <button
-              type="button"
-              className={styles.resetButton}
-              onClick={() => setSearch("")}
-            >
-              Show all couriers
-            </button>
-          </div>
-        )}
-      </section>
-
-      <section className={styles.helpBanner}>
-        <div>
-          <span className={styles.sectionEyebrow}>
-            READY TO TRACK?
-          </span>
-          <h2>Continue to your courier's tracking service.</h2>
-          <p>
-            Use TrackAllInOne to find your courier and continue to its
-            tracking website.
-          </p>
-        </div>
-
-        <Link href="/couriers" className={styles.ctaButton}>
-          Track a parcel <span aria-hidden="true">→</span>
-        </Link>
-      </section>
+            <Link href="/couriers">
+              Browse courier directory <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }

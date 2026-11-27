@@ -9,69 +9,133 @@ import Header from "@/components/Header";
 import styles from "../../guides/guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
-export function generateStaticParams() {
-  return couriers.map((courier) => ({
-    slug: courier.id,
-  }));
-}
+// ==========================================
+// GROQ: COURIER PROFILE
+// ==========================================
 
-export async function generateMetadata({ params }) {
-  const { slug } = await params;
+const COURIER_PROFILE_QUERY = `*[
+  _type == "courierProfile" &&
+  courierId == $courierId
+][0] {
+  companyName,
+  shortDescription,
+  foundedYear,
+  foundingLocation,
+  headquarters,
+  countryOfOrigin,
+  companyType,
+  parentCompany,
 
-  const courier = couriers.find((item) => item.id === slug);
+  "companyOverview": companyOverview[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "url": asset->url
+    }
+  },
 
-  if (!courier) {
-    return {
-      title: "Courier Not Found | TrackAllInOne",
-      description:
-        "The requested courier tracking page could not be found.",
-    };
-  }
+  "companyHistory": companyHistory[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "url": asset->url
+    }
+  },
 
-  const title = `${courier.name} Tracking | TrackAllInOne`;
+  "coverageOverview": coverageOverview[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "url": asset->url
+    }
+  },
 
-  const description =
-    `Learn about ${courier.name} tracking, find your shipment number, ` +
-    "and use the TrackAllInOne homepage tracking tool where supported.";
+  operatingCountries[] {
+    country,
+    coverageType,
+    details
+  },
 
-  const canonicalUrl =
-    `https://www.trackallinone.com/couriers/${courier.id}`;
+  "officeNetworkOverview": officeNetworkOverview[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "url": asset->url
+    }
+  },
 
-  return {
-    title,
+  officeCount,
+  officeCountDescription,
+  officeCountVerifiedAt,
+
+  officeLocations[] {
+    country,
+    region,
+    city,
+    officeCount,
+    details
+  },
+
+  "servicesOverview": servicesOverview[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "url": asset->url
+    }
+  },
+
+  services[] {
+    name,
     description,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    robots: {
-      index: true,
-      follow: true,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      siteName: "TrackAllInOne",
-      type: "website",
-      images: [
-        {
-          url: "/TRACK.png",
-          width: 1200,
-          height: 630,
-          alt: `${courier.name} Tracking - TrackAllInOne`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/TRACK.png"],
-    },
-  };
-}
+    serviceType
+  },
 
-// Fetch the latest three published articles for this courier.
+  "logisticsNetwork": logisticsNetwork[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "url": asset->url
+    }
+  },
+
+  "trackingInformation": trackingInformation[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "url": asset->url
+    }
+  },
+
+  "customerSupport": customerSupport[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "url": asset->url
+    }
+  },
+
+  faqs[] {
+    question,
+    answer
+  },
+
+  seoTitle,
+  seoDescription,
+  lastVerifiedAt,
+
+  sources[] {
+    sourceName,
+    url,
+    sourceType,
+    checkedAt,
+    notes
+  }
+}`;
+
+// ==========================================
+// GROQ: COURIER ARTICLES
+// ==========================================
+
 const ARTICLES_QUERY = `*[
   _type == "post" &&
   courierId == $courierId &&
@@ -92,6 +156,18 @@ const ARTICLES_QUERY = `*[
   }
 }`;
 
+// ==========================================
+// SANITY DATA FETCHING
+// ==========================================
+
+async function getCourierProfile(courierId) {
+  return client.fetch(
+    COURIER_PROFILE_QUERY,
+    { courierId },
+    { next: { revalidate: 60 } }
+  );
+}
+
 async function getCourierArticles(courierId) {
   return client.fetch(
     ARTICLES_QUERY,
@@ -100,13 +176,292 @@ async function getCourierArticles(courierId) {
   );
 }
 
+// ==========================================
+// DATE FORMATTER
+// ==========================================
+
 function formatDate(date) {
+  if (!date) return "";
+
   return new Intl.DateTimeFormat("en", {
     year: "numeric",
     month: "long",
     day: "numeric",
   }).format(new Date(date));
 }
+
+// ==========================================
+// PORTABLE TEXT RENDERER
+// ==========================================
+
+function renderPortableText(blocks) {
+  if (!Array.isArray(blocks) || blocks.length === 0) {
+    return null;
+  }
+
+  return blocks.map((block, index) => {
+    if (block._type === "image") {
+      if (!block.url) return null;
+
+      return (
+        <figure key={block._key || index} className="my-8">
+          <img
+            src={block.url}
+            alt={block.alt || "Courier information"}
+            className="h-auto w-full rounded-xl"
+            loading="lazy"
+          />
+          {block.alt && (
+            <figcaption className="mt-2 text-sm text-[#756B63]">
+              {block.alt}
+            </figcaption>
+          )}
+        </figure>
+      );
+    }
+
+    if (block._type !== "block") {
+      return null;
+    }
+
+    const children = (block.children || []).map((child, childIndex) => {
+      let content = child.text || "";
+
+      if (child.marks?.length) {
+        child.marks.forEach((mark) => {
+          if (mark === "strong") {
+            content = (
+              <strong key={`${child._key}-${mark}`}>
+                {content}
+              </strong>
+            );
+          } else if (mark === "em") {
+            content = (
+              <em key={`${child._key}-${mark}`}>
+                {content}
+              </em>
+            );
+          } else {
+            const definition = block.markDefs?.find(
+              (item) => item._key === mark
+            );
+
+            if (definition?.href) {
+              content = (
+                <a
+                  key={`${child._key}-${mark}`}
+                  href={definition.href}
+                  target={
+                    definition.href.startsWith("http")
+                      ? "_blank"
+                      : undefined
+                  }
+                  rel={
+                    definition.href.startsWith("http")
+                      ? "noopener noreferrer"
+                      : undefined
+                  }
+                  className="font-semibold text-[#7A1717] underline hover:text-[#941F1F]"
+                >
+                  {content}
+                </a>
+              );
+            }
+          }
+        });
+      }
+
+      return (
+        <span key={child._key || childIndex}>
+          {content}
+        </span>
+      );
+    });
+
+    const content = children;
+
+    switch (block.style) {
+      case "h1":
+        return (
+          <h2
+            key={block._key || index}
+            className="mb-4 mt-8 text-3xl font-bold text-[#211D1A]"
+          >
+            {content}
+          </h2>
+        );
+
+      case "h2":
+        return (
+          <h2
+            key={block._key || index}
+            className="mb-4 mt-8 text-2xl font-bold text-[#211D1A]"
+          >
+            {content}
+          </h2>
+        );
+
+      case "h3":
+        return (
+          <h3
+            key={block._key || index}
+            className="mb-3 mt-7 text-xl font-bold text-[#211D1A]"
+          >
+            {content}
+          </h3>
+        );
+
+      case "h4":
+        return (
+          <h4
+            key={block._key || index}
+            className="mb-3 mt-6 text-lg font-bold text-[#211D1A]"
+          >
+            {content}
+          </h4>
+        );
+
+      case "blockquote":
+        return (
+          <blockquote
+            key={block._key || index}
+            className="my-6 border-l-4 border-[#7A1717] pl-5 italic leading-8 text-[#625B55]"
+          >
+            {content}
+          </blockquote>
+        );
+
+      default:
+        if (block.listItem === "bullet") {
+          return (
+            <ul
+              key={block._key || index}
+              className="my-3 list-disc pl-6 leading-8 text-[#625B55]"
+            >
+              <li>{content}</li>
+            </ul>
+          );
+        }
+
+        return (
+          <p
+            key={block._key || index}
+            className="mb-4 leading-8 text-[#625B55]"
+          >
+            {content}
+          </p>
+        );
+    }
+  });
+}
+
+// ==========================================
+// REUSABLE CONTENT SECTION
+// ==========================================
+
+function ContentSection({ title, content }) {
+  if (!content?.length) return null;
+
+  return (
+    <section className="mt-12">
+      <h2 className="mb-5 text-2xl font-bold text-[#211D1A]">
+        {title}
+      </h2>
+
+      <div>
+        {renderPortableText(content)}
+      </div>
+    </section>
+  );
+}
+
+// ==========================================
+// SEO METADATA
+// ==========================================
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+
+  const courier = couriers.find((item) => item.id === slug);
+
+  if (!courier) {
+    return {
+      title: "Courier Not Found | TrackAllInOne",
+      description:
+        "The requested courier tracking page could not be found.",
+    };
+  }
+
+  let profile = null;
+
+  try {
+    profile = await getCourierProfile(courier.id);
+  } catch (error) {
+    console.error("Courier metadata fetch error:", error);
+  }
+
+  const title =
+    profile?.seoTitle?.trim() ||
+    `${courier.name} Tracking | TrackAllInOne`;
+
+  const description =
+    profile?.seoDescription?.trim() ||
+    `Learn about ${courier.name} tracking, company information, delivery services, and shipment updates with TrackAllInOne.`;
+
+  const canonicalUrl =
+    `https://www.trackallinone.com/couriers/${courier.id}`;
+
+  return {
+    title,
+    description,
+
+    alternates: {
+      canonical: canonicalUrl,
+    },
+
+    robots: {
+      index: true,
+      follow: true,
+    },
+
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+      siteName: "TrackAllInOne",
+      type: "website",
+      images: [
+        {
+          url: "/TRACK.png",
+          width: 1200,
+          height: 630,
+          alt: `${courier.name} Tracking - TrackAllInOne`,
+        },
+      ],
+    },
+
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: ["/TRACK.png"],
+    },
+  };
+}
+
+// ==========================================
+// STATIC ROUTES
+// ==========================================
+
+export function generateStaticParams() {
+  return couriers.map((courier) => ({
+    slug: courier.id,
+  }));
+}
+
+// ==========================================
+// MAIN COURIER PAGE
+// ==========================================
 
 export default async function CourierPage({ params }) {
   const { slug } = await params;
@@ -117,17 +472,37 @@ export default async function CourierPage({ params }) {
     notFound();
   }
 
-  const articles = await getCourierArticles(courier.id);
+  // Fetch profile and articles independently.
+  let profile = null;
+  let articles = [];
+
+  try {
+    [profile, articles] = await Promise.all([
+      getCourierProfile(courier.id),
+      getCourierArticles(courier.id),
+    ]);
+  } catch (error) {
+    console.error("Courier page data fetch error:", error);
+  }
+
+  // Sanity FAQs take priority.
+  // Existing local FAQs remain as a fallback.
+  const faqs =
+    profile?.faqs?.length > 0
+      ? profile.faqs
+      : courier.faqs || [];
 
   return (
     <main className="min-h-screen bg-[#FFF8ED] text-[#111111]">
       <Header />
-<Breadcrumbs
-  items={[
-    { label: "Couriers", href: "/couriers" },
-    { label: courier.name },
-  ]}
-/>
+
+      <Breadcrumbs
+        items={[
+          { label: "Couriers", href: "/couriers" },
+          { label: courier.name },
+        ]}
+      />
+
       <section className="px-6 py-20">
         <div className="mx-auto max-w-4xl">
           <Link
@@ -138,18 +513,24 @@ export default async function CourierPage({ params }) {
           </Link>
 
           <div className="mt-8 rounded-2xl border border-[#E5DCD0] bg-white p-8 shadow-sm md:p-12">
-    <div className="mb-8 w-full overflow-hidden rounded-2xl">
-  <Image
-    src={`/images/couriers/${courier.id}.webp`}
-    alt={`${courier.name} courier delivery banner`}
-    width={1600}
-    height={900}
-    priority
-    sizes="(max-width: 768px) 100vw, 1200px"
-    className="h-auto w-full"
-  />
-</div>
-          <p className="font-semibold uppercase tracking-[0.15em] text-[#7A1717]">
+
+            {/* COURIER BANNER */}
+
+            <div className="mb-8 w-full overflow-hidden rounded-2xl">
+              <Image
+                src={`/images/couriers/${courier.id}.webp`}
+                alt={`${courier.name} courier delivery banner`}
+                width={1600}
+                height={900}
+                priority
+                sizes="(max-width: 768px) 100vw, 1200px"
+                className="h-auto w-full"
+              />
+            </div>
+
+            {/* BASIC INFORMATION */}
+
+            <p className="font-semibold uppercase tracking-[0.15em] text-[#7A1717]">
               {courier.country}
             </p>
 
@@ -158,10 +539,11 @@ export default async function CourierPage({ params }) {
             </h1>
 
             <p className="mt-5 text-lg leading-8 text-[#625B55]">
-              Find information about {courier.name} shipments
-              and return to TrackAllInOne to submit a tracking
-              request for supported shipments.
+              {profile?.shortDescription ||
+                `Find information about ${courier.name} shipments and return to TrackAllInOne to submit a tracking request for supported shipments.`}
             </p>
+
+            {/* TRACKING PANEL */}
 
             <div className="mt-10 rounded-2xl bg-[#FFF8ED] p-6">
               <h2 className="text-2xl font-bold">
@@ -184,71 +566,321 @@ export default async function CourierPage({ params }) {
 
               <p className="mt-4 text-sm leading-6 text-[#625B55]">
                 Live tracking availability depends on the courier
-                and our tracking provider's coverage. A courier
+                and our tracking provider&apos;s coverage. A courier
                 appearing in this directory does not guarantee
                 that its shipments can be tracked through the
                 homepage tool.
               </p>
             </div>
 
-            <div className="mt-12">
-              <h2 className="text-2xl font-bold">
-                About {courier.name} Tracking
-              </h2>
+            {/* COMPANY OVERVIEW */}
 
-              <p className="mt-4 leading-8 text-[#625B55]">
-                A tracking number is a reference used to identify
-                a shipment within a courier's tracking system.
-                You can normally find it on a shipping receipt,
-                order confirmation, email, SMS notification, or
-                shipping label, depending on how the shipment was
-                booked.
-              </p>
+            <ContentSection
+              title={`About ${profile?.companyName || courier.name}`}
+              content={profile?.companyOverview}
+            />
 
-              <p className="mt-4 leading-8 text-[#625B55]">
-                TrackAllInOne provides courier information and a
-                tracking tool for supported shipments. Available
-                shipment statuses and tracking events depend on
-                the information returned by the tracking provider.
-                Results may be delayed, incomplete, or unavailable.
-              </p>
-            </div>
+            {/* COMPANY HISTORY */}
 
-            <div className="mt-12">
+            <ContentSection
+              title={`${profile?.companyName || courier.name} History`}
+              content={profile?.companyHistory}
+            />
+
+            {/* COMPANY FACTS */}
+
+            {(profile?.foundedYear ||
+              profile?.foundingLocation ||
+              profile?.headquarters ||
+              profile?.countryOfOrigin ||
+              profile?.companyType ||
+              profile?.parentCompany) && (
+              <section className="mt-12">
+                <h2 className="mb-6 text-2xl font-bold">
+                  Company Information
+                </h2>
+
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {[
+                    ["Founded", profile.foundedYear],
+                    ["Founding Location", profile.foundingLocation],
+                    ["Headquarters", profile.headquarters],
+                    ["Country of Origin", profile.countryOfOrigin],
+                    ["Company Type", profile.companyType],
+                    ["Parent Company", profile.parentCompany],
+                  ]
+                    .filter((item) => item[1])
+                    .map(([label, value]) => (
+                      <div
+                        key={label}
+                        className="rounded-xl border border-[#E5DCD0] bg-[#FFF8ED] p-5"
+                      >
+                        <p className="text-sm font-semibold text-[#7A1717]">
+                          {label}
+                        </p>
+
+                        <p className="mt-2 font-medium text-[#211D1A]">
+                          {value}
+                        </p>
+                      </div>
+                    ))}
+                </div>
+              </section>
+            )}
+
+            {/* GEOGRAPHICAL COVERAGE */}
+
+            <ContentSection
+              title="Countries and Delivery Coverage"
+              content={profile?.coverageOverview}
+            />
+
+            {profile?.operatingCountries?.length > 0 && (
+              <section className="mt-8">
+                <h3 className="mb-5 text-xl font-bold">
+                  Countries Covered
+                </h3>
+
+                <div className="space-y-4">
+                  {profile.operatingCountries.map((item, index) => (
+                    <div
+                      key={`${item.country}-${index}`}
+                      className="rounded-xl border border-[#E5DCD0] p-5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <h4 className="font-bold">
+                          {item.country}
+                        </h4>
+
+                        <span className="rounded-full bg-[#FFF8ED] px-3 py-1 text-xs font-semibold capitalize text-[#7A1717]">
+                          {item.coverageType?.replaceAll("-", " ")}
+                        </span>
+                      </div>
+
+                      {item.details && (
+                        <p className="mt-3 leading-7 text-[#625B55]">
+                          {item.details}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* OFFICE NETWORK */}
+
+            <ContentSection
+              title="Office and Branch Network"
+              content={profile?.officeNetworkOverview}
+            />
+
+            {profile?.officeCount !== undefined &&
+              profile?.officeCount !== null && (
+                <div className="mt-6 rounded-xl border border-[#E5DCD0] bg-[#FFF8ED] p-6">
+                  <p className="text-sm font-semibold text-[#7A1717]">
+                    Reported Office / Branch Count
+                  </p>
+
+                  <p className="mt-2 text-3xl font-bold">
+                    {profile.officeCount.toLocaleString("en")}
+                  </p>
+
+                  {profile.officeCountDescription && (
+                    <p className="mt-3 leading-7 text-[#625B55]">
+                      {profile.officeCountDescription}
+                    </p>
+                  )}
+
+                  {profile.officeCountVerifiedAt && (
+                    <p className="mt-3 text-xs text-[#756B63]">
+                      Office count last verified:{" "}
+                      {formatDate(profile.officeCountVerifiedAt)}
+                    </p>
+                  )}
+                </div>
+              )}
+
+            {profile?.officeLocations?.length > 0 && (
+              <section className="mt-8">
+                <h3 className="mb-5 text-xl font-bold">
+                  Regional Office Distribution
+                </h3>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <thead>
+                      <tr className="border-b border-[#E5DCD0] bg-[#FFF8ED]">
+                        <th className="p-3">Country</th>
+                        <th className="p-3">Region</th>
+                        <th className="p-3">City</th>
+                        <th className="p-3">Offices</th>
+                      </tr>
+                    </thead>
+
+                    <tbody>
+                      {profile.officeLocations.map((location, index) => (
+                        <tr
+                          key={index}
+                          className="border-b border-[#E5DCD0]"
+                        >
+                          <td className="p-3">
+                            {location.country || "—"}
+                          </td>
+
+                          <td className="p-3">
+                            {location.region || "—"}
+                          </td>
+
+                          <td className="p-3">
+                            {location.city || "—"}
+                          </td>
+
+                          <td className="p-3">
+                            {location.officeCount !== undefined &&
+                            location.officeCount !== null
+                              ? location.officeCount.toLocaleString("en")
+                              : "—"}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {profile.officeLocations.some((item) => item.details) && (
+                  <div className="mt-5 space-y-3">
+                    {profile.officeLocations
+                      .filter((item) => item.details)
+                      .map((item, index) => (
+                        <p
+                          key={index}
+                          className="text-sm leading-7 text-[#625B55]"
+                        >
+                          <strong>
+                            {item.city || item.region || item.country}:
+                          </strong>{" "}
+                          {item.details}
+                        </p>
+                      ))}
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* SERVICES */}
+
+            <ContentSection
+              title={`${profile?.companyName || courier.name} Services`}
+              content={profile?.servicesOverview}
+            />
+
+            {profile?.services?.length > 0 && (
+              <section className="mt-8">
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {profile.services.map((service, index) => (
+                    <article
+                      key={`${service.name}-${index}`}
+                      className="rounded-xl border border-[#E5DCD0] p-5"
+                    >
+                      <h3 className="text-lg font-bold">
+                        {service.name}
+                      </h3>
+
+                      {service.serviceType && (
+                        <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#7A1717]">
+                          {service.serviceType.replaceAll("-", " ")}
+                        </p>
+                      )}
+
+                      {service.description && (
+                        <p className="mt-3 leading-7 text-[#625B55]">
+                          {service.description}
+                        </p>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* LOGISTICS NETWORK */}
+
+            <ContentSection
+              title="Logistics and Delivery Network"
+              content={profile?.logisticsNetwork}
+            />
+
+            {/* TRACKING INFORMATION */}
+
+            <ContentSection
+              title={`How ${profile?.companyName || courier.name} Tracking Works`}
+              content={profile?.trackingInformation}
+            />
+
+            {/* FALLBACK TRACKING INFORMATION */}
+
+            {!profile?.trackingInformation?.length && (
+              <section className="mt-12">
+                <h2 className="text-2xl font-bold">
+                  About {courier.name} Tracking
+                </h2>
+
+                <p className="mt-4 leading-8 text-[#625B55]">
+                  A tracking number is a reference used to identify
+                  a shipment within a courier&apos;s tracking system.
+                  You can normally find it on a shipping receipt,
+                  order confirmation, email, SMS notification, or
+                  shipping label, depending on how the shipment was
+                  booked.
+                </p>
+
+                <p className="mt-4 leading-8 text-[#625B55]">
+                  TrackAllInOne provides courier information and a
+                  tracking tool for supported shipments. Available
+                  shipment statuses and tracking events depend on
+                  the information returned by the tracking provider.
+                  Results may be delayed, incomplete, or unavailable.
+                </p>
+              </section>
+            )}
+
+            {/* CUSTOMER SUPPORT */}
+
+            <ContentSection
+              title={`${profile?.companyName || courier.name} Customer Support`}
+              content={profile?.customerSupport}
+            />
+
+            {/* TRACKING INSTRUCTIONS */}
+
+            <section className="mt-12">
               <h2 className="text-2xl font-bold">
                 How to Start Tracking a {courier.name} Shipment
               </h2>
 
               <ol className="mt-5 space-y-3 leading-7 text-[#625B55]">
                 <li>
-                  <span className="font-semibold text-[#111111]">
-                    1.
-                  </span>{" "}
+                  <strong className="text-[#111111]">1.</strong>{" "}
                   Find your shipment tracking number on your
                   receipt, order confirmation, or shipping label.
                 </li>
 
                 <li>
-                  <span className="font-semibold text-[#111111]">
-                    2.
-                  </span>{" "}
+                  <strong className="text-[#111111]">2.</strong>{" "}
                   Return to the TrackAllInOne homepage using
                   the button above.
                 </li>
 
                 <li>
-                  <span className="font-semibold text-[#111111]">
-                    3.
-                  </span>{" "}
+                  <strong className="text-[#111111]">3.</strong>{" "}
                   Enter your tracking number and select the
                   matching courier if it is supported by the
                   tracking tool.
                 </li>
 
                 <li>
-                  <span className="font-semibold text-[#111111]">
-                    4.
-                  </span>{" "}
+                  <strong className="text-[#111111]">4.</strong>{" "}
                   Submit the request and review the shipment
                   information returned, if available.
                 </li>
@@ -260,9 +892,10 @@ export default async function CourierPage({ params }) {
               >
                 Return to the TrackAllInOne homepage →
               </Link>
-            </div>
+            </section>
 
-            {/* Courier-specific published guides */}
+            {/* COURIER-SPECIFIC PUBLISHED GUIDES */}
+
             {articles.length > 0 && (
               <section className="mt-14 border-t border-[#E5DCD0] pt-10">
                 <div className="mb-8">
@@ -360,6 +993,66 @@ export default async function CourierPage({ params }) {
               </section>
             )}
 
+            {/* SOURCE REFERENCES */}
+
+            {profile?.sources?.length > 0 && (
+              <section className="mt-14 border-t border-[#E5DCD0] pt-10">
+                <h2 className="text-2xl font-bold">
+                  Sources and Verification
+                </h2>
+
+                <p className="mt-3 leading-7 text-[#625B55]">
+                  The following sources were used to verify
+                  information presented on this page.
+                </p>
+
+                <ul className="mt-5 space-y-4">
+                  {profile.sources.map((source, index) => (
+                    <li
+                      key={`${source.url}-${index}`}
+                      className="rounded-xl border border-[#E5DCD0] p-5"
+                    >
+                      <a
+                        href={source.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#7A1717] underline hover:text-[#941F1F]"
+                      >
+                        {source.sourceName || "View Source"}
+                      </a>
+
+                      {source.sourceType && (
+                        <p className="mt-2 text-xs capitalize text-[#756B63]">
+                          {source.sourceType.replaceAll("-", " ")}
+                        </p>
+                      )}
+
+                      {source.notes && (
+                        <p className="mt-2 text-sm leading-7 text-[#625B55]">
+                          {source.notes}
+                        </p>
+                      )}
+
+                      {source.checkedAt && (
+                        <p className="mt-2 text-xs text-[#756B63]">
+                          Checked: {formatDate(source.checkedAt)}
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {profile?.lastVerifiedAt && (
+              <p className="mt-6 text-xs text-[#756B63]">
+                Company profile last verified:{" "}
+                {formatDate(profile.lastVerifiedAt)}
+              </p>
+            )}
+
+            {/* INDEPENDENCE DISCLAIMER */}
+
             <div className="mt-10 rounded-xl border border-[#E5DCD0] bg-[#FFF8ED] p-5">
               <p className="text-sm leading-6 text-[#625B55]">
                 TrackAllInOne is an independent tracking website
@@ -372,44 +1065,50 @@ export default async function CourierPage({ params }) {
               </p>
             </div>
           </div>
+
+          {/* FAQ SECTION */}
+
+          {faqs.length > 0 && (
+            <section className="mt-12 rounded-2xl border border-[#E5DCD0] bg-white p-6 shadow-sm sm:p-8 md:p-10">
+              <div className="mx-auto max-w-4xl">
+                <p className="text-sm font-bold uppercase tracking-[0.15em] text-[#7A1717]">
+                  Frequently Asked Questions
+                </p>
+
+                <h2 className="mt-3 text-2xl font-bold text-[#211D1A] sm:text-3xl">
+                  {courier.name} Tracking FAQs
+                </h2>
+
+                <p className="mt-3 text-sm leading-7 text-[#756B63]">
+                  Find answers to common questions about {courier.name}{" "}
+                  tracking, delivery updates, and shipment status.
+                </p>
+
+                <div className="mt-8 divide-y divide-[#E5DCD0]">
+                  {faqs.map((faq, index) => (
+                    <details
+                      key={faq._key || index}
+                      className="group py-5"
+                    >
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#211D1A] marker:hidden">
+                        <span>{faq.question}</span>
+
+                        <span className="shrink-0 text-xl text-[#7A1717] transition-transform duration-200 group-open:rotate-45">
+                          +
+                        </span>
+                      </summary>
+
+                      <p className="mt-4 pr-6 text-sm leading-7 text-[#756B63]">
+                        {faq.answer}
+                      </p>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
         </div>
       </section>
-      {courier.faqs?.length > 0 && (
-  <section className="mt-12 rounded-2xl border border-[#E5DCD0] bg-white p-6 shadow-sm sm:p-8 md:p-10">
-    <div className="mx-auto max-w-4xl">
-      <p className="text-sm font-bold uppercase tracking-[0.15em] text-[#7A1717]">
-        Frequently Asked Questions
-      </p>
-
-      <h2 className="mt-3 text-2xl font-bold text-[#211D1A] sm:text-3xl">
-        {courier.name} Tracking FAQs
-      </h2>
-
-      <p className="mt-3 text-sm leading-7 text-[#756B63]">
-        Find answers to common questions about {courier.name} tracking,
-        delivery updates, and shipment status.
-      </p>
-
-      <div className="mt-8 divide-y divide-[#E5DCD0]">
-        {courier.faqs.map((faq, index) => (
-          <details key={index} className="group py-5">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#211D1A] marker:hidden">
-              <span>{faq.question}</span>
-
-              <span className="shrink-0 text-xl text-[#7A1717] transition-transform duration-200 group-open:rotate-45">
-                +
-              </span>
-            </summary>
-
-            <p className="mt-4 pr-6 text-sm leading-7 text-[#756B63]">
-              {faq.answer}
-            </p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </section>
-)}
 
       <Footer />
     </main>

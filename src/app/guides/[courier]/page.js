@@ -1,11 +1,79 @@
-
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
-import { client } from "../../../sanity/lib/client";
-import couriers from "../../../data/couriers";
+import { PortableText } from "next-sanity";
+
+import { client } from "@/sanity/lib/client";
+import couriers from "@/data/couriers";
 import styles from "../guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
+
+const COURIER_GUIDE_QUERY = `*[
+  _type == "courierGuide" &&
+  courierId == $courierId &&
+  defined(publishedAt) &&
+  publishedAt <= now()
+][0] {
+  _id,
+  courierId,
+  pageTitle,
+  introduction,
+  heroDescription,
+
+  "trackingNumberInfo": trackingNumberInfo[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "asset": asset->{ url }
+    }
+  },
+
+  trackingNumberExamples,
+
+  "howToTrack": howToTrack[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "asset": asset->{ url }
+    }
+  },
+
+  "whenToTrack": whenToTrack[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "asset": asset->{ url }
+    }
+  },
+
+  trackingStatuses,
+  deliveryStages,
+
+  "integrationOverview": integrationOverview[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "asset": asset->{ url }
+    }
+  },
+
+  integrationMethods,
+
+  "chargesOverview": chargesOverview[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "asset": asset->{ url }
+    }
+  },
+
+  chargeFactors,
+  commonIssues,
+  faqs,
+  seoTitle,
+  seoDescription,
+  lastVerifiedAt,
+  publishedAt
+}`;
 
 const ARTICLES_QUERY = `*[
   _type == "post" &&
@@ -21,21 +89,23 @@ const ARTICLES_QUERY = `*[
   publishedAt,
   mainImage {
     alt,
-    asset-> {
+    asset->{
       url
     }
   }
 }`;
 
+async function getCourierGuide(courierId) {
+  return client.fetch(COURIER_GUIDE_QUERY, { courierId });
+}
+
 async function getCourierArticles(courierId) {
   return client.fetch(ARTICLES_QUERY, { courierId });
 }
 
-function getOfficialTrackingUrl(courier) {
-  return courier.trackingUrl.replace("{trackingNumber}", "");
-}
-
 function formatDate(date) {
+  if (!date) return "";
+
   return new Intl.DateTimeFormat("en", {
     year: "numeric",
     month: "long",
@@ -43,25 +113,132 @@ function formatDate(date) {
   }).format(new Date(date));
 }
 
+const richTextComponents = {
+  types: {
+    image: ({ value }) => {
+      const imageUrl = value?.asset?.url;
+
+      if (!imageUrl) return null;
+
+      return (
+        <figure className={styles.guideRichImage}>
+          <img
+            src={imageUrl}
+            alt={value.alt || "Guide illustration"}
+            loading="lazy"
+          />
+          {value.alt && <figcaption>{value.alt}</figcaption>}
+        </figure>
+      );
+    },
+  },
+
+  block: {
+    h2: ({ children }) => (
+      <h3 className={styles.guideRichHeading}>{children}</h3>
+    ),
+    h3: ({ children }) => (
+      <h4 className={styles.guideRichSubheading}>{children}</h4>
+    ),
+    blockquote: ({ children }) => (
+      <blockquote className={styles.guideRichQuote}>
+        {children}
+      </blockquote>
+    ),
+  },
+
+  list: {
+    bullet: ({ children }) => (
+      <ul className={styles.guideRichList}>{children}</ul>
+    ),
+    number: ({ children }) => (
+      <ol className={styles.guideRichList}>{children}</ol>
+    ),
+  },
+
+  listItem: {
+    bullet: ({ children }) => <li>{children}</li>,
+    number: ({ children }) => <li>{children}</li>,
+  },
+
+  marks: {
+    link: ({ children, value }) => {
+      const href = value?.href || "#";
+      const external = /^https?:\/\//i.test(href);
+
+      return (
+        <a
+          href={href}
+          className={styles.guideRichLink}
+          {...(external
+            ? { target: "_blank", rel: "noopener noreferrer" }
+            : {})}
+        >
+          {children}
+        </a>
+      );
+    },
+  },
+};
+
+function RichContent({ value }) {
+  if (!value?.length) return null;
+
+  return (
+    <div className={styles.guideRichContent}>
+      <PortableText value={value} components={richTextComponents} />
+    </div>
+  );
+}
+
+function SectionHeading({ eyebrow, title, description }) {
+  return (
+    <div className={styles.guideSectionHeading}>
+      {eyebrow && (
+        <span className={styles.guideEyebrow}>{eyebrow}</span>
+      )}
+      <h2>{title}</h2>
+      {description && <p>{description}</p>}
+    </div>
+  );
+}
+
 export async function generateMetadata({ params }) {
   const { courier: courierId } = await params;
   const courier = couriers.find((item) => item.id === courierId);
 
   if (!courier) {
-    return { title: "Courier Not Found | TrackAllInOne" };
+    return {
+      title: "Guide Not Found | TrackAllInOne",
+      robots: { index: false, follow: true },
+    };
   }
 
-  const articles = await getCourierArticles(courier.id);
+  const guide = await getCourierGuide(courierId);
+  const canonical =
+    `https://www.trackallinone.com/guides/${courierId}`;
+
+  const title =
+    guide?.seoTitle ||
+    `${courier.name} Tracking Guide | TrackAllInOne`;
+
+  const description =
+    guide?.seoDescription ||
+    `Learn how to track ${courier.name} shipments, understand delivery statuses, and resolve common tracking problems.`;
 
   return {
-    title: `${courier.name} Tracking Guides and Help | TrackAllInOne`,
-    description: `Explore ${courier.name} tracking guidance, courier-specific articles, and official tracking resources.`,
-    alternates: {
-      canonical: `https://www.trackallinone.com/guides/${courier.id}`,
-    },
+    title,
+    description,
+    alternates: { canonical },
     robots: {
-      index: articles.length > 0,
+      index: Boolean(guide),
       follow: true,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      type: "website",
     },
   };
 }
@@ -70,11 +247,14 @@ export default async function CourierGuidePage({ params }) {
   const { courier: courierId } = await params;
   const courier = couriers.find((item) => item.id === courierId);
 
-  if (!courier) {
-    notFound();
-  }
+  if (!courier) notFound();
 
-  const articles = await getCourierArticles(courier.id);
+  const [guide, articles] = await Promise.all([
+    getCourierGuide(courierId),
+    getCourierArticles(courierId),
+  ]);
+
+  const hasContent = Boolean(guide);
 
   return (
     <main className={styles.page}>
@@ -85,153 +265,484 @@ export default async function CourierGuidePage({ params }) {
         ]}
       />
 
-    
-{/* Courier hero banner with overlaid heading */}
-<section className="relative isolate mx-auto mt-6 min-h-[340px] w-full max-w-7xl overflow-hidden rounded-2xl bg-[#211D1A] sm:min-h-[400px] lg:min-h-[440px]">
+      {/* HERO */}
+      <section className={styles.guideHero}>
+        <div className={styles.guideHeroContent}>
+          <span className={styles.guideEyebrow}>
+            COURIER TRACKING GUIDE
+          </span>
 
-  <Image
-    src={`/images/couriers/${courier.id}.webp`}
-    alt={`${courier.name} courier delivery illustration`}
-    fill
-    priority
-    sizes="100vw"
-    className="object-cover object-center"
-  />
+          <h1>
+            {guide?.pageTitle ||
+              `${courier.name} Tracking Guide`}
+          </h1>
 
-  {/* Gradient for text readability */}
-  <div className="absolute inset-0 bg-gradient-to-r from-[#211D1A]/95 via-[#211D1A]/75 to-[#211D1A]/10" />
+          <p>
+            {guide?.heroDescription ||
+              `Find helpful information about ${courier.name} shipment tracking, delivery updates, and common tracking questions.`}
+          </p>
 
-  {/* Existing courier heading */}
-  <div className="relative z-10 flex min-h-[340px] max-w-2xl flex-col justify-center px-6 py-12 sm:min-h-[400px] sm:px-10 lg:min-h-[440px] lg:px-14">
+          <div className={styles.guideHeroActions}>
+            <Link href="/" className={styles.guidePrimaryButton}>
+              Track a Shipment <span aria-hidden="true">→</span>
+            </Link>
 
-    <span className="mb-4 text-xs font-bold tracking-[0.2em] text-[#E7B9A4]">
-      TRACKALLINONE COURIER GUIDES
-    </span>
+            <a
+              href="#how-to-track"
+              className={styles.guideSecondaryButton}
+            >
+              How tracking works
+            </a>
+          </div>
+        </div>
 
-    <h1 className="text-3xl font-extrabold leading-tight text-white sm:text-4xl lg:text-5xl">
-      {courier.name}
-      <br />
-      <span className="text-[#F2C6A9]">
-        Tracking Guides and Help
-      </span>
-    </h1>
+        <div className={styles.guideHeroVisual} aria-hidden="true">
+          <div className={styles.guideHeroIcon}>📦</div>
+          <div className={styles.guideHeroVisualLabel}>
+            <span className={styles.guideLiveDot} />
+            Shipment tracking guide
+          </div>
+          <div className={styles.guideHeroVisualLine} />
+          <div className={styles.guideHeroVisualSteps}>
+            <span>Booked</span>
+            <span>In transit</span>
+            <span>Delivered</span>
+          </div>
+        </div>
+      </section>
 
-    <p className="mt-5 max-w-xl text-sm leading-7 text-white/85 sm:text-base">
-      Explore our published {courier.name} guides to learn about
-      tracking, delivery information, and other courier-specific topics.
-    </p>
+      {/* INTRODUCTION */}
+      {guide?.introduction && (
+        <section className={styles.guideIntro}>
+          <div className={styles.guideIntroIcon}>ⓘ</div>
+          <div>
+            <span className={styles.guideEyebrow}>OVERVIEW</span>
+            <p>{guide.introduction}</p>
+          </div>
+        </section>
+      )}
 
-  </div>
-</section>
+      {!hasContent && (
+        <section className={styles.guideNotice}>
+          <h2>Detailed tracking guide coming soon</h2>
+          <p>
+            We're preparing detailed {courier.name} tracking
+            information. You can still explore the published
+            articles below.
+          </p>
+        </section>
+      )}
 
+      {hasContent && (
+        <>
+          {/* QUICK NAVIGATION */}
+          <nav
+            className={styles.guideQuickNav}
+            aria-label="On this page"
+          >
+            <span>Explore this guide</span>
+            <a href="#tracking-number">Tracking number</a>
+            <a href="#how-to-track">How to track</a>
+            <a href="#tracking-statuses">Statuses</a>
+            <a href="#delivery-lifecycle">Delivery stages</a>
+            <a href="#tracking-problems">Problems</a>
+            <a href="#faqs">FAQs</a>
+          </nav>
 
-      {/* Published article cards */}
+          {/* TRACKING NUMBER */}
+          {(guide.trackingNumberInfo?.length ||
+            guide.trackingNumberExamples?.length) && (
+            <section
+              id="tracking-number"
+              className={styles.guideSection}
+            >
+              <SectionHeading
+                eyebrow="START HERE"
+                title="Your tracking number"
+                description={`Understand the shipment reference used to follow your ${courier.name} delivery.`}
+              />
+
+              <div className={styles.guideInfoGrid}>
+                {guide.trackingNumberInfo?.length > 0 && (
+                  <div className={styles.guideCard}>
+                    <div className={styles.guideCardIcon}>🔎</div>
+                    <h3>Where to find it</h3>
+                    <RichContent value={guide.trackingNumberInfo} />
+                  </div>
+                )}
+
+                {guide.trackingNumberExamples?.length > 0 && (
+                  <div className={styles.guideCard}>
+                    <div className={styles.guideCardIcon}>#</div>
+                    <h3>Tracking number formats</h3>
+                    <div className={styles.guideExamples}>
+                      {guide.trackingNumberExamples.map((item, index) => (
+                        <div
+                          className={styles.guideExample}
+                          key={`${item.label}-${index}`}
+                        >
+                          <div>
+                            <strong>{item.label}</strong>
+                            {item.description && (
+                              <p>{item.description}</p>
+                            )}
+                          </div>
+                          <code>{item.example}</code>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
+
+          {/* HOW TO TRACK */}
+          {(guide.howToTrack?.length ||
+            guide.whenToTrack?.length) && (
+            <section
+              id="how-to-track"
+              className={styles.guideSection}
+            >
+              <SectionHeading
+                eyebrow="SHIPMENT TRACKING"
+                title={`How to track ${courier.name} shipments`}
+                description="Follow the tracking instructions and understand when shipment updates are usually available."
+              />
+
+              <div className={styles.guideInfoGrid}>
+                {guide.howToTrack?.length > 0 && (
+                  <div className={styles.guideCard}>
+                    <div className={styles.guideCardIcon}>📍</div>
+                    <h3>How to track</h3>
+                    <RichContent value={guide.howToTrack} />
+                  </div>
+                )}
+
+                {guide.whenToTrack?.length > 0 && (
+                  <div className={styles.guideCard}>
+                    <div className={styles.guideCardIcon}>🕒</div>
+                    <h3>When should you track?</h3>
+                    <RichContent value={guide.whenToTrack} />
+                  </div>
+                )}
+              </div>
+
+              <Link href="/" className={styles.guideInlineCta}>
+                Open TrackAllInOne tracking <span>→</span>
+              </Link>
+            </section>
+          )}
+
+          {/* TRACKING STATUSES */}
+          {guide.trackingStatuses?.length > 0 && (
+            <section
+              id="tracking-statuses"
+              className={styles.guideSection}
+            >
+              <SectionHeading
+                eyebrow="TRACKING UPDATES"
+                title="Shipment statuses explained"
+                description={`Learn what common ${courier.name} tracking updates mean and what you can do next.`}
+              />
+
+              <div className={styles.guideStatusGrid}>
+                {guide.trackingStatuses.map((item, index) => (
+                  <article
+                    className={styles.guideStatusCard}
+                    key={`${item.status}-${index}`}
+                  >
+                    <div className={styles.guideStatusTop}>
+                      <span className={styles.guideStatusNumber}>
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <h3>{item.status}</h3>
+                    </div>
+                    <p>{item.meaning}</p>
+                    {item.nextStep && (
+                      <div className={styles.guideNextStep}>
+                        <strong>What to do next</strong>
+                        <p>{item.nextStep}</p>
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* DELIVERY LIFECYCLE */}
+          {guide.deliveryStages?.length > 0 && (
+            <section
+              id="delivery-lifecycle"
+              className={styles.guideSection}
+            >
+              <SectionHeading
+                eyebrow="DELIVERY JOURNEY"
+                title="The shipment delivery lifecycle"
+                description="A typical sequence of events from booking to final delivery. Actual stages can vary by service."
+              />
+
+              <div className={styles.guideTimeline}>
+                {guide.deliveryStages.map((item, index) => (
+                  <article
+                    className={styles.guideTimelineItem}
+                    key={`${item.stage}-${index}`}
+                  >
+                    <div className={styles.guideTimelineMarker}>
+                      {index + 1}
+                    </div>
+                    <div className={styles.guideTimelineContent}>
+                      <span>STAGE {String(index + 1).padStart(2, "0")}</span>
+                      <h3>{item.stage}</h3>
+                      <p>{item.description}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* BUSINESS INTEGRATION */}
+          {(guide.integrationOverview?.length ||
+            guide.integrationMethods?.length) && (
+            <section className={styles.guideSection}>
+              <SectionHeading
+                eyebrow="FOR BUSINESSES"
+                title={`${courier.name} business integration`}
+                description="Explore the integration options available to businesses that send shipments."
+              />
+
+              {guide.integrationOverview?.length > 0 && (
+                <div className={styles.guideWideCard}>
+                  <RichContent value={guide.integrationOverview} />
+                </div>
+              )}
+
+              {guide.integrationMethods?.length > 0 && (
+                <div className={styles.guideInfoGrid}>
+                  {guide.integrationMethods.map((item, index) => (
+                    <article
+                      className={styles.guideCard}
+                      key={`${item.method}-${index}`}
+                    >
+                      <div className={styles.guideCardIcon}>↗</div>
+                      <h3>{item.method}</h3>
+                      {item.description && <p>{item.description}</p>}
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* SHIPPING CHARGES */}
+          {(guide.chargesOverview?.length ||
+            guide.chargeFactors?.length) && (
+            <section className={styles.guideSection}>
+              <SectionHeading
+                eyebrow="SHIPPING COSTS"
+                title={`${courier.name} shipping charges`}
+                description="Understand the factors that can influence the cost of sending a shipment."
+              />
+
+              {guide.chargesOverview?.length > 0 && (
+                <div className={styles.guideWideCard}>
+                  <RichContent value={guide.chargesOverview} />
+                </div>
+              )}
+
+              {guide.chargeFactors?.length > 0 && (
+                <div className={styles.guideInfoGrid}>
+                  {guide.chargeFactors.map((item, index) => (
+                    <article
+                      className={styles.guideCard}
+                      key={`${item.factor}-${index}`}
+                    >
+                      <div className={styles.guideCardIcon}>₹</div>
+                      <h3>{item.factor}</h3>
+                      {item.description && <p>{item.description}</p>}
+                    </article>
+                  ))}
+                </div>
+              )}
+            </section>
+          )}
+
+          {/* COMMON TRACKING PROBLEMS */}
+          {guide.commonIssues?.length > 0 && (
+            <section
+              id="tracking-problems"
+              className={styles.guideSection}
+            >
+              <SectionHeading
+                eyebrow="TROUBLESHOOTING"
+                title="Common tracking problems"
+                description="Here are common reasons tracking information may be missing, delayed, or unclear."
+              />
+
+              <div className={styles.guideIssueGrid}>
+                {guide.commonIssues.map((item, index) => (
+                  <article
+                    className={styles.guideIssueCard}
+                    key={`${item.issue}-${index}`}
+                  >
+                    <div className={styles.guideIssueIcon}>?</div>
+                    <h3>{item.issue}</h3>
+
+                    {item.reason && (
+                      <div>
+                        <strong>Possible reason</strong>
+                        <p>{item.reason}</p>
+                      </div>
+                    )}
+
+                    {item.solution && (
+                      <div className={styles.guideIssueSolution}>
+                        <strong>What you can do</strong>
+                        <p>{item.solution}</p>
+                      </div>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* FAQS */}
+          {guide.faqs?.length > 0 && (
+            <section
+              id="faqs"
+              className={styles.guideSection}
+            >
+              <SectionHeading
+                eyebrow="NEED TO KNOW"
+                title={`${courier.name} tracking FAQs`}
+                description="Answers to frequently asked questions about tracking and delivery."
+              />
+
+              <div className={styles.guideFaqList}>
+                {guide.faqs.map((item, index) => (
+                  <details
+                    className={styles.guideFaq}
+                    key={`${item.question}-${index}`}
+                  >
+                    <summary>
+                      <span>{item.question}</span>
+                      <span className={styles.guideFaqIcon}>+</span>
+                    </summary>
+                    <div className={styles.guideFaqAnswer}>
+                      <p>{item.answer}</p>
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {guide.lastVerifiedAt && (
+            <p className={styles.guideVerified}>
+              Information last reviewed: {formatDate(guide.lastVerifiedAt)}
+            </p>
+          )}
+        </>
+      )}
+
+      {/* PUBLISHED ARTICLES */}
       <section className={styles.content}>
         <div className={styles.sectionHeading}>
-          <div>
-            <span className={styles.sectionEyebrow}>
-              COURIER-SPECIFIC ARTICLES
-            </span>
-
-            <h2>{courier.name} guides</h2>
-
-            <p>
-              Browse articles published specifically for {courier.name}.
-            </p>
-          </div>
-
-          <span className={styles.resultCount}>
-            {articles.length}{" "}
-            {articles.length === 1 ? "article" : "articles"}
+          <span className={styles.sectionEyebrow}>
+            MORE RESOURCES
           </span>
+          <h2>{courier.name} tracking articles</h2>
+          <p>
+            Read more detailed articles and helpful information
+            about {courier.name}.
+          </p>
         </div>
 
         {articles.length > 0 ? (
           <div className={styles.grid}>
-            {articles.map((article) => (
-              <article
-                className={styles.articleCard}
-                key={article._id}
-              >
-                {/* Featured image thumbnail */}
-                <Link
-                  href={`/guides/${courier.id}/${article.slug}`}
-                  className={styles.thumbnailWrap}
-                  aria-label={`Read ${article.title}`}
+            {articles.map((article) => {
+              const imageUrl = article.mainImage?.asset?.url;
+
+              return (
+                <article
+                  className={styles.articleCard}
+                  key={article._id}
                 >
-                  {article.mainImage?.asset?.url ? (
-                    <img
-                      src={article.mainImage.asset.url}
-                      alt={
-                        article.mainImage.alt ||
-                        `Featured image for ${article.title}`
-                      }
-                      className={styles.thumbnail}
-                      loading="lazy"
-                    />
-                  ) : (
-                    <div className={styles.thumbnailPlaceholder}>
-                      <span>{courier.name}</span>
-                      <span>Tracking Guide</span>
+                  <Link
+                    href={`/guides/${courier.id}/${article.slug}`}
+                    className={styles.thumbnailWrap}
+                  >
+                    {imageUrl ? (
+                      <img
+                        src={imageUrl}
+                        alt={article.mainImage?.alt || article.title}
+                        className={styles.thumbnail}
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className={styles.thumbnailPlaceholder}>
+                        {courier.name}
+                      </div>
+                    )}
+                  </Link>
+
+                  <div className={styles.articleCardBody}>
+                    <div className={styles.cardMeta}>
+                      <span className={styles.categoryTag}>
+                        Tracking Guide
+                      </span>
+                      <span className={styles.articleDate}>
+                        {formatDate(article.publishedAt)}
+                      </span>
                     </div>
-                  )}
-                </Link>
 
-                {/* Article information */}
-                <div className={styles.articleCardBody}>
-                  <div className={styles.cardMeta}>
-                    <span className={styles.categoryTag}>
-                      {courier.name}
-                    </span>
+                    <h3 className={styles.articleTitle}>
+                      <Link
+                        href={`/guides/${courier.id}/${article.slug}`}
+                      >
+                        {article.title}
+                      </Link>
+                    </h3>
 
-                    <span className={styles.articleDate}>
-                      {formatDate(article.publishedAt)}
-                    </span>
+                    {article.excerpt && (
+                      <p className={styles.articleExcerpt}>
+                        {article.excerpt}
+                      </p>
+                    )}
+
+                    <div className={styles.articleCardFooter}>
+                      <Link
+                        href={`/guides/${courier.id}/${article.slug}`}
+                        className={styles.readLink}
+                      >
+                        Read article →
+                      </Link>
+                    </div>
                   </div>
-
-                  <h3 className={styles.articleTitle}>
-                    <Link
-                      href={`/guides/${courier.id}/${article.slug}`}
-                    >
-                      {article.title}
-                    </Link>
-                  </h3>
-
-                  {article.excerpt && (
-                    <p className={styles.articleExcerpt}>
-                      {article.excerpt}
-                    </p>
-                  )}
-
-                  <div className={styles.articleCardFooter}>
-                    <Link
-                      href={`/guides/${courier.id}/${article.slug}`}
-                      className={styles.readLink}
-                    >
-                      Read Guide <span aria-hidden="true">→</span>
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
+                </article>
+              );
+            })}
           </div>
         ) : (
           <div className={styles.emptyState}>
-            <h3>Guides are being prepared</h3>
             <p>
-              No articles have been published for {courier.name} yet.
-              Please check back as new guides become available.
+              There are no published {courier.name} articles yet.
             </p>
           </div>
         )}
-
-        {/* Back to all courier guides */}
-        <div className={styles.backLink}>
-          <Link href="/guides" className={styles.readLink}>
-            ← Back to all courier guides
-          </Link>
-        </div>
       </section>
+
+      <div className={styles.guideBottomNav}>
+        <Link href="/guides" className={styles.readLink}>
+          ← Browse all tracking guides
+        </Link>
+        <Link href={`/couriers/${courier.id}`} className={styles.readLink}>
+          {courier.name} company profile →
+        </Link>
+      </div>
     </main>
   );
 }

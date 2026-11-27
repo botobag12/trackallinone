@@ -5,6 +5,7 @@ import { client } from "../../../../sanity/lib/client";
 import couriers from "../../../../data/couriers";
 import styles from "../../guides.module.css";
 import ArticleTableOfContents from "./ArticleTableOfContents";
+import ArticleRating from "@/components/ArticleRating";
 import Breadcrumbs from "@/components/Breadcrumbs";
 const ARTICLE_QUERY = `*[
   _type == "post" &&
@@ -303,7 +304,9 @@ export default async function ArticlePage({ params }) {
   </div>
 </aside>
         </div>
-
+        <ArticleRating
+          articleSlug={`${courierId}/${article.slug}`}
+        />
         <div className={styles.articleBottomNav}>
           <Link
             href={`/guides/${courier.id}`}

@@ -2,45 +2,280 @@
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import couriers from "@/data/couriers";
+
+const courierCount = couriers.length;
 
 export const metadata = {
   title: "Privacy Policy | TrackAllInOne",
   description:
-    "Learn how TrackAllInOne processes tracking requests, monitors website performance, uses operational analytics, and handles information.",
+    "Read how TrackAllInOne processes shipment tracking requests, operational analytics, website information, and data from its courier directory and tracking services.",
   alternates: {
     canonical: "https://www.trackallinone.com/privacy",
   },
   openGraph: {
     title: "Privacy Policy | TrackAllInOne",
     description:
-      "Understand how TrackAllInOne handles shipment tracking, courier coverage, website analytics, and privacy.",
+      "Understand how TrackAllInOne handles tracking requests, courier information, operational analytics, and website privacy.",
     url: "https://www.trackallinone.com/privacy",
     siteName: "TrackAllInOne",
     type: "website",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
+
+const policySections = [
+  {
+    title: "3. Information We May Process",
+    paragraphs: [
+      "Depending on how you interact with TrackAllInOne, different categories of information may be processed. The information involved depends on the feature you use and the services required to provide it.",
+    ],
+    bullets: [
+      <>
+        <strong>Tracking information:</strong> Tracking numbers and
+        courier information submitted when requesting shipment details.
+      </>,
+      <>
+        <strong>Technical information:</strong> Information that may
+        be recorded by hosting, infrastructure, or security services,
+        such as IP addresses, browser details, device information,
+        request timestamps, and diagnostic logs.
+      </>,
+      <>
+        <strong>Operational analytics:</strong> Tracking request
+        activity, request identifiers, associated courier information,
+        processing outcomes, provider attempts, and technical errors.
+      </>,
+      <>
+        <strong>Contact information:</strong> Information you
+        voluntarily provide when contacting us, such as your email
+        address and message content.
+      </>,
+      <>
+        <strong>Website usage information:</strong> Information that
+        may be processed by analytics or similar services, if enabled,
+        to understand website usage and performance.
+      </>,
+    ],
+    ending:
+      "We do not ask visitors to provide payment card details or account passwords through our shipment tracking form. Please do not enter unrelated sensitive information into tracking fields or contact forms.",
+  },
+  {
+    title: "4. How Tracking Requests Are Processed",
+    paragraphs: [
+      "When you submit a tracking number through TrackAllInOne, our website sends the request to its configured tracking service. The tracking provider processes the request and attempts to retrieve available shipment information through supported courier systems.",
+      "Depending on the courier, tracking number, shipment, and available data, the returned information may include a shipment status, carrier information, and tracking events.",
+      "Tracking numbers are processed when necessary to fulfil tracking requests. Our operational analytics records are designed to monitor request activity without intentionally storing submitted tracking numbers in those analytics records.",
+      "This does not mean tracking numbers are never processed, temporarily handled, or recorded elsewhere. Our tracking provider, hosting infrastructure, and relevant courier systems may process information to fulfil requests, and their own logging and retention practices may apply.",
+    ],
+    bullets: [
+      "A tracking number may be newly generated and not yet registered in the courier's system.",
+      "The courier may not be supported by the available tracking integration.",
+      "The tracking provider may not have access to the relevant shipment information.",
+      "A courier may not yet have scanned or updated the shipment.",
+      "Temporary technical issues may affect the availability of tracking results.",
+    ],
+    ending:
+      "Please submit only the information necessary to identify your shipment. Do not enter passwords, payment information, or unrelated personal information in tracking fields.",
+  },
+  {
+    title: "5. Courier Directory and Company Profiles",
+    paragraphs: [
+      <>
+        TrackAllInOne maintains a directory containing approximately{" "}
+        {courierCount.toLocaleString()} courier and postal-service
+        listings. The directory is designed to help visitors discover
+        delivery companies and access relevant company information.
+      </>,
+      "Individual courier profiles may contain information such as company background, founding history, headquarters, country of origin, operating regions, delivery coverage, office networks, services, logistics information, tracking facilities, and customer support details.",
+      "These profiles are informational resources. The information may be collected, prepared, organized, and published to help visitors understand the courier companies listed on our website.",
+      "Information about a courier company is not necessarily personal information about an individual visitor. However, technical information may be processed when visitors access these pages, as described elsewhere in this policy.",
+    ],
+    bullets: [
+      "Courier company names and publicly available business information.",
+      "Company history, headquarters, and country of origin.",
+      "Delivery coverage, service descriptions, and office information.",
+      "Publicly available customer support and tracking resources.",
+      "References and sources used to prepare informational content, where available.",
+    ],
+    ending:
+      "Courier information may change over time. We encourage visitors to verify important company details, office locations, service availability, and contact information through the relevant courier's official channels.",
+  },
+  {
+    title: "6. Operational Analytics and Performance Monitoring",
+    paragraphs: [
+      "We use operational analytics to understand how TrackAllInOne performs, monitor tracking requests, and identify areas requiring technical improvements.",
+      "Our internal tracking analytics system may record information such as:",
+    ],
+    bullets: [
+      "The number of tracking requests submitted through the website.",
+      "Whether requests completed successfully or encountered errors.",
+      "The courier or carrier associated with a request, where available.",
+      "Tracking provider attempts and processing outcomes.",
+      "Courier-related performance and recurring unsuccessful attempts.",
+      "Request timestamps and technical error information.",
+      "Request identifiers used to associate related processing activity.",
+    ],
+    ending:
+      "These records help us identify technical problems, understand tracking availability, evaluate provider performance, and prioritize improvements. Our operational analytics are intended for platform maintenance and performance monitoring, not as a guarantee that every courier or tracking request will be supported.",
+  },
+  {
+    title: "7. How We Use Information",
+    paragraphs: [
+      "Information may be processed for the following purposes:",
+    ],
+    bullets: [
+      "Processing tracking requests and displaying available shipment results.",
+      "Monitoring tracking provider and courier performance.",
+      "Identifying unsuccessful requests and technical errors.",
+      "Maintaining, troubleshooting, and securing the website.",
+      "Improving website functionality and user experience.",
+      "Preparing and responding to questions, feedback, and contact messages.",
+      "Understanding website usage where analytics services are enabled.",
+      "Supporting advertising where advertising services are enabled.",
+      "Maintaining and improving courier information and educational resources.",
+    ],
+  },
+  {
+    title: "8. Future Tracking Integrations and Website Development",
+    paragraphs: [
+      "TrackAllInOne is an evolving platform. We plan to progressively expand tracking coverage across our courier directory, improve the quality and presentation of available tracking results, and develop more courier-specific resources.",
+      "Our future development priorities include additional courier tracking integrations, improved carrier identification, more informative shipment results, and dedicated guides for individual courier companies.",
+      "Courier-specific guides are intended to explain topics such as finding tracking numbers, using courier tracking services, understanding shipment statuses, and finding relevant customer support information.",
+      "Operational performance information may help us identify which integrations need improvement and where additional technical work may be useful.",
+      "These plans do not mean that every courier in our directory currently supports live tracking or that every planned integration and guide is already available.",
+      "If a new feature introduces a significant change in the types of information processed or the way information is handled, we will update this Privacy Policy where appropriate.",
+    ],
+  },
+  {
+    title: "9. Third-Party Services and Providers",
+    paragraphs: [
+      "TrackAllInOne relies on external services to operate and maintain parts of its functionality. Depending on the website configuration, these may include:",
+    ],
+    bullets: [
+      <>
+        <strong>Tracking providers:</strong> Process tracking requests
+        and attempt to retrieve available shipment information.
+      </>,
+      <>
+        <strong>Hosting and deployment services:</strong> Host the
+        website and may process technical information required for
+        website operation.
+      </>,
+      <>
+        <strong>Database services:</strong> Store operational records
+        and information required for configured website features.
+        Our operational tracking records use a Supabase-backed database.
+      </>,
+      <>
+        <strong>Content and website services:</strong> Support the
+        management and delivery of courier profiles, guides, and
+        other website content where configured.
+      </>,
+      <>
+        <strong>Security and performance services:</strong> Help
+        maintain website availability, security, and performance
+        where enabled.
+      </>,
+      <>
+        <strong>Analytics and advertising services:</strong> May
+        process website usage information if those services are
+        configured.
+      </>,
+    ],
+    ending:
+      "Third-party providers may process information under their own privacy policies, terms, and service agreements. Their data handling practices, retention periods, and processing locations may differ from ours. We do not control the independent privacy practices of external providers.",
+  },
+  {
+    title: "10. Cookies, Analytics, and Advertising",
+    paragraphs: [
+      "Cookies and similar technologies may be used by TrackAllInOne or third-party services to support website functionality, security, analytics, and advertising where applicable.",
+      "Operational tracking analytics are separate from browser cookie-based analytics. Our internal monitoring of tracking requests does not necessarily depend on cookies.",
+      "If analytics or advertising services are enabled, those services may use cookies, identifiers, or similar technologies according to their own configurations and policies.",
+      "You can manage or restrict cookies through your browser settings where those controls are available. Disabling certain cookies may affect some website functionality.",
+    ],
+  },
+  {
+    title: "11. Data Retention and Security",
+    paragraphs: [
+      "Information should be retained only for as long as reasonably necessary for the purpose for which it was processed, including tracking operations, technical monitoring, responding to enquiries, maintaining security, and meeting applicable legal obligations.",
+      "Actual retention periods may depend on the configuration and policies of our hosting, database, tracking, and other third-party providers. We do not claim a single retention period applies to every category of information.",
+      "We aim to use reasonable technical and organisational safeguards to protect information and restrict access to authorized personnel where appropriate.",
+      "No website, database, or internet transmission can be guaranteed completely secure. Visitors should avoid submitting unnecessary personal or sensitive information through website forms.",
+    ],
+  },
+  {
+    title: "12. External Websites and Courier Services",
+    paragraphs: [
+      "Our website may contain links to courier websites, postal services, tracking pages, and other external resources.",
+      "When you visit an external website or use a courier's own tracking service, that service's privacy policy, terms, and information-handling practices apply to your activity.",
+      "TrackAllInOne does not control the privacy practices, security procedures, or information-handling processes of external websites and courier companies.",
+    ],
+  },
+  {
+    title: "13. Your Choices and Privacy Requests",
+    paragraphs: [
+      "You can choose not to submit a tracking number or contact message. You may also manage cookies through your browser settings where available.",
+      "If you have a question or request concerning information you have provided to us, you can contact us through our Contact page.",
+      "We will review privacy-related requests and respond as appropriate under applicable requirements. Some information may need to be retained for security, operational, or legal reasons.",
+    ],
+  },
+  {
+    title: "14. Children's Privacy",
+    paragraphs: [
+      "TrackAllInOne is a general-purpose website and is not specifically directed toward children. We do not knowingly seek to collect personal information from children unnecessarily.",
+      "If you believe a child has provided personal information to us, please contact us so that we can review the situation.",
+    ],
+  },
+  {
+    title: "15. Changes to This Privacy Policy",
+    paragraphs: [
+      "We may update this Privacy Policy when our website, tracking integrations, courier directory, analytics systems, or information-handling practices change.",
+      "Updated versions will be published on this page with a revised date. We encourage visitors to review this page periodically to understand how information is handled.",
+    ],
+  },
+];
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[#FFF8ED] text-[#111111]">
+    <main className="min-h-screen bg-[#FFF8ED] text-[#211D1A]">
       <Header />
 
       {/* HERO */}
-      <section className="px-4 py-16 text-center sm:px-6 sm:py-20">
-        <div className="mx-auto max-w-4xl">
-          <p className="font-semibold uppercase tracking-[0.2em] text-[#7A1717]">
+      <section className="relative overflow-hidden px-4 py-16 text-center sm:px-6 sm:py-20">
+        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#F2DDD0]/60 blur-3xl" />
+        <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#E8E2D4]/60 blur-3xl" />
+
+        <div className="relative mx-auto max-w-4xl">
+          <p className="inline-flex items-center gap-2 rounded-full border border-[#E8D6C7] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#7A1717]">
+            <span className="h-2 w-2 rounded-full bg-[#7A1717]" />
             Legal & Privacy
           </p>
 
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight md:text-5xl">
+          <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
             Privacy Policy
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#625B55]">
-            Learn how information may be processed when you use
-            TrackAllInOne, submit shipment tracking requests, or
-            interact with our website and its features.
+          <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#71665E]">
+            Learn how TrackAllInOne processes information when
+            you use our shipment tracking tools, explore courier
+            profiles, read educational resources, or contact us.
           </p>
+
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <span className="rounded-full border border-[#E9DED2] bg-white px-4 py-2 text-xs font-semibold text-[#71665E]">
+              Shipment tracking
+            </span>
+            <span className="rounded-full border border-[#E9DED2] bg-white px-4 py-2 text-xs font-semibold text-[#71665E]">
+              Courier directory
+            </span>
+            <span className="rounded-full border border-[#E9DED2] bg-white px-4 py-2 text-xs font-semibold text-[#71665E]">
+              Website analytics
+            </span>
+          </div>
         </div>
       </section>
 
@@ -48,17 +283,22 @@ export default function PrivacyPage() {
       <section className="px-4 pb-20 sm:px-6">
         <div className="mx-auto max-w-4xl">
           <article className="rounded-2xl border border-[#E5DCD0] bg-white p-6 shadow-sm sm:p-8 md:p-12">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <p className="text-sm text-[#82766D]">
-                Last updated: November 15, 2026
-              </p>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9DED2] pb-6">
+              <div>
+                <p className="text-sm text-[#82766D]">
+                  Last updated: November 26, 2026
+                </p>
+                <p className="mt-1 text-xs text-[#A09388]">
+                  TrackAllInOne
+                </p>
+              </div>
 
               <span className="rounded-full bg-[#F8E9E2] px-3 py-1 text-xs font-bold text-[#7A1717]">
-                TrackAllInOne
+                Privacy Information
               </span>
             </div>
 
-            {/* 1 */}
+            {/* 1. INTRODUCTION */}
             <section className="mt-8">
               <h2 className="text-2xl font-bold">
                 1. Introduction
@@ -73,46 +313,61 @@ export default function PrivacyPage() {
                   www.trackallinone.com
                 </a>
                 . We provide shipment tracking tools, courier
-                information, and educational tracking guides.
+                information, a courier directory, and educational
+                tracking resources.
               </p>
 
               <p className="mt-4 leading-8 text-[#625B55]">
-                This Privacy Policy explains what information may
-                be processed when you visit our website, submit
-                tracking requests, use our features, or contact us.
-                It also describes how we use operational analytics
-                to monitor and improve website performance.
+                This Privacy Policy explains what information
+                may be processed when you visit our website,
+                submit tracking requests, explore courier
+                profiles, use our features, or contact us.
+                It also describes how operational analytics
+                help us monitor and improve website performance.
               </p>
 
               <p className="mt-4 leading-8 text-[#625B55]">
-                Please read this policy together with our Terms
-                &amp; Conditions. The information processed may
-                vary depending on the features you use and the
-                third-party services involved.
+                Please read this policy together with our{" "}
+                <Link
+                  href="/terms"
+                  className="font-medium text-[#7A1717] hover:underline"
+                >
+                  Terms & Conditions
+                </Link>
+                . The information processed may vary depending
+                on the features you use and the third-party
+                services involved.
               </p>
             </section>
 
-            {/* 2 */}
+            {/* 2. DIRECTORY AND TRACKING COVERAGE */}
             <section className="mt-10">
               <h2 className="text-2xl font-bold">
-                2. Courier Coverage and Tracking Availability
+                2. Courier Directory and Tracking Availability
               </h2>
 
               <p className="mt-4 leading-8 text-[#625B55]">
-                TrackAllInOne currently lists 23 courier and postal
-                services in its courier directory. Our aim is to
-                make it easier for visitors to discover courier
-                information and check available shipment updates
-                through our tracking platform.
+                TrackAllInOne maintains a courier and postal-service
+                directory containing approximately{" "}
+                <strong>{courierCount.toLocaleString()} listings</strong>.
+                The directory helps visitors discover delivery
+                companies and access information about their
+                services and operations.
               </p>
 
               <p className="mt-4 leading-8 text-[#625B55]">
-                However, listing a courier on our website does not
-                necessarily mean that live tracking is available
-                for every shipment handled by that courier.
+                The directory and the live tracking system serve
+                different purposes. Listing a courier on our
+                website does not necessarily mean that live
+                tracking is available for every shipment handled
+                by that courier.
+              </p>
+
+              <p className="mt-4 leading-8 text-[#625B55]">
                 Tracking support depends on the coverage provided
-                by our tracking provider and the information made
-                available by the relevant courier.
+                by our tracking provider, the relevant courier's
+                systems, the shipment, and the information
+                available when a request is submitted.
               </p>
 
               <div className="mt-5 rounded-xl border border-[#E9DED2] bg-[#FFF8ED] p-5">
@@ -121,470 +376,111 @@ export default function PrivacyPage() {
                 </h3>
 
                 <p className="mt-2 leading-7 text-[#625B55]">
-                  We cannot guarantee a successful result for
-                  every tracking request. A request may return
-                  no results, incomplete information, an error,
-                  or an unavailable status.
+                  The number of courier directory listings is
+                  not the number of confirmed live tracking
+                  integrations. We cannot guarantee a successful
+                  result for every tracking request.
                 </p>
               </div>
 
               <p className="mt-4 leading-8 text-[#625B55]">
-                Possible reasons include an incorrect or newly
-                generated tracking number, unsupported courier
-                coverage, delayed shipment registration, temporary
-                provider issues, or unavailable data from the
-                courier's systems.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                A courier appearing in our directory should not
-                be interpreted as a guarantee that every parcel
-                from that courier can be tracked successfully
-                through our platform.
+                A tracking request may return no results,
+                incomplete information, an error, or an
+                unavailable status. Possible reasons include
+                an incorrect or newly generated tracking number,
+                unsupported courier coverage, delayed shipment
+                registration, temporary provider issues, or
+                unavailable information from the courier's systems.
               </p>
             </section>
 
-            {/* 3 */}
-            <section className="mt-10">
+            {/* 3–15 */}
+            {policySections.map((section) => (
+              <section key={section.title} className="mt-10">
+                <h2 className="text-2xl font-bold">
+                  {section.title}
+                </h2>
+
+                {section.paragraphs?.map((paragraph, index) => (
+                  <p
+                    key={index}
+                    className="mt-4 leading-8 text-[#625B55]"
+                  >
+                    {paragraph}
+                  </p>
+                ))}
+
+                {section.bullets && (
+                  <ul className="mt-4 list-disc space-y-3 pl-6 leading-7 text-[#625B55]">
+                    {section.bullets.map((bullet, index) => (
+                      <li key={index}>{bullet}</li>
+                    ))}
+                  </ul>
+                )}
+
+                {section.ending && (
+                  <p className="mt-4 leading-8 text-[#625B55]">
+                    {section.ending}
+                  </p>
+                )}
+              </section>
+            ))}
+
+            {/* 16. CONTACT */}
+            <section className="mt-10 border-t border-[#E9DED2] pt-8">
               <h2 className="text-2xl font-bold">
-                3. Information We May Process
-              </h2>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Depending on how you interact with TrackAllInOne,
-                different categories of information may be
-                processed, including:
-              </p>
-
-              <ul className="mt-4 list-disc space-y-3 pl-6 leading-7 text-[#625B55]">
-                <li>
-                  <strong>Tracking information:</strong> Tracking
-                  numbers and courier information submitted when
-                  requesting shipment details.
-                </li>
-
-                <li>
-                  <strong>Technical information:</strong> Technical
-                  details that may be recorded by hosting or
-                  security services, such as IP addresses, browser
-                  information, device details, request timestamps,
-                  and diagnostic logs.
-                </li>
-
-                <li>
-                  <strong>Operational analytics:</strong> Tracking
-                  request activity, request identifiers, courier
-                  information, processing outcomes, attempt counts,
-                  and technical error information used to monitor
-                  the performance of our tracking system.
-                </li>
-
-                <li>
-                  <strong>Contact information:</strong> Information
-                  you voluntarily provide when contacting us,
-                  such as your email address and message content.
-                </li>
-
-                <li>
-                  <strong>Website usage information:</strong>{" "}
-                  Information that may be processed by analytics
-                  or similar services, if enabled, to understand
-                  website usage and performance.
-                </li>
-              </ul>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                The information processed depends on the website
-                configuration and services currently in use.
-                We do not ask visitors to provide payment card
-                details or account passwords through our tracking
-                form.
-              </p>
-            </section>
-
-            {/* 4 */}
-            <section className="mt-10">
-              <h2 className="text-2xl font-bold">
-                4. How Tracking Requests Are Processed
-              </h2>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                When you submit a tracking number through our
-                website, TrackAllInOne sends the request to its
-                configured tracking service. The tracking provider
-                processes the request and attempts to retrieve
-                available shipment information from supported
-                courier systems.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Depending on availability, the returned information
-                may include the shipment status, courier details,
-                and tracking events.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Tracking numbers are processed as necessary to
-                fulfil tracking requests. Our operational analytics
-                records are designed to monitor request activity
-                without intentionally storing the submitted
-                tracking numbers in those analytics records.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                This does not mean that tracking numbers are never
-                processed or temporarily handled. Our tracking
-                provider and relevant courier systems may process
-                the information to fulfil requests, and their own
-                logging and retention practices may apply.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Please submit only the information necessary to
-                identify your shipment. Do not enter passwords,
-                payment information, or unrelated sensitive
-                information in tracking fields.
-              </p>
-            </section>
-
-            {/* 5 */}
-            <section className="mt-10">
-              <h2 className="text-2xl font-bold">
-                5. Website Analytics and Performance Monitoring
-              </h2>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                We use operational analytics to understand how
-                TrackAllInOne performs and to identify areas
-                requiring technical improvements.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Our internal tracking analytics system may record
-                information such as:
-              </p>
-
-              <ul className="mt-4 list-disc space-y-3 pl-6 leading-7 text-[#625B55]">
-                <li>
-                  The number of tracking requests submitted
-                  through the website.
-                </li>
-
-                <li>
-                  Whether tracking requests completed successfully
-                  or encountered errors.
-                </li>
-
-                <li>
-                  The courier or carrier associated with a request,
-                  where available.
-                </li>
-
-                <li>
-                  Tracking provider attempts and processing
-                  outcomes.
-                </li>
-
-                <li>
-                  Courier performance and the frequency of
-                  unsuccessful tracking attempts.
-                </li>
-
-                <li>
-                  Request timestamps and technical error
-                  information used for troubleshooting.
-                </li>
-              </ul>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                These analytics help us understand which courier
-                services are working reliably, identify recurring
-                errors, monitor tracking availability, and improve
-                the overall tracking experience.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                We use a Supabase-backed database for our
-                operational tracking records and administrative
-                monitoring features. Access to administrative
-                analytics is restricted to authorized platform
-                personnel.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Our operational analytics are intended for
-                website maintenance and performance monitoring.
-                They should not be interpreted as a guarantee
-                that every courier or tracking request will
-                always be available or successful.
-              </p>
-            </section>
-
-            {/* 6 */}
-            <section className="mt-10">
-              <h2 className="text-2xl font-bold">
-                6. How We Use Information
-              </h2>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Information may be processed for purposes such as:
-              </p>
-
-              <ul className="mt-4 list-disc space-y-3 pl-6 leading-7 text-[#625B55]">
-                <li>Processing tracking requests and displaying available results.</li>
-                <li>Monitoring tracking provider and courier performance.</li>
-                <li>Identifying unsuccessful requests and technical errors.</li>
-                <li>Maintaining, troubleshooting, and securing the website.</li>
-                <li>Improving website functionality and user experience.</li>
-                <li>Responding to questions, feedback, and contact messages.</li>
-                <li>Understanding website usage where analytics services are enabled.</li>
-                <li>Supporting advertising where advertising services are enabled.</li>
-              </ul>
-            </section>
-
-            {/* 7 */}
-            <section className="mt-10">
-              <h2 className="text-2xl font-bold">
-                7. Website Improvements and New Features
-              </h2>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                TrackAllInOne is continuously being developed.
-                We may introduce improvements to shipment tracking,
-                courier coverage, automatic carrier detection,
-                tracking result presentation, PDF tracking
-                summaries, courier information, and educational
-                resources.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                We also use operational performance information
-                to identify technical problems and evaluate how
-                well our tracking integrations are working.
-                These improvements are intended to make the
-                website more useful, reliable, and easier to use.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                New features may involve additional information
-                processing. If a significant change affects the
-                way information is handled, we will update this
-                Privacy Policy as appropriate.
-              </p>
-            </section>
-
-            {/* 8 */}
-            <section className="mt-10">
-              <h2 className="text-2xl font-bold">
-                8. Third-Party Services and Providers
-              </h2>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                TrackAllInOne relies on external services to
-                provide and maintain parts of its functionality.
-                These may include:
-              </p>
-
-              <ul className="mt-4 list-disc space-y-3 pl-6 leading-7 text-[#625B55]">
-                <li>
-                  <strong>Tracking providers:</strong> Process
-                  tracking requests and retrieve available
-                  shipment information.
-                </li>
-
-                <li>
-                  <strong>Hosting and deployment services:</strong>{" "}
-                  Host the website and may process technical
-                  information necessary for website operation.
-                </li>
-
-                <li>
-                  <strong>Database services:</strong> Store
-                  operational records and information required
-                  for configured website features.
-                </li>
-
-                <li>
-                  <strong>Security and performance services:</strong>{" "}
-                  Help maintain website availability, security,
-                  and performance where enabled.
-                </li>
-
-                <li>
-                  <strong>Analytics and advertising services:</strong>{" "}
-                  May process website usage information if those
-                  services are configured.
-                </li>
-              </ul>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Third-party providers may process information
-                under their own privacy policies, terms, and
-                service agreements. Their data handling practices,
-                retention periods, and processing locations may
-                differ from ours.
-              </p>
-            </section>
-
-            {/* 9 */}
-            <section className="mt-10">
-              <h2 className="text-2xl font-bold">
-                9. Cookies, Analytics, and Advertising
-              </h2>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Cookies and similar technologies may be used
-                by TrackAllInOne or third-party services to
-                support website functionality, security,
-                analytics, and advertising where applicable.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Operational tracking analytics are separate
-                from browser cookie-based analytics. The use
-                of additional analytics or advertising tools
-                depends on the website's actual configuration.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                You can manage cookies through your browser
-                settings where those controls are available.
-                If additional analytics or advertising services
-                are introduced, we will update this policy
-                where necessary.
-              </p>
-            </section>
-
-            {/* 10 */}
-            <section className="mt-10">
-              <h2 className="text-2xl font-bold">
-                10. Data Retention and Security
-              </h2>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Information should be retained only for as long
-                as reasonably necessary for the purpose for which
-                it was processed, including tracking operations,
-                technical monitoring, responding to enquiries,
-                maintaining security, and meeting applicable
-                legal obligations.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Actual retention periods may depend on the
-                configuration and policies of our hosting,
-                database, tracking, and other third-party
-                providers.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                We aim to use reasonable technical and
-                organisational safeguards to protect information
-                and restrict access to authorized personnel.
-                However, no website, database, or internet
-                transmission can be guaranteed completely secure.
-              </p>
-            </section>
-
-            {/* 11 */}
-            <section className="mt-10">
-              <h2 className="text-2xl font-bold">
-                11. External Websites and Courier Services
-              </h2>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Our website may contain links to courier websites,
-                postal services, and other external resources.
-                When you visit an external website, its own
-                privacy policy and terms apply to your activity.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                TrackAllInOne does not control the privacy
-                practices or information handling procedures
-                of external websites and courier companies.
-              </p>
-            </section>
-
-            {/* 12 */}
-            <section className="mt-10">
-              <h2 className="text-2xl font-bold">
-                12. Your Choices and Privacy Requests
-              </h2>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                You can choose not to submit a tracking number
-                or contact message. You may also manage cookies
-                through your browser settings where available.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                If you have a question or request concerning
-                information you have provided to us, please
-                contact us. We will review your request and
-                respond as appropriate under applicable law.
-                Some information may need to be retained for
-                security, operational, or legal reasons.
-              </p>
-            </section>
-
-            {/* 13 */}
-            <section className="mt-10">
-              <h2 className="text-2xl font-bold">
-                13. Children's Privacy
-              </h2>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                TrackAllInOne is a general-purpose website and
-                is not specifically directed toward children.
-                We do not knowingly seek to collect personal
-                information from children unnecessarily.
-                If you believe a child has provided personal
-                information to us, please contact us so we
-                can review the situation.
-              </p>
-            </section>
-
-            {/* 14 */}
-            <section className="mt-10">
-              <h2 className="text-2xl font-bold">
-                14. Changes to This Privacy Policy
-              </h2>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                We may update this Privacy Policy when our
-                website, tracking integrations, analytics
-                systems, or information-handling practices
-                change.
-              </p>
-
-              <p className="mt-4 leading-8 text-[#625B55]">
-                Updated versions will be published on this
-                page with a revised date. We encourage visitors
-                to review this page periodically.
-              </p>
-            </section>
-
-            {/* 15 */}
-            <section className="mt-10">
-              <h2 className="text-2xl font-bold">
-                15. Contact Us
+                16. Contact Us
               </h2>
 
               <p className="mt-4 leading-8 text-[#625B55]">
                 For privacy questions, information requests,
                 or other enquiries about this policy, please
-                contact the TrackAllInOne owner through our
+                contact the TrackAllInOne team through our
                 Contact page.
               </p>
 
               <Link
                 href="/contact"
-                className="mt-5 inline-flex font-semibold text-[#7A1717] hover:underline"
+                className="mt-5 inline-flex items-center gap-2 font-semibold text-[#7A1717] hover:underline"
               >
                 Contact TrackAllInOne →
               </Link>
             </section>
+
+            {/* RELATED POLICIES */}
+            <div className="mt-10 rounded-2xl border border-[#E9DED2] bg-[#FFF8ED] p-5 sm:p-6">
+              <h3 className="font-bold">
+                Related Website Information
+              </h3>
+
+              <p className="mt-2 text-sm leading-7 text-[#71665E]">
+                You can also review our website terms and learn
+                more about the platform and its services.
+              </p>
+
+              <div className="mt-4 flex flex-wrap gap-4 text-sm font-bold">
+                <Link
+                  href="/terms"
+                  className="text-[#7A1717] hover:underline"
+                >
+                  Terms & Conditions →
+                </Link>
+
+                <Link
+                  href="/about"
+                  className="text-[#7A1717] hover:underline"
+                >
+                  About Us →
+                </Link>
+
+                <Link
+                  href="/contact"
+                  className="text-[#7A1717] hover:underline"
+                >
+                  Contact →
+                </Link>
+              </div>
+            </div>
           </article>
         </div>
       </section>

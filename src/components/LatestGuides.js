@@ -7,6 +7,7 @@ import styles from "@/app/guides/guides.module.css";
 const LATEST_ARTICLES_QUERY = `*[
   _type == "post" &&
   defined(slug.current) &&
+  defined(courierId) &&
   defined(publishedAt) &&
   publishedAt <= now()
 ] | order(publishedAt desc)[0...4] {
@@ -16,12 +17,7 @@ const LATEST_ARTICLES_QUERY = `*[
   courierId,
   excerpt,
   publishedAt,
-  mainImage {
-    alt,
-    asset-> {
-      url
-    }
-  }
+  mainImage { alt, asset->{url} }
 }`;
 
 function formatDate(date) {

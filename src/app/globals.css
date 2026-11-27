@@ -1,42 +1,82 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 /* =========================================
-   1. BRAND VARIABLES
+   1. GLOBAL DESIGN SYSTEM
+   TrackAllInOne - Premium Logistics Theme
 ========================================= */
 
 :root {
   color-scheme: light;
 
-  --background: #fff8ed;
-  --foreground: #211d1a;
+  /* Main brand palette */
+  --background: #FFF8ED;
+  --foreground: #242424;
 
-  --brand-red: #7a1717;
-  --brand-red-dark: #5f1010;
-  --brand-cream: #fff8ed;
-  --brand-charcoal: #151311;
+  --brand-primary: #7A1717;
+  --brand-primary-dark: #5F1010;
+  --brand-blue: #7A1717;
+  --brand-blue-dark: #5F1010;
+  --brand-teal: #A65D45;
 
-  --surface: #fffdf9;
-  --surface-soft: #fffcf8;
+  /* Legacy brand variables */
+  --brand-red: #7A1717;
+  --brand-red-dark: #5F1010;
+  --brand-cream: #FFF8ED;
+  --brand-charcoal: #242424;
 
-  --text-primary: #211d1a;
+  /* Surfaces */
+  --surface: #FFFFFF;
+  --surface-soft: #FFF1E5;
+  --surface-dark: #242424;
+
+  /* Text */
+  --text-primary: #242424;
   --text-secondary: #514943;
-  --text-muted: #62564d;
+  --text-muted: #776D65;
+  --text-light: #A69A90;
 
-  --border-soft: #e8ded3;
+  /* Borders */
+  --border-soft: #EFE3D7;
+  --border-strong: #DCCABD;
+
+  /* Status colours */
+  --status-success: #16834A;
+  --status-warning: #C47A18;
+  --status-error: #DC2626;
+  --status-info: #7A1717;
+
+  /* Shadows */
+  --shadow-sm: 0 2px 8px rgba(55, 30, 20, 0.04);
+  --shadow-md: 0 8px 24px rgba(55, 30, 20, 0.07);
+  --shadow-lg: 0 16px 40px rgba(55, 30, 20, 0.10);
+
+  /* Radius */
+  --radius-card: 16px;
+  --radius-button: 10px;
+  --radius-input: 10px;
 }
+
+/* =========================================
+   2. TAILWIND THEME
+========================================= */
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --font-sans: "Roboto", Arial, sans-serif;
+  --color-primary: var(--brand-primary);
+  --color-secondary: var(--brand-primary-dark);
+  --color-accent: var(--brand-teal);
+
+  --font-sans: "Inter", Arial, sans-serif;
+  --font-heading: "Manrope", Arial, sans-serif;
   --font-mono: monospace;
 }
 
 /* =========================================
-   2. GLOBAL RESET
+   3. GLOBAL RESET
 ========================================= */
 
 * {
@@ -52,13 +92,12 @@ body {
   margin: 0;
   min-height: 100vh;
 
-  background-color: var(--background);
+  background: var(--background);
   color: var(--text-primary);
 
-  font-family: "Roboto", Arial, Helvetica, sans-serif;
-
+  font-family: "Inter", Arial, Helvetica, sans-serif;
   font-size: 16px;
-  line-height: 1.6;
+  line-height: 1.65;
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -67,7 +106,7 @@ body {
 }
 
 /* =========================================
-   3. DEFAULT TEXT COLORS
+   4. TYPOGRAPHY
 ========================================= */
 
 @layer base {
@@ -78,8 +117,10 @@ body {
   h5,
   h6 {
     color: var(--text-primary);
-    font-weight: 700;
+    font-family: "Manrope", Arial, sans-serif;
+    font-weight: 800;
     line-height: 1.25;
+    letter-spacing: -0.025em;
   }
 
   p,
@@ -109,79 +150,16 @@ body {
   }
 }
 
-/* =========================================
-   4. IMPROVE LIGHT GRAY TEXT CONTRAST
-   These colors are commonly used for muted
-   text on cream and white backgrounds.
-========================================= */
 
-[class*="text-[#82766D]"],
-[class*="text-[#94877D]"],
-[class*="text-[#A09388]"],
-[class*="text-[#A69A90]"],
-[class*="text-[#71665E]"],
-[class*="text-[#625B55]"],
-[class*="text-[#514943]"],
-[class*="text-[#958B82]"] {
-  color: #514943 !important;
-}
-
-/* Common Tailwind gray text utilities */
-
-.text-gray-400,
-.text-gray-500,
-.text-neutral-400,
-.text-neutral-500,
-.text-stone-400,
-.text-stone-500 {
-  color: #514943 !important;
-}
-
-/* Keep explicitly white text white */
-
-.text-white {
-  color: #ffffff !important;
-}
-
-/* =========================================
-   5. BACKGROUND SURFACES
-========================================= */
-
-/* Give white cards a softer appearance */
-
-.bg-white {
-  background-color: #fffdf9;
-}
-
-/* Cream backgrounds */
-
-.bg-\[\#FFF8ED\] {
-  background-color: #fff8ed;
-}
-
-/* Keep the dark footer and dark sections */
-
-.bg-\[\#111111\],
-.bg-\[\#151311\] {
-  background-color: #151311;
-}
 
 /* =========================================
    6. ICONS AND SVG
 ========================================= */
 
-/* SVG icons should normally inherit their
-   parent text color. This preserves white
-   icons on dark buttons and red icons in
-   branded sections. */
-
 svg {
   flex-shrink: 0;
   vertical-align: middle;
 }
-
-/* Default color for icons without a parent
-   text color or explicit color. */
 
 svg:not([class*="text-"]) {
   color: inherit;
@@ -194,6 +172,12 @@ svg:not([class*="text-"]) {
 button {
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
 }
 
 button:disabled {
@@ -209,13 +193,14 @@ input,
 textarea,
 select {
   width: 100%;
-  color: #211d1a;
-  background-color: #fffdf9;
+  color: var(--text-primary);
+  background-color: #FFFFFF;
+  border-color: var(--border-strong);
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #756960;
+  color: var(--text-muted);
   opacity: 1;
 }
 
@@ -233,7 +218,7 @@ select:disabled {
 }
 
 /* =========================================
-   9. LINKS
+   9. LINKS AND FOCUS STATES
 ========================================= */
 
 a {
@@ -245,18 +230,13 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--brand-red);
+  outline: 2px solid var(--brand-blue);
   outline-offset: 3px;
 }
 
 /* =========================================
-   10. BORDERS AND SELECTION
+   10. IMAGES, BORDERS AND SELECTION
 ========================================= */
-
-::selection {
-  background-color: #7a1717;
-  color: #ffffff;
-}
 
 img {
   max-width: 100%;
@@ -266,8 +246,13 @@ hr {
   border-color: var(--border-soft);
 }
 
+::selection {
+  background-color: var(--brand-blue);
+  color: #FFFFFF;
+}
+
 /* =========================================
-   11. SCROLLBAR
+   11. GLOBAL SCROLLBAR
 ========================================= */
 
 ::-webkit-scrollbar {
@@ -276,17 +261,17 @@ hr {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f4ebdf;
+  background: #EDF2F7;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #b99c89;
-  border: 2px solid #f4ebdf;
+  background: #AAB8C8;
+  border: 2px solid #EDF2F7;
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #7a1717;
+  background: var(--brand-blue);
 }
 
 /* =========================================
@@ -325,17 +310,19 @@ hr {
 }
 
 /* =========================================
-   COURIER FAQ SECTION
+   14. COURIER FAQ SECTION
 ========================================= */
 
 .courier-faq {
   width: 100%;
   margin-top: 3.5rem;
   padding: clamp(1.5rem, 4vw, 3rem);
-  border: 1px solid #e5dcd0;
+
+  border: 1px solid var(--border-soft);
   border-radius: 1.25rem;
-  background: #ffffff;
-  box-shadow: 0 8px 28px rgba(33, 29, 26, 0.045);
+
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
 }
 
 .courier-faq__inner {
@@ -346,7 +333,8 @@ hr {
 
 .courier-faq__eyebrow {
   margin: 0;
-  color: #7a1717;
+  color: var(--brand-blue);
+
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.16em;
@@ -356,7 +344,9 @@ hr {
 
 .courier-faq__title {
   margin: 0.75rem 0 0;
-  color: #211d1a;
+  color: var(--text-primary);
+
+  font-family: "Manrope", Arial, sans-serif;
   font-size: clamp(1.65rem, 3vw, 2.25rem);
   font-weight: 800;
   letter-spacing: -0.035em;
@@ -366,18 +356,19 @@ hr {
 .courier-faq__description {
   max-width: 680px;
   margin: 0.9rem 0 0;
-  color: #756b63;
+  color: var(--text-secondary);
+
   font-size: 0.95rem;
   line-height: 1.8;
 }
 
 .courier-faq__list {
   margin-top: 2rem;
-  border-top: 1px solid #eee6dc;
+  border-top: 1px solid var(--border-soft);
 }
 
 .courier-faq__item {
-  border-bottom: 1px solid #eee6dc;
+  border-bottom: 1px solid var(--border-soft);
 }
 
 .courier-faq__question {
@@ -385,13 +376,17 @@ hr {
   align-items: center;
   justify-content: space-between;
   gap: 1.25rem;
+
   padding: 1.35rem 0;
-  color: #211d1a;
+
+  color: var(--text-primary);
   cursor: pointer;
+
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.6;
   list-style: none;
+
   transition: color 180ms ease;
 }
 
@@ -404,23 +399,29 @@ hr {
 }
 
 .courier-faq__question:hover {
-  color: #7a1717;
+  color: var(--brand-blue);
 }
 
 .courier-faq__icon {
   display: flex;
   flex: 0 0 30px;
+
   width: 30px;
   height: 30px;
+
   align-items: center;
   justify-content: center;
-  border: 1px solid #eaded3;
+
+  border: 1px solid var(--border-soft);
   border-radius: 50%;
-  background: #fff8ed;
-  color: #7a1717;
+
+  background: #EFF6FF;
+  color: var(--brand-blue);
+
   font-size: 1.25rem;
   font-weight: 400;
   line-height: 1;
+
   transition:
     transform 200ms ease,
     background-color 200ms ease,
@@ -429,19 +430,24 @@ hr {
 
 .courier-faq__item[open] .courier-faq__icon {
   transform: rotate(45deg);
-  border-color: #7a1717;
-  background: #7a1717;
-  color: #ffffff;
+  border-color: var(--brand-blue);
+  background: var(--brand-blue);
+  color: #FFFFFF;
 }
 
 .courier-faq__answer {
   max-width: 780px;
   margin: -0.15rem 0 0;
   padding: 0 3rem 1.4rem 0;
-  color: #756b63;
+
+  color: var(--text-secondary);
   font-size: 0.925rem;
   line-height: 1.85;
 }
+
+/* =========================================
+   15. MOBILE FAQ
+========================================= */
 
 @media (max-width: 640px) {
   .courier-faq {

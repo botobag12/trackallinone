@@ -1,0 +1,234 @@
+
+.ratingSection {
+  width: 100%;
+  margin: 42px 0 30px;
+  padding: 32px 24px;
+  background: #fff8ed;
+  border: 1px solid #e5dcd0;
+  border-radius: 16px;
+}
+
+.ratingContent {
+  max-width: 620px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.ratingEyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #7a1717;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.ratingContent h2 {
+  margin: 0;
+  color: #211d1a;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.ratingDescription {
+  max-width: 460px;
+  margin: 10px auto 22px;
+  color: #716963;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.ratingSummary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 22px;
+}
+
+.averageRating {
+  color: #211d1a;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.summaryStars {
+  color: #d99a17;
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+
+.totalRatings {
+  color: #716963;
+  font-size: 12px;
+}
+
+.ratingLoading {
+  color: #716963;
+  font-size: 13px;
+}
+
+.ratingForm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.starSelector {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+}
+
+.starButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c9c1b8;
+  font-size: 38px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.15s ease, transform 0.15s ease;
+}
+
+.starButton:hover {
+  color: #e0a326;
+  transform: scale(1.12);
+}
+
+.starActive {
+  color: #e0a326;
+}
+
+.starButton:focus-visible {
+  outline: 2px solid #7a1717;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.ratingHint {
+  min-height: 21px;
+  margin: 10px 0 20px;
+  color: #7a1717;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.commentLabel {
+  width: 100%;
+  margin-bottom: 8px;
+  color: #302923;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.commentLabel span {
+  color: #82776e;
+  font-weight: 400;
+}
+
+.commentInput {
+  width: 100%;
+  min-height: 90px;
+  padding: 12px 14px;
+  resize: vertical;
+  border: 1px solid #ded3c7;
+  border-radius: 9px;
+  outline: none;
+  background: #fff;
+  color: #211d1a;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.commentInput:focus {
+  border-color: #7a1717;
+  box-shadow: 0 0 0 3px rgb(122 23 23 / 8%);
+}
+
+.commentInput::placeholder {
+  color: #a49a91;
+}
+
+.formFooter {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.characterCount {
+  color: #8b8178;
+  font-size: 11px;
+}
+
+.submitButton {
+  min-height: 43px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #7a1717;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #5d1010;
+}
+
+.submitButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.ratingMessage {
+  padding: 13px 16px;
+  border-radius: 8px;
+  background: #f1e9dc;
+  color: #4b3829;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.errorMessage {
+  width: 100%;
+  margin: 12px 0 0;
+  color: #a32323;
+  font-size: 12px;
+  text-align: left;
+}
+
+@media (max-width: 600px) {
+  .ratingSection {
+    margin: 30px 0 24px;
+    padding: 26px 16px;
+  }
+
+  .ratingContent h2 {
+    font-size: 22px;
+  }
+
+  .starSelector {
+    gap: 7px;
+  }
+
+  .starButton {
+    font-size: 34px;
+  }
+
+  .formFooter {
+    align-items: flex-start;
+  }
+
+  .submitButton {
+    padding: 0 16px;
+  }
+}

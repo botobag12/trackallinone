@@ -1,15 +1,16 @@
 
-import Image from "next/image";
 import Link from "next/link";
 import couriers from "@/data/couriers";
-import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import CourierMarquee from "./CourierMarquee";
+import styles from "./couriers.module.css";
 
 export const metadata = {
-  title: "Courier Tracking Directory | TrackAllInOne",
+  title: "Global Courier Directory | TrackAllInOne",
   description:
-    "Find and track major courier and postal services including TCS, DHL, FedEx, UPS, USPS, Royal Mail, and more. Access official shipment tracking services through TrackAllInOne.",
+    "Explore courier company profiles, including company history, headquarters, delivery coverage, office networks, services and tracking information.",
   alternates: {
     canonical: "https://www.trackallinone.com/couriers",
   },
@@ -18,238 +19,317 @@ export const metadata = {
     follow: true,
   },
   openGraph: {
-    title: "Courier Tracking Directory | TrackAllInOne",
+    title: "Global Courier Directory | TrackAllInOne",
     description:
-      "Find major courier and postal services and access their official shipment tracking services through TrackAllInOne.",
+      "Explore courier company profiles, services, delivery coverage and tracking information.",
     url: "https://www.trackallinone.com/couriers",
     siteName: "TrackAllInOne",
     type: "website",
-    images: [
-      {
-        url: "/TRACK.png",
-        width: 1200,
-        height: 630,
-        alt: "TrackAllInOne Courier Tracking Directory",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Courier Tracking Directory | TrackAllInOne",
-    description:
-      "Find major courier and postal services and access their official shipment tracking services through TrackAllInOne.",
-    images: ["/TRACK.png"],
   },
 };
 
+const profileTopics = [
+  {
+    number: "01",
+    icon: "🏢",
+    title: "Company Background",
+    description:
+      "Learn about company introductions, history, founding year, country of origin, business type and important milestones.",
+  },
+  {
+    number: "02",
+    icon: "📍",
+    title: "Headquarters & Locations",
+    description:
+      "Explore headquarters information, operating locations, regional presence and available office or service-centre details.",
+  },
+  {
+    number: "03",
+    icon: "🌍",
+    title: "Delivery Coverage",
+    description:
+      "Understand the countries and regions served, including direct operations, partner networks and service-dependent coverage.",
+  },
+  {
+    number: "04",
+    icon: "🏬",
+    title: "Office Network",
+    description:
+      "Find information about branch networks, office distribution, regional locations and available office details.",
+  },
+  {
+    number: "05",
+    icon: "📦",
+    title: "Services & Solutions",
+    description:
+      "Discover available domestic, international, express, postal, freight, e-commerce and business delivery services.",
+  },
+  {
+    number: "06",
+    icon: "🔎",
+    title: "Tracking & Customer Support",
+    description:
+      "Learn about shipment tracking options, tracking guidance, customer support information and frequently asked questions.",
+  },
+];
+
 export default function CouriersPage() {
-  const pakistanCouriers = couriers.filter(
-    (courier) => courier.country === "Pakistan"
-  );
-
-  const internationalCouriers = couriers.filter(
-    (courier) => courier.country !== "Pakistan"
-  );
-
   return (
-    <main className="min-h-screen bg-[#FFF8ED] text-[#211D1A]">
+    <main className={styles.page}>
       <Header />
-      <Breadcrumbs
-  items={[
-    { label: "Couriers", href: "/couriers" },
-  ]}
-/>
 
-      {/* Main Courier Directory Banner */}
-      <section className="px-5 pt-8 sm:px-6 sm:pt-10">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl border border-[#E5DCD0] shadow-sm">
-          <Image
-            src="/images/courier-directory-banner.webp"
-            alt="TrackAllInOne courier tracking banner featuring a delivery truck on the road"
-            width={1600}
-            height={500}
-            priority
-            className="h-auto w-full"
-          />
-        </div>
-      </section>
+      <Breadcrumbs items={[{ label: "Couriers" }]} />
 
-      {/* Page Introduction */}
-      <section className="px-6 py-14 text-center">
-        <div className="mx-auto max-w-4xl">
-          <p className="font-semibold uppercase tracking-[0.2em] text-[#7A1717]">
-            Courier Directory
-          </p>
+      {/* HERO */}
+      <section className={styles.hero}>
+        <div className={styles.heroGlow} />
 
-          <h1 className="mt-4 text-4xl font-bold md:text-5xl">
-            Courier Tracking Services
-          </h1>
+        <div className={styles.heroInner}>
+          <div className={styles.heroContent}>
+            <span className={styles.heroEyebrow}>
+              <span className={styles.eyebrowDot} />
+              YOUR GLOBAL COURIER DIRECTORY
+            </span>
 
-          <p className="mx-auto mt-5 max-w-3xl text-lg leading-8 text-[#625B55]">
-            Find major courier and postal services from around the
-            world and access their official shipment tracking
-            websites through TrackAllInOne.
-          </p>
-        </div>
-      </section>
+            <h1>
+              Discover the
+              <span> Companies Behind Your Deliveries.</span>
+            </h1>
 
-      {/* International Couriers */}
-      <section className="border-t border-[#E5DCD0] bg-white px-6 py-16">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl font-bold">
-            International Courier Tracking
-          </h2>
+            <p className={styles.heroDescription}>
+              Explore courier and postal companies from around the world.
+              Learn about their history, headquarters, delivery networks,
+              services and more through dedicated company profiles.
+            </p>
 
-          <p className="mt-3 max-w-3xl leading-7 text-[#625B55]">
-            Access tracking pages for major international courier
-            companies and postal services. Choose your courier to
-            find its official shipment tracking service.
-          </p>
-
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {internationalCouriers.map((courier) => (
-              <Link
-                key={courier.id}
-                href={`/couriers/${courier.id}`}
-                className="group overflow-hidden rounded-2xl border border-[#E5DCD0] bg-[#FFF8ED] transition-all duration-300 hover:-translate-y-1 hover:border-[#7A1717] hover:shadow-lg"
-              >
-                {/* Courier Image */}
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F5EDE2]">
-                  <Image
-                    src={`/images/couriers/${courier.id}.webp`}
-                    alt={`${courier.name} delivery illustration`}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px"
-                    className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
-                  />
-
-                  <span className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#7A1717] shadow-sm">
-                    International
-                  </span>
-                </div>
-
-                {/* Courier Information */}
-                <div className="p-6">
-                  <h3 className="text-xl font-bold transition-colors group-hover:text-[#7A1717]">
-                    {courier.name}
-                  </h3>
-
-                  <p className="mt-2 text-sm text-[#625B55]">
-                    {courier.country}
-                  </p>
-
-                  <p className="mt-3 text-sm leading-6 text-[#625B55]">
-                    Find official {courier.name} tracking access and
-                    shipment information.
-                  </p>
-
-                  <span className="mt-5 inline-block font-semibold text-[#7A1717]">
-                    Track Shipment →
-                  </span>
-                </div>
+            <div className={styles.heroActions}>
+              <Link href="#courier-directory" className={styles.primaryButton}>
+                Explore courier directory
+                <span aria-hidden="true">→</span>
               </Link>
+
+              <Link href="/" className={styles.secondaryButton}>
+                Track a shipment
+              </Link>
+            </div>
+
+            <div className={styles.heroStats}>
+              <div>
+                <strong>{couriers.length}+</strong>
+                <span>Directory listings</span>
+              </div>
+
+              <div className={styles.statDivider} />
+
+              <div>
+                <strong>Global</strong>
+                <span>Courier coverage</span>
+              </div>
+
+              <div className={styles.statDivider} />
+
+              <div>
+                <strong>Detailed</strong>
+                <span>Company profiles</span>
+              </div>
+            </div>
+          </div>
+
+          <div className={styles.heroVisual} aria-hidden="true">
+            <div className={styles.visualCircle}>
+              <div className={styles.visualCircleInner}>
+                <span className={styles.globeIcon}>◎</span>
+                <span className={styles.globeCaption}>GLOBAL LOGISTICS</span>
+              </div>
+            </div>
+
+            <div className={`${styles.visualCard} ${styles.visualCardTop}`}>
+              <span className={styles.visualIcon}>🏢</span>
+              <span>
+                <strong>Company profiles</strong>
+                <small>Background & history</small>
+              </span>
+            </div>
+
+            <div className={`${styles.visualCard} ${styles.visualCardBottom}`}>
+              <span className={styles.visualIcon}>🌍</span>
+              <span>
+                <strong>Global coverage</strong>
+                <small>Locations & networks</small>
+              </span>
+            </div>
+
+            <div className={styles.visualAccent}>
+              <span>EXPLORE</span>
+              <strong>01 — 06</strong>
+            </div>
+          </div>
+        </div>
+
+        <div className={styles.heroBottomLine}>
+          <span>COMPANY INFORMATION</span>
+          <span>DELIVERY NETWORKS</span>
+          <span>COURIER SERVICES</span>
+          <span>TRACKING GUIDANCE</span>
+        </div>
+      </section>
+
+      {/* MOVING DIRECTORY */}
+      <section
+        id="courier-directory"
+        className={styles.directorySection}
+      >
+        <div className={styles.sectionContainer}>
+          <div className={styles.directoryHeading}>
+            <div>
+              <span className={styles.sectionEyebrow}>
+                FIND A COMPANY
+              </span>
+
+              <h2>Explore the Courier Directory</h2>
+
+              <p>
+                Choose a courier to visit its dedicated company profile.
+              </p>
+            </div>
+
+            <span className={styles.directoryLabel}>
+              BROWSE COMPANIES <span>↗</span>
+            </span>
+          </div>
+        </div>
+
+        <CourierMarquee couriers={couriers} />
+
+        <p className={styles.marqueeHint}>
+          Select a company to explore its individual profile
+        </p>
+      </section>
+
+      {/* PROFILE INFORMATION */}
+      <section className={styles.informationSection}>
+        <div className={styles.sectionContainer}>
+          <div className={styles.sectionHeading}>
+            <span className={styles.sectionEyebrow}>
+              MORE THAN A DIRECTORY
+            </span>
+
+            <h2>
+              Get to Know the Companies
+              <span> Behind Your Deliveries</span>
+            </h2>
+
+            <p>
+              Individual courier profile pages bring together useful
+              information about each company. Explore the details available
+              for a company instead of relying on its name alone.
+            </p>
+          </div>
+
+          <div className={styles.topicGrid}>
+            {profileTopics.map((topic) => (
+              <article className={styles.topicCard} key={topic.number}>
+                <div className={styles.topicTop}>
+                  <span className={styles.topicIcon}>
+                    {topic.icon}
+                  </span>
+
+                  <span className={styles.topicNumber}>
+                    {topic.number}
+                  </span>
+                </div>
+
+                <h3>{topic.title}</h3>
+
+                <p>{topic.description}</p>
+
+                <div className={styles.topicBottom}>
+                  <span>EXPLORE IN COMPANY PROFILES</span>
+                  <span aria-hidden="true">↗</span>
+                </div>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Pakistan Couriers */}
-      <section className="px-6 py-16">
-        <div className="mx-auto max-w-6xl">
-          <h2 className="text-3xl font-bold">
-            Pakistan Courier Tracking
-          </h2>
+      {/* PROFILE EXPLANATION */}
+      <section className={styles.profileSection}>
+        <div className={styles.sectionContainer}>
+          <div className={styles.profileLayout}>
+            <div className={styles.profileContent}>
+              <span className={styles.sectionEyebrow}>
+                INDIVIDUAL COMPANY PROFILES
+              </span>
 
-          <p className="mt-3 max-w-3xl leading-7 text-[#625B55]">
-            Find tracking access for major courier and delivery
-            services operating in Pakistan. Select a courier below
-            to visit its official tracking service.
-          </p>
+              <h2>
+                Useful Company Information.
+                <span> All in One Place.</span>
+              </h2>
 
-          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {pakistanCouriers.map((courier) => (
-              <Link
-                key={courier.id}
-                href={`/couriers/${courier.id}`}
-                className="group overflow-hidden rounded-2xl border border-[#E5DCD0] bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#7A1717] hover:shadow-lg"
-              >
-                {/* Courier Image */}
-                <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#F5EDE2]">
-                  <Image
-                    src={`/images/couriers/${courier.id}.webp`}
-                    alt={`${courier.name} delivery illustration`}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 384px"
-                    className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
-                  />
+              <p>
+                Every individual courier profile is a dedicated information
+                page. Select a company from the directory above to explore
+                the details available about that business.
+              </p>
 
-                  <span className="absolute right-3 top-3 rounded-full bg-white/90 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#7A1717] shadow-sm">
-                    Pakistan
+              <p>
+                Depending on the information available, profiles may include
+                company history, operating regions, office locations,
+                logistics services, tracking guidance and customer support.
+              </p>
+
+              <p className={styles.profileNote}>
+                Information availability varies by company. Details that
+                have not been verified or published may not appear on a
+                profile.
+              </p>
+            </div>
+
+            <div className={styles.profilePanel}>
+              <span className={styles.panelEyebrow}>
+                WHAT YOU CAN EXPLORE
+              </span>
+
+              {[
+                "Company introduction and history",
+                "Headquarters and operating locations",
+                "Delivery coverage and service regions",
+                "Branches and office networks",
+                "Courier and logistics services",
+                "Shipment tracking information",
+                "Customer support and FAQs",
+              ].map((item, index) => (
+                <div className={styles.panelItem} key={item}>
+                  <span className={styles.panelCheck}>✓</span>
+                  <span>{item}</span>
+                  <span className={styles.panelNumber}>
+                    0{index + 1}
                   </span>
                 </div>
-
-                {/* Courier Information */}
-                <div className="p-6">
-                  <h3 className="text-xl font-bold transition-colors group-hover:text-[#7A1717]">
-                    {courier.name}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-6 text-[#625B55]">
-                    Access official {courier.name} shipment tracking
-                    information.
-                  </p>
-
-                  <span className="mt-5 inline-block font-semibold text-[#7A1717]">
-                    Track Shipment →
-                  </span>
-                </div>
-              </Link>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* How TrackAllInOne Helps */}
-      <section className="bg-[#FFF8ED] px-6 py-16">
-        <div className="mx-auto max-w-5xl">
-          <h2 className="text-center text-3xl font-bold">
-            Track Shipments From Major Couriers
-          </h2>
+      {/* TRACKING CTA */}
+      <section className={styles.ctaSection}>
+        <div className={styles.ctaBox}>
+          <span className={styles.ctaEyebrow}>
+            NEED TO CHECK A DELIVERY?
+          </span>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            <div className="rounded-2xl border border-[#E5DCD0] bg-white p-6">
-              <h3 className="text-xl font-bold">
-                Find Your Courier
-              </h3>
+          <h2>Ready to Track Your Shipment?</h2>
 
-              <p className="mt-3 leading-7 text-[#625B55]">
-                Choose your courier from our growing directory of
-                major courier and postal services.
-              </p>
-            </div>
+          <p>
+            Enter your tracking number on TrackAllInOne to check for
+            available shipment updates.
+          </p>
 
-            <div className="rounded-2xl border border-[#E5DCD0] bg-white p-6">
-              <h3 className="text-xl font-bold">
-                Access Official Tracking
-              </h3>
-
-              <p className="mt-3 leading-7 text-[#625B55]">
-                TrackAllInOne helps you quickly reach the courier's
-                official shipment tracking service.
-              </p>
-            </div>
-
-            <div className="rounded-2xl border border-[#E5DCD0] bg-white p-6">
-              <h3 className="text-xl font-bold">
-                Check Shipment Status
-              </h3>
-
-              <p className="mt-3 leading-7 text-[#625B55]">
-                Shipment status and tracking information are
-                provided directly by the relevant courier service.
-              </p>
-            </div>
-          </div>
+          <Link href="/" className={styles.ctaButton}>
+            Track a shipment <span>→</span>
+          </Link>
         </div>
       </section>
 

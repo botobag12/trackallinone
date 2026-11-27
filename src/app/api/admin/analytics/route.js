@@ -196,97 +196,134 @@ export async function GET(request) {
       : 0;
 
     // 6. Calculate attempt statistics.
-    const successfulAttempts = attempts.filter(
-      (item) => item.success
-    ).length;
+ // 6. Count unique courier attempts.
+// Multiple provider operations for the same courier and request
+// count as one courier attempt.
 
-    const failedAttempts = attempts.length - successfulAttempts;
+const uniqueAttemptsMap = new Map();
 
-    const averageResponseTime = calculateAverage(
-      attempts.map((item) => item.response_time_ms)
-    );
+for (const attempt of attempts) {
+  const courierId =
+    attempt.courier_id || "automatic-detection";
 
-    // 7. Build courier performance statistics.
-    const carrierNames = new Map(
-      SELECTABLE_CARRIERS.map((carrier) => [
-        carrier.id,
-        carrier.name,
-      ])
-    );
+  const uniqueKey = `${attempt.request_id}:${courierId}`;
 
-    const courierMap = new Map();
+  const existing = uniqueAttemptsMap.get(uniqueKey);
 
-    for (const attempt of attempts) {
-      const id = attempt.courier_id || "automatic-detection";
+  if (!existing) {
+    uniqueAttemptsMap.set(uniqueKey, {
+      ...attempt,
+      courier_id: courierId,
+    });
+    continue;
+  }
 
-      if (!courierMap.has(id)) {
-        courierMap.set(id, {
-          courierId: id,
-          courierName:
-            carrierNames.get(id) ||
-            (id === "automatic-detection"
-              ? "Automatic detection"
-              : id),
-          total: 0,
-          successful: 0,
-          failed: 0,
-          responseTimes: [],
-        });
-      }
+  // Prefer a successful result if any operation succeeded.
+  if (attempt.success) {
+    existing.success = true;
+    existing.failure_reason = null;
+  }
 
-      const courier = courierMap.get(id);
+  // Keep the longest recorded response time for this courier.
+  existing.response_time_ms = Math.max(
+    existing.response_time_ms || 0,
+    attempt.response_time_ms || 0
+  );
+}
 
-      courier.total += 1;
+const uniqueAttempts = Array.from(uniqueAttemptsMap.values());
 
-      if (attempt.success) {
-        courier.successful += 1;
-      } else {
-        courier.failed += 1;
-      }
+const successfulAttempts = uniqueAttempts.filter(
+  (item) => item.success
+).length;
 
-      if (Number.isFinite(attempt.response_time_ms)) {
-        courier.responseTimes.push(attempt.response_time_ms);
-      }
-    }
+const failedAttempts =
+  uniqueAttempts.length - successfulAttempts;
 
-    const couriers = Array.from(courierMap.values())
-      .map((courier) => ({
-        courierId: courier.courierId,
-        courierName: courier.courierName,
-        total: courier.total,
-        successful: courier.successful,
-        failed: courier.failed,
-        successRate: Number(
-          ((courier.successful / courier.total) * 100).toFixed(2)
-        ),
-        averageResponseTime: calculateAverage(
-          courier.responseTimes
-        ),
-      }))
-      .sort((a, b) => b.total - a.total);
+const averageResponseTime = calculateAverage(
+  uniqueAttempts.map((item) => item.response_time_ms)
+);
 
-    // 8. Group failure reasons.
-    const reasonMap = new Map();
+// 7. Build courier performance statistics.
+const carrierNames = new Map(
+  SELECTABLE_CARRIERS.map((carrier) => [
+    carrier.id,
+    carrier.name,
+  ])
+);
 
-    for (const attempt of attempts) {
-      if (attempt.success) continue;
+const courierMap = new Map();
 
-      const reason =
-        attempt.failure_reason || "Unknown failure";
+for (const attempt of uniqueAttempts) {
+  const id = attempt.courier_id;
 
-      reasonMap.set(
-        reason,
-        (reasonMap.get(reason) || 0) + 1
-      );
-    }
+  if (!courierMap.has(id)) {
+    courierMap.set(id, {
+      courierId: id,
+      courierName:
+        carrierNames.get(id) ||
+        (id === "automatic-detection"
+          ? "Automatic detection"
+          : id),
+      total: 0,
+      successful: 0,
+      failed: 0,
+      responseTimes: [],
+    });
+  }
 
-    const failureReasons = Array.from(reasonMap.entries())
-      .map(([reason, count]) => ({ reason, count }))
-      .sort((a, b) => b.count - a.count)
-      .slice(0, 10);
+  const courier = courierMap.get(id);
+
+  courier.total += 1;
+
+  if (attempt.success) {
+    courier.successful += 1;
+  } else {
+    courier.failed += 1;
+  }
+
+  if (Number.isFinite(attempt.response_time_ms)) {
+    courier.responseTimes.push(attempt.response_time_ms);
+  }
+}
+
+const couriers = Array.from(courierMap.values())
+  .map((courier) => ({
+    courierId: courier.courierId,
+    courierName: courier.courierName,
+    total: courier.total,
+    successful: courier.successful,
+    failed: courier.failed,
+    successRate: Number(
+      ((courier.successful / courier.total) * 100).toFixed(2)
+    ),
+    averageResponseTime: calculateAverage(
+      courier.responseTimes
+    ),
+  }))
+  .sort((a, b) => b.total - a.total);
+ // 8. Group failure reasons using unique courier attempts.
+const reasonMap = new Map();
+
+for (const attempt of uniqueAttempts) {
+  if (attempt.success) continue;
+
+  const reason =
+    attempt.failure_reason || "Unknown failure";
+
+  reasonMap.set(
+    reason,
+    (reasonMap.get(reason) || 0) + 1
+  );
+}
+
+const failureReasons = Array.from(reasonMap.entries())
+  .map(([reason, count]) => ({ reason, count }))
+  .sort((a, b) => b.count - a.count)
+  .slice(0, 10);
 
     // 9. Return recent activity without shipment details.
-    const recentActivity = attempts.slice(0, 50).map(
+    const recentActivity = uniqueAttempts.slice(0, 50).map(
       (attempt) => ({
         id: attempt.id,
         requestId: attempt.request_id,

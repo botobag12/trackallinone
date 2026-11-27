@@ -125,19 +125,13 @@ function getWebsiteCarrierId(scraperCarrierId) {
 
   return REVERSE_CARRIER_MAP[scraperCarrierId] || null;
 }
-function getAnalyticsCourierId(carrierValue, requestedCarrierId) {
-  // Prefer the actual carrier reported by the scraper.
-  if (typeof carrierValue === "string" && carrierValue.trim()) {
-    const value = carrierValue.trim();
-
-    // Convert native scraper IDs to website IDs when mapped.
-    // Otherwise preserve the native scraper ID.
-    return getWebsiteCarrierId(value) || value;
-  }
-
-  // If the scraper doesn't report a carrier, use the
-  // explicitly selected carrier as a fallback.
-  return requestedCarrierId || null;
+function getAnalyticsCourierId(carrierValue, fallbackCourierId) {
+  // Only accept a recognized courier, never a provider name.
+  return (
+    getDetectedCarrierId(carrierValue) ||
+    fallbackCourierId ||
+    null
+  );
 }
 
 function getDetectedCarrierId(carrierValue) {
@@ -221,9 +215,9 @@ async function saveTrackingAnalytics({
         request_id: requestId,
         attempt_type: attemptType,
 attempt_stage: "scraper_step",
-        courier_id: getAnalyticsCourierId(
+       courier_id: getAnalyticsCourierId(
   record.carrier,
-  requestedCarrierId
+  finalCourierId || detectedCarrierId || requestedCarrierId
 ),
         success: stepSuccess,
         response_time_ms: Math.round(record.durationMs || 0),
@@ -253,7 +247,7 @@ attempt_stage: "scraper_step",
 attempt_stage: "lookup",
 courier_id: getAnalyticsCourierId(
   record.carrier,
-  requestedCarrierId
+  finalCourierId || detectedCarrierId || requestedCarrierId
 ),
         success: lookupSuccess,
         response_time_ms: Math.round(record.durationMs || 0),
@@ -282,7 +276,7 @@ courier_id: getAnalyticsCourierId(
 attempt_stage: "scraper_error",
         courier_id: getAnalyticsCourierId(
   fallbackError?.attempts?.at(-1)?.carrier,
-  requestedCarrierId
+  finalCourierId || detectedCarrierId || requestedCarrierId
 ),
         success: false,
         response_time_ms: Math.round(responseTime || 0),
@@ -612,9 +606,9 @@ if (!carrierValidation.valid) {
         ? `Unable to retrieve tracking information from ${selectedCarrier.name}. Please check the number or try another carrier.`
         : "Automatic tracking was unsuccessful. Please select your carrier and try again.";
 
-      const detectedCarrierId = getWebsiteCarrierId(
-        error?.attempts?.at?.(-1)?.carrier
-      );
+    const detectedCarrierId = getDetectedCarrierId(
+  error?.attempts?.at(-1)?.carrier
+);
 
       await saveTrackingAnalytics({
         requestId,
