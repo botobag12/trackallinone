@@ -5,7 +5,9 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CourierMarquee from "./CourierMarquee";
+import CourierSearch from "./CourierSearch";
 import styles from "./couriers.module.css";
+
 
 export const metadata = {
   title: "Global Courier Directory | TrackAllInOne",
@@ -199,11 +201,13 @@ export default function CouriersPage() {
           </div>
         </div>
 
-        <CourierMarquee couriers={couriers} />
+       <CourierMarquee couriers={couriers} />
 
-        <p className={styles.marqueeHint}>
-          Select a company to explore its individual profile
-        </p>
+<CourierSearch couriers={couriers} />
+
+<p className={styles.marqueeHint}>
+  Browse the moving directory or search for a courier by name or country.
+</p>
       </section>
 
       {/* PROFILE INFORMATION */}
