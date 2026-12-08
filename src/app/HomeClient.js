@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { jsPDF } from "jspdf";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import Link from "next/link";
+
 
 /* -------------------------------------------------------
    TRACKING RESPONSE HELPERS
@@ -1508,6 +1510,43 @@ export default function Home({ latestGuides }) {
                   </span>
                 </span>
               </a>
+{/* FULL-WIDTH COUNTRY COURIER GUIDES */}
+<section className="md:col-span-2 lg:col-span-3 w-full">
+  <div className="w-full flex flex-col md:flex-row md:items-center md:justify-between gap-6 rounded-2xl border border-[#E8C9BD] bg-gradient-to-r from-[#F4DCD2] via-[#F9EAE3] to-[#FCEEE7] px-7 py-8 md:px-10 md:py-9 shadow-sm">
+
+    {/* LEFT CONTENT */}
+    <div className="flex-1">
+      <span className="text-xs font-bold uppercase tracking-widest text-[#8B2924]">
+        Worldwide Courier Directory
+      </span>
+
+      <h2 className="mt-3 text-2xl md:text-3xl font-bold text-[#5F1010]">
+        Explore Courier Services Around the World
+      </h2>
+
+      <p className="mt-3 max-w-4xl text-sm md:text-base leading-7 text-gray-700">
+        Discover courier companies, postal services, and delivery
+        options across countries around the world. Our country guides
+        provide useful information about local courier services,
+        shipment tracking, parcel delivery, and international shipping.
+        Choose a country to explore the available services and learn
+        more about how deliveries work there.
+      </p>
+    </div>
+
+    {/* RIGHT BUTTON */}
+    <div className="flex-shrink-0">
+      <Link
+        href="/guides#country-directory"
+        className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#7A1717] px-7 py-4 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#5F1010] hover:shadow-lg"
+      >
+        Browse Country Guides
+        <span aria-hidden="true" className="text-lg">→</span>
+      </Link>
+    </div>
+
+  </div>
+</section>
             </div>
           </div>
 

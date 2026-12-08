@@ -442,6 +442,96 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+    
+{/* COUNTRY COURIER GUIDES */}
+<section className="border-y border-[#E9DED2] bg-[#FFF8ED] px-4 py-16 sm:px-6 sm:py-20">
+  <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center">
+    <div>
+      <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#7A1717]">
+        Country-Specific Courier Guides
+      </p>
+
+      <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Discover courier services across countries around the world.
+      </h2>
+
+      <p className="mt-6 leading-8 text-[#71665E]">
+        TrackAllInOne is expanding its educational resources with
+        country-specific courier guides. Visitors can browse countries
+        and explore information about the courier companies, postal
+        services, and delivery options serving each location.
+      </p>
+
+      <p className="mt-4 leading-8 text-[#71665E]">
+        These guides are designed to make it easier to understand
+        how parcel delivery works in different countries, discover
+        relevant courier services, and find useful shipment tracking
+        information.
+      </p>
+
+      <p className="mt-4 leading-8 text-[#71665E]">
+        Our country directory includes 195 country entries. Detailed
+        information is being developed and published progressively,
+        so the availability of information varies by country.
+      </p>
+
+      <Link
+        href="/guides#country-directory"
+        className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#7A1717] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#5F1010]"
+      >
+        Explore Country Guides →
+      </Link>
+    </div>
+
+    <div className="rounded-3xl border border-[#E9DED2] bg-white p-6 shadow-sm sm:p-9">
+      <h3 className="text-xl font-extrabold">
+        What country guides cover
+      </h3>
+
+      <div className="mt-7 grid gap-6">
+        {[
+          {
+            icon: "🌍",
+            title: "Local courier companies",
+            description:
+              "Discover courier and postal-service providers operating in individual countries.",
+          },
+          {
+            icon: "📦",
+            title: "Delivery services",
+            description:
+              "Learn about parcel delivery options and the services available in each location.",
+          },
+          {
+            icon: "🔎",
+            title: "Shipment tracking",
+            description:
+              "Find useful information about tracking parcels and understanding shipment updates.",
+          },
+          {
+            icon: "🌐",
+            title: "International shipping",
+            description:
+              "Explore information relevant to domestic and international delivery services.",
+          },
+        ].map((item) => (
+          <div key={item.title} className="flex gap-4">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0E5] text-xl">
+              {item.icon}
+            </div>
+            <div>
+              <h4 className="font-extrabold">{item.title}</h4>
+              <p className="mt-1 text-sm leading-7 text-[#71665E]">
+                {item.description}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
 
       {/* HOW TRACKING WORKS */}
       <section className="px-4 py-16 sm:px-6 sm:py-20">

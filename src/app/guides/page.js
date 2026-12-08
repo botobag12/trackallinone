@@ -4,14 +4,14 @@ import GuidesExplorer from "./GuidesExplorer";
 export const metadata = {
   title: "Courier Tracking Guides | TrackAllInOne",
   description:
-    "Explore courier tracking guides, understand shipment statuses, and learn how to track parcels with popular delivery services.",
+    "Explore courier tracking guides, country-specific courier information, shipment statuses, and delivery services.",
   alternates: {
     canonical: "https://www.trackallinone.com/guides",
   },
   openGraph: {
     title: "Courier Tracking Guides | TrackAllInOne",
     description:
-      "Helpful guides for parcel tracking and delivery updates.",
+      "Explore courier tracking and country-specific delivery information.",
     url: "https://www.trackallinone.com/guides",
     type: "website",
   },

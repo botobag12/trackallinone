@@ -5,6 +5,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import couriers from "../../data/couriers";
+import { countries } from "@/data/countries";
 import styles from "./guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
@@ -87,6 +88,7 @@ function getInitials(name) {
 
 export default function GuidesExplorer() {
   const [search, setSearch] = useState("");
+  const [countrySearch, setCountrySearch] = useState("");
 
   const filteredCouriers = useMemo(() => {
     const query = search.trim().toLowerCase();
@@ -101,104 +103,120 @@ export default function GuidesExplorer() {
     });
   }, [search]);
 
+const filteredCountries = useMemo(() => {
+  const query = countrySearch.trim().toLowerCase();
+
+  return countries.filter((country) => {
+    return (
+      !query ||
+      `${country.name} ${country.slug} ${country.code}`
+        .toLowerCase()
+        .includes(query)
+    );
+  });
+}, [countrySearch]);
   return (
     <div className={`${styles.page} ${styles.guidesLanding}`}>
       <Breadcrumbs items={[{ label: "Guides", href: "/guides" }]} />
 
-     
-<header className={styles.guidesHero}>
-  <div className={styles.guidesHeroMain}>
-    <span className={styles.landingEyebrow}>
-      TRACKALLINONE RESOURCE CENTRE
-    </span>
+      {/* HERO SECTION */}
+      <header className={styles.guidesHero}>
+        <div className={styles.guidesHeroMain}>
+          <span className={styles.landingEyebrow}>
+            TRACKALLINONE RESOURCE CENTRE
+          </span>
 
-    <h1>
-      Everything you need to know about courier services.
-    </h1>
+          <h1>
+            Everything you need to know about courier services.
+          </h1>
 
-    <p>
-      Explore practical courier information, shipment tracking
-      instructions, delivery statuses, common problems, shipping
-      information, and business integration guides.
-    </p>
+          <p>
+            Explore practical courier information, shipment tracking
+            instructions, delivery statuses, common problems, shipping
+            information, and business integration guides.
+          </p>
 
-   <button
-  type="button"
-  className={styles.heroBrowseButton}
-  onClick={() => {
-    document.getElementById("courier-directory")?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  }}
->
-  Find your courier <span aria-hidden="true">↓</span>
-</button>
-  </div>
+          <button
+            type="button"
+            className={styles.heroBrowseButton}
+            onClick={() => {
+              document.getElementById("courier-directory")?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }}
+          >
+            Find your courier <span aria-hidden="true">↓</span>
+          </button>
+        </div>
 
-  <div className={styles.guidesHeroPanel}>
-    <span className={styles.heroPanelEyebrow}>
-      INSIDE OUR GUIDES
-    </span>
+        <div className={styles.guidesHeroPanel}>
+          <span className={styles.heroPanelEyebrow}>
+            INSIDE OUR GUIDES
+          </span>
 
-    <h2>Explore useful courier information</h2>
+          <h2>Explore useful courier information</h2>
 
-    <div className={styles.heroFeatureList}>
-      <div>
-        <span>01</span>
-        <p>Shipment tracking instructions</p>
-      </div>
-      <div>
-        <span>02</span>
-        <p>Tracking statuses and delivery stages</p>
-      </div>
-      <div>
-        <span>03</span>
-        <p>Common problems and solutions</p>
-      </div>
-      <div>
-        <span>04</span>
-        <p>Shipping information and integrations</p>
-      </div>
-    </div>
-  </div>
+          <div className={styles.heroFeatureList}>
+            <div>
+              <span>01</span>
+              <p>Shipment tracking instructions</p>
+            </div>
+            <div>
+              <span>02</span>
+              <p>Tracking statuses and delivery stages</p>
+            </div>
+            <div>
+              <span>03</span>
+              <p>Common problems and solutions</p>
+            </div>
+            <div>
+              <span>04</span>
+              <p>Shipping information and integrations</p>
+            </div>
+          </div>
+        </div>
 
-  <div className={styles.heroBottom}>
-    <div>
-      <span className={styles.heroBottomIcon}>⌕</span>
-      <div>
-        <strong>Find a courier</strong>
-        <small>Browse courier profiles</small>
-      </div>
-    </div>
+        <div className={styles.heroBottom}>
+          <div>
+            <span className={styles.heroBottomIcon}>⌕</span>
+            <div>
+              <strong>Find a courier</strong>
+              <small>Browse courier profiles</small>
+            </div>
+          </div>
 
-    <div>
-      <span className={styles.heroBottomIcon}>▤</span>
-      <div>
-        <strong>Learn and understand</strong>
-        <small>Explore detailed guides</small>
-      </div>
-    </div>
+          <div>
+            <span className={styles.heroBottomIcon}>▤</span>
+            <div>
+              <strong>Learn and understand</strong>
+              <small>Explore detailed guides</small>
+            </div>
+          </div>
 
-    <div>
-      <span className={styles.heroBottomIcon}>↗</span>
-      <div>
-        <strong>Track a shipment</strong>
-        <small>Check available tracking updates</small>
-      </div>
-    </div>
-  </div>
-</header>
+          <div>
+            <span className={styles.heroBottomIcon}>↗</span>
+            <div>
+              <strong>Track a shipment</strong>
+              <small>Check available tracking updates</small>
+            </div>
+          </div>
+        </div>
+      </header>
 
-
+      {/* THREE-COLUMN DIRECTORY LAYOUT */}
       <div className={styles.landingLayout}>
+
+        {/* LEFT SIDEBAR: COURIERS */}
         <aside
-  className={styles.courierSidebar}
-  id="courier-directory"
->
+          className={styles.courierSidebar}
+          id="courier-directory"
+        >
           <div className={styles.sidebarHeading}>
             <div>
-              <span className={styles.landingEyebrow}>FIND A COURIER</span>
+              <span className={styles.landingEyebrow}>
+                FIND A COURIER
+              </span>
               <h2>Browse couriers</h2>
             </div>
 
@@ -209,6 +227,7 @@ export default function GuidesExplorer() {
 
           <div className={styles.sidebarSearch}>
             <span aria-hidden="true">⌕</span>
+
             <input
               type="search"
               aria-label="Search couriers by name or country"
@@ -258,7 +277,10 @@ export default function GuidesExplorer() {
                     <small>{courier.country}</small>
                   </span>
 
-                  <span className={styles.courierListArrow} aria-hidden="true">
+                  <span
+                    className={styles.courierListArrow}
+                    aria-hidden="true"
+                  >
                     →
                   </span>
                 </Link>
@@ -267,7 +289,10 @@ export default function GuidesExplorer() {
               <div className={styles.sidebarEmpty}>
                 <strong>No couriers found</strong>
                 <p>Try another courier name or country.</p>
-                <button type="button" onClick={() => setSearch("")}>
+                <button
+                  type="button"
+                  onClick={() => setSearch("")}
+                >
                   Show all couriers
                 </button>
               </div>
@@ -279,10 +304,43 @@ export default function GuidesExplorer() {
           </p>
         </aside>
 
+        {/* CENTRE: MAIN GUIDE CONTENT */}
         <main className={styles.landingMain}>
+          
+<section className={styles.countryGuidesIntro}>
+  <div>
+    <span className={styles.landingEyebrow}>
+      EXPLORE THE WORLD
+    </span>
+
+    <h2>Courier services and delivery information by country</h2>
+
+    <p>
+      Explore our worldwide country directory to discover courier
+      companies, postal services, delivery options, and shipment
+      tracking information. Select a country to open its dedicated
+      courier guide.
+    </p>
+
+    <p>
+      We are developing these country resources progressively.
+      Some country pages are already being prepared for detailed
+      information, while others will be expanded over time.
+    </p>
+  </div>
+
+  <Link href="#country-directory" className={styles.countryGuidesButton}>
+    Browse all countries →
+  </Link>
+</section>
+
           <section className={styles.topicsIntro}>
-            <span className={styles.landingEyebrow}>EXPLORE OUR RESOURCES</span>
+            <span className={styles.landingEyebrow}>
+              EXPLORE OUR RESOURCES
+            </span>
+
             <h2>What can you learn from our courier guides?</h2>
+
             <p>
               Each courier guide brings together relevant information for
               that service. Available details vary by courier and are
@@ -292,12 +350,21 @@ export default function GuidesExplorer() {
 
           <div className={styles.topicGrid}>
             {guideTopics.map((topic) => (
-              <article className={styles.topicCard} key={topic.number}>
+              <article
+                className={styles.topicCard}
+                key={topic.number}
+              >
                 <div className={styles.topicCardTop}>
-                  <span className={styles.topicIcon} aria-hidden="true">
+                  <span
+                    className={styles.topicIcon}
+                    aria-hidden="true"
+                  >
                     {topic.icon}
                   </span>
-                  <span className={styles.topicNumber}>{topic.number}</span>
+
+                  <span className={styles.topicNumber}>
+                    {topic.number}
+                  </span>
                 </div>
 
                 <h3>{topic.title}</h3>
@@ -314,8 +381,12 @@ export default function GuidesExplorer() {
 
           <section className={styles.landingCallout}>
             <div>
-              <span className={styles.landingEyebrow}>NEED TO TRACK A PARCEL?</span>
+              <span className={styles.landingEyebrow}>
+                NEED TO TRACK A PARCEL?
+              </span>
+
               <h2>Go straight to shipment tracking.</h2>
+
               <p>
                 Enter your tracking number on TrackAllInOne to check for
                 available shipment updates.
@@ -329,15 +400,115 @@ export default function GuidesExplorer() {
 
           <section className={styles.directoryNote}>
             <h2>Looking for a courier profile?</h2>
+
             <p>
               Visit our courier directory to explore company profiles and
               available courier information.
             </p>
+
             <Link href="/couriers">
               Browse courier directory <span aria-hidden="true">→</span>
             </Link>
           </section>
         </main>
+
+        
+       
+{/* RIGHT SIDEBAR: ALL COUNTRY GUIDES */}
+<aside
+  className={`${styles.courierSidebar} ${styles.countryRightSidebar}`}
+  id="country-directory"
+>
+  <div className={styles.countrySidebarHeading}>
+    <div>
+      <span className={styles.landingEyebrow}>
+        WORLDWIDE DIRECTORY
+      </span>
+
+      <h2>Browse countries</h2>
+    </div>
+
+    <span className={styles.sidebarCount}>
+      {filteredCountries.length}
+    </span>
+  </div>
+
+  <div className={styles.sidebarSearch}>
+    <span aria-hidden="true">⌕</span>
+
+    <input
+      type="search"
+      aria-label="Search countries"
+      placeholder="Search countries..."
+      value={countrySearch}
+      onChange={(event) => setCountrySearch(event.target.value)}
+    />
+
+    {countrySearch && (
+      <button
+        type="button"
+        onClick={() => setCountrySearch("")}
+        aria-label="Clear country search"
+      >
+        ×
+      </button>
+    )}
+  </div>
+
+  <div className={styles.countryList}>
+    {filteredCountries.length > 0 ? (
+      filteredCountries.map((country) => (
+        <Link
+          href={`/guides/countries/${country.slug}`}
+          className={styles.countryListItem}
+          key={country.code}
+          title={`Courier services and tracking guides in ${country.name}`}
+        >
+          <img
+  src={country.flagUrl}
+  alt={`${country.name} flag`}
+  className={styles.countryFlag}
+  width="35"
+  height="24"
+  loading="lazy"
+/>
+
+          <span className={styles.countryListText}>
+            <strong>{country.name}</strong>
+          </span>
+
+          <span
+            className={styles.courierListArrow}
+            aria-hidden="true"
+          >
+            →
+          </span>
+        </Link>
+      ))
+    ) : (
+      <div className={styles.sidebarEmpty}>
+        <strong>No countries found</strong>
+
+        <p>
+          Try another country name or search term.
+        </p>
+
+        <button
+          type="button"
+          onClick={() => setCountrySearch("")}
+        >
+          Show all countries
+        </button>
+      </div>
+    )}
+  </div>
+
+  <p className={styles.sidebarNote}>
+    Explore courier services, shipment tracking, and delivery
+    information for countries around the world.
+  </p>
+</aside>
+
       </div>
     </div>
   );

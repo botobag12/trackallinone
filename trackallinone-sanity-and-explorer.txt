@@ -1,0 +1,1859 @@
+﻿PROJECT: C:\MyWebsites\trackallinone
+FILES FOUND: 13
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\app\guides\GuidesExplorer.js
+====================================================================================================
+
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import couriers from "../../data/couriers";
+import styles from "./guides.module.css";
+import Breadcrumbs from "@/components/Breadcrumbs";
+
+const guideTopics = [
+  {
+    number: "01",
+    icon: "⌕",
+    title: "Shipment tracking",
+    description:
+      "Learn where to enter your tracking number, how to follow shipment progress, and what to check when tracking information is unavailable.",
+    tags: ["Tracking instructions", "Tracking numbers"],
+  },
+  {
+    number: "02",
+    icon: "↗",
+    title: "Tracking statuses explained",
+    description:
+      "Understand common shipment updates, including accepted, in transit, out for delivery, delivered, and exception statuses.",
+    tags: ["Status meanings", "Delivery progress"],
+  },
+  {
+    number: "03",
+    icon: "⚑",
+    title: "Delivery problems and solutions",
+    description:
+      "Explore guidance for delayed shipments, missing updates, unsuccessful delivery attempts, and other common tracking problems.",
+    tags: ["Troubleshooting", "Delivery issues"],
+  },
+  {
+    number: "04",
+    icon: "¤",
+    title: "Shipping charges and pricing",
+    description:
+      "Find information about the factors that can affect shipping costs, such as parcel weight, dimensions, destination, and service type.",
+    tags: ["Shipping costs", "Service options"],
+  },
+  {
+    number: "05",
+    icon: "▣",
+    title: "Courier services and coverage",
+    description:
+      "Explore courier profiles and learn about the services, destinations, and delivery options described in each courier's guide.",
+    tags: ["Courier services", "Destinations"],
+  },
+  {
+    number: "06",
+    icon: "⌘",
+    title: "Business and API integrations",
+    description:
+      "Explore integration guidance for businesses that want to connect shipping operations, manage tracking information, or work with courier APIs.",
+    tags: ["Business tools", "API guidance"],
+  },
+  {
+    number: "07",
+    icon: "◷",
+    title: "Service updates and notices",
+    description:
+      "Check courier-specific guide pages for published service notices, operational information, and updates where available.",
+    tags: ["Service notices", "Updates"],
+  },
+  {
+    number: "08",
+    icon: "?",
+    title: "Frequently asked questions",
+    description:
+      "Find answers to common questions about tracking numbers, shipment progress, delivery information, and courier services.",
+    tags: ["Quick answers", "Helpful information"],
+  },
+];
+
+function getInitials(name) {
+  return name
+    .split(/[\s-]+/)
+    .filter(Boolean)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 3)
+    .toUpperCase();
+}
+
+export default function GuidesExplorer() {
+  const [search, setSearch] = useState("");
+
+  const filteredCouriers = useMemo(() => {
+    const query = search.trim().toLowerCase();
+
+    return couriers.filter((courier) => {
+      return (
+        !query ||
+        `${courier.name} ${courier.country} ${courier.id}`
+          .toLowerCase()
+          .includes(query)
+      );
+    });
+  }, [search]);
+
+  return (
+    <div className={`${styles.page} ${styles.guidesLanding}`}>
+      <Breadcrumbs items={[{ label: "Guides", href: "/guides" }]} />
+
+     
+<header className={styles.guidesHero}>
+  <div className={styles.guidesHeroMain}>
+    <span className={styles.landingEyebrow}>
+      TRACKALLINONE RESOURCE CENTRE
+    </span>
+
+    <h1>
+      Everything you need to know about courier services.
+    </h1>
+
+    <p>
+      Explore practical courier information, shipment tracking
+      instructions, delivery statuses, common problems, shipping
+      information, and business integration guides.
+    </p>
+
+   <button
+  type="button"
+  className={styles.heroBrowseButton}
+  onClick={() => {
+    document.getElementById("courier-directory")?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  }}
+>
+  Find your courier <span aria-hidden="true">↓</span>
+</button>
+  </div>
+
+  <div className={styles.guidesHeroPanel}>
+    <span className={styles.heroPanelEyebrow}>
+      INSIDE OUR GUIDES
+    </span>
+
+    <h2>Explore useful courier information</h2>
+
+    <div className={styles.heroFeatureList}>
+      <div>
+        <span>01</span>
+        <p>Shipment tracking instructions</p>
+      </div>
+      <div>
+        <span>02</span>
+        <p>Tracking statuses and delivery stages</p>
+      </div>
+      <div>
+        <span>03</span>
+        <p>Common problems and solutions</p>
+      </div>
+      <div>
+        <span>04</span>
+        <p>Shipping information and integrations</p>
+      </div>
+    </div>
+  </div>
+
+  <div className={styles.heroBottom}>
+    <div>
+      <span className={styles.heroBottomIcon}>⌕</span>
+      <div>
+        <strong>Find a courier</strong>
+        <small>Browse courier profiles</small>
+      </div>
+    </div>
+
+    <div>
+      <span className={styles.heroBottomIcon}>▤</span>
+      <div>
+        <strong>Learn and understand</strong>
+        <small>Explore detailed guides</small>
+      </div>
+    </div>
+
+    <div>
+      <span className={styles.heroBottomIcon}>↗</span>
+      <div>
+        <strong>Track a shipment</strong>
+        <small>Check available tracking updates</small>
+      </div>
+    </div>
+  </div>
+</header>
+
+
+      <div className={styles.landingLayout}>
+        <aside
+  className={styles.courierSidebar}
+  id="courier-directory"
+>
+          <div className={styles.sidebarHeading}>
+            <div>
+              <span className={styles.landingEyebrow}>FIND A COURIER</span>
+              <h2>Browse couriers</h2>
+            </div>
+
+            <span className={styles.sidebarCount}>
+              {filteredCouriers.length}
+            </span>
+          </div>
+
+          <div className={styles.sidebarSearch}>
+            <span aria-hidden="true">⌕</span>
+            <input
+              type="search"
+              aria-label="Search couriers by name or country"
+              placeholder="Search couriers..."
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+
+            {search && (
+              <button
+                type="button"
+                onClick={() => setSearch("")}
+                aria-label="Clear courier search"
+              >
+                ×
+              </button>
+            )}
+          </div>
+
+          <div className={styles.courierList}>
+            {filteredCouriers.length > 0 ? (
+              filteredCouriers.map((courier) => (
+                <Link
+                  href={`/guides/${courier.id}`}
+                  className={styles.courierListItem}
+                  key={courier.id}
+                >
+                  <span className={styles.courierAvatar}>
+                    <span className={styles.courierInitials}>
+                      {getInitials(courier.name)}
+                    </span>
+
+                    <Image
+                      src={`/images/couriers/${courier.id}.webp`}
+                      alt=""
+                      fill
+                      sizes="48px"
+                      className={styles.courierAvatarImage}
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                      }}
+                    />
+                  </span>
+
+                  <span className={styles.courierListText}>
+                    <strong>{courier.name}</strong>
+                    <small>{courier.country}</small>
+                  </span>
+
+                  <span className={styles.courierListArrow} aria-hidden="true">
+                    →
+                  </span>
+                </Link>
+              ))
+            ) : (
+              <div className={styles.sidebarEmpty}>
+                <strong>No couriers found</strong>
+                <p>Try another courier name or country.</p>
+                <button type="button" onClick={() => setSearch("")}>
+                  Show all couriers
+                </button>
+              </div>
+            )}
+          </div>
+
+          <p className={styles.sidebarNote}>
+            Select a courier to open its dedicated guide.
+          </p>
+        </aside>
+
+        <main className={styles.landingMain}>
+          <section className={styles.topicsIntro}>
+            <span className={styles.landingEyebrow}>EXPLORE OUR RESOURCES</span>
+            <h2>What can you learn from our courier guides?</h2>
+            <p>
+              Each courier guide brings together relevant information for
+              that service. Available details vary by courier and are
+              presented on the individual guide pages.
+            </p>
+          </section>
+
+          <div className={styles.topicGrid}>
+            {guideTopics.map((topic) => (
+              <article className={styles.topicCard} key={topic.number}>
+                <div className={styles.topicCardTop}>
+                  <span className={styles.topicIcon} aria-hidden="true">
+                    {topic.icon}
+                  </span>
+                  <span className={styles.topicNumber}>{topic.number}</span>
+                </div>
+
+                <h3>{topic.title}</h3>
+                <p>{topic.description}</p>
+
+                <div className={styles.topicTags}>
+                  {topic.tags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <section className={styles.landingCallout}>
+            <div>
+              <span className={styles.landingEyebrow}>NEED TO TRACK A PARCEL?</span>
+              <h2>Go straight to shipment tracking.</h2>
+              <p>
+                Enter your tracking number on TrackAllInOne to check for
+                available shipment updates.
+              </p>
+            </div>
+
+            <Link href="/" className={styles.landingCta}>
+              Track a parcel <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+
+          <section className={styles.directoryNote}>
+            <h2>Looking for a courier profile?</h2>
+            <p>
+              Visit our courier directory to explore company profiles and
+              available courier information.
+            </p>
+            <Link href="/couriers">
+              Browse courier directory <span aria-hidden="true">→</span>
+            </Link>
+          </section>
+        </main>
+      </div>
+    </div>
+  );
+}
+
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\sanity\env.js
+====================================================================================================
+export const apiVersion =
+  process.env.NEXT_PUBLIC_SANITY_API_VERSION || '2026-10-11'
+
+export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET;
+export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
+
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\sanity\lib\client.js
+====================================================================================================
+
+import { createClient } from "next-sanity";
+
+import { apiVersion, dataset, projectId } from "../env";
+
+export const client = createClient({
+  projectId,
+  dataset,
+  apiVersion,
+  useCdn: true,
+});
+
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\sanity\lib\image.js
+====================================================================================================
+import createImageUrlBuilder from '@sanity/image-url'
+
+import { dataset, projectId } from '../env'
+
+// https://www.sanity.io/docs/image-url
+const builder = createImageUrlBuilder({ projectId, dataset })
+
+export const urlFor = (source) => {
+  return builder.image(source)
+}
+
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\sanity\lib\live.js
+====================================================================================================
+// Querying with "sanityFetch" will keep content automatically updated
+// Before using it, import and render "<SanityLive />" in your layout, see
+// https://github.com/sanity-io/next-sanity#live-content-api for more information.
+import { defineLive } from "next-sanity/live";
+import { client } from './client'
+
+export const { sanityFetch, SanityLive } = defineLive({
+  client,
+});
+
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\sanity\schemaTypes\authorType.js
+====================================================================================================
+import {UserIcon} from '@sanity/icons/User'
+import {defineArrayMember, defineField, defineType} from 'sanity'
+
+export const authorType = defineType({
+  name: 'author',
+  title: 'Author',
+  type: 'document',
+  icon: UserIcon,
+  fields: [
+    defineField({
+      name: 'name',
+      type: 'string',
+    }),
+    defineField({
+      name: 'slug',
+      type: 'slug',
+      options: {
+        source: 'name',
+      },
+    }),
+    defineField({
+      name: 'image',
+      type: 'image',
+      options: {
+        hotspot: true,
+      },
+    }),
+    defineField({
+      name: 'bio',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'block',
+          styles: [{title: 'Normal', value: 'normal'}],
+          lists: [],
+        }),
+      ],
+    }),
+  ],
+  preview: {
+    select: {
+      title: 'name',
+      media: 'image',
+    },
+  },
+})
+
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\sanity\schemaTypes\blockContentType.js
+====================================================================================================
+import {defineType, defineArrayMember} from 'sanity'
+import {ImageIcon} from '@sanity/icons/Image'
+
+/**
+ * This is the schema type for block content used in the post document type
+ * Importing this type into the studio configuration's `schema` property
+ * lets you reuse it in other document types with:
+ *  {
+ *    name: 'someName',
+ *    title: 'Some title',
+ *    type: 'blockContent'
+ *  }
+ */
+
+export const blockContentType = defineType({
+  title: 'Block Content',
+  name: 'blockContent',
+  type: 'array',
+  of: [
+    defineArrayMember({
+      type: 'block',
+      // Styles let you define what blocks can be marked up as. The default
+      // set corresponds with HTML tags, but you can set any title or value
+      // you want, and decide how you want to deal with it where you want to
+      // use your content.
+      styles: [
+        {title: 'Normal', value: 'normal'},
+        {title: 'H1', value: 'h1'},
+        {title: 'H2', value: 'h2'},
+        {title: 'H3', value: 'h3'},
+        {title: 'H4', value: 'h4'},
+        {title: 'Quote', value: 'blockquote'},
+      ],
+      lists: [{title: 'Bullet', value: 'bullet'}],
+      // Marks let you mark up inline text in the Portable Text Editor
+      marks: {
+        // Decorators usually describe a single property – e.g. a typographic
+        // preference or highlighting
+        decorators: [
+          {title: 'Strong', value: 'strong'},
+          {title: 'Emphasis', value: 'em'},
+        ],
+        // Annotations can be any object structure – e.g. a link or a footnote.
+        annotations: [
+          {
+            title: 'URL',
+            name: 'link',
+            type: 'object',
+            fields: [
+              {
+                title: 'URL',
+                name: 'href',
+                type: 'url',
+              },
+            ],
+          },
+        ],
+      },
+    }),
+    // You can add additional types here. Note that you can't use
+    // primitive types such as 'string' and 'number' in the same array
+    // as a block type.
+    defineArrayMember({
+      type: 'image',
+      icon: ImageIcon,
+      options: {hotspot: true},
+      fields: [
+        {
+          name: 'alt',
+          type: 'string',
+          title: 'Alternative Text',
+        }
+      ]
+    }),
+  ],
+})
+
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\sanity\schemaTypes\categoryType.js
+====================================================================================================
+import {TagIcon} from '@sanity/icons/Tag'
+import {defineField, defineType} from 'sanity'
+
+export const categoryType = defineType({
+  name: 'category',
+  title: 'Category',
+  type: 'document',
+  icon: TagIcon,
+  fields: [
+    defineField({
+      name: 'title',
+      type: 'string',
+    }),
+    defineField({
+      name: 'slug',
+      type: 'slug',
+      options: {
+        source: 'title',
+      },
+    }),
+    defineField({
+      name: 'description',
+      type: 'text',
+    }),
+  ],
+})
+
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\sanity\schemaTypes\courierGuideType.js
+====================================================================================================
+
+import { defineArrayMember, defineField, defineType } from "sanity";
+
+const courierOptions = [
+  { title: "TCS", value: "tcs" },
+  { title: "Leopards Courier", value: "leopards" },
+  { title: "BlueEx", value: "blueex" },
+  { title: "M&P Courier", value: "mp" },
+  { title: "Pakistan Post", value: "pakistan-post" },
+  { title: "Trax", value: "trax" },
+  { title: "USPS", value: "usps" },
+  { title: "FedEx", value: "fedex" },
+  { title: "UPS", value: "ups" },
+  { title: "DHL", value: "dhl" },
+  { title: "Aramex", value: "aramex" },
+  { title: "SF Express", value: "sf-express" },
+  { title: "Royal Mail", value: "royal-mail" },
+  { title: "Evri", value: "evri" },
+  { title: "Canada Post", value: "canada-post" },
+  { title: "Australia Post", value: "australia-post" },
+  { title: "Japan Post", value: "japan-post" },
+  { title: "India Post", value: "india-post" },
+  { title: "Poste Italiane", value: "poste-italiane" },
+  { title: "Correos", value: "correos" },
+  { title: "GLS", value: "gls" },
+  { title: "DPD Europe & UK", value: "dpd" },
+];
+
+export const courierGuideType = defineType({
+  name: "courierGuide",
+  title: "Courier Tracking Guide",
+  type: "document",
+
+  groups: [
+    { name: "basic", title: "Basic Information", default: true },
+    { name: "tracking", title: "Tracking Information" },
+    { name: "statuses", title: "Tracking Statuses" },
+    { name: "delivery", title: "Delivery Lifecycle" },
+    { name: "business", title: "Business Integration" },
+    { name: "charges", title: "Shipping Charges" },
+    { name: "problems", title: "Tracking Problems" },
+    { name: "faqs", title: "FAQs" },
+    { name: "seo", title: "SEO & Publishing" },
+  ],
+
+  fields: [
+    // BASIC INFORMATION
+    defineField({
+      name: "courierId",
+      title: "Courier",
+      type: "string",
+      group: "basic",
+      options: {
+        layout: "dropdown",
+        list: courierOptions,
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+
+    defineField({
+      name: "pageTitle",
+      title: "Page Heading",
+      type: "string",
+      group: "basic",
+      validation: (Rule) => Rule.required().max(100),
+    }),
+
+    defineField({
+      name: "introduction",
+      title: "Introduction",
+      description: "A short introduction displayed near the top of the guide.",
+      type: "text",
+      rows: 4,
+      group: "basic",
+      validation: (Rule) => Rule.required().max(500),
+    }),
+
+    defineField({
+      name: "heroDescription",
+      title: "Hero Description",
+      type: "text",
+      rows: 3,
+      group: "basic",
+      validation: (Rule) => Rule.max(250),
+    }),
+
+    // TRACKING INFORMATION
+    defineField({
+      name: "trackingNumberInfo",
+      title: "Tracking Number Explanation",
+      description: "Explain where customers can find their tracking number and how it works.",
+      type: "blockContent",
+      group: "tracking",
+    }),
+
+    defineField({
+      name: "trackingNumberExamples",
+      title: "Tracking Number Examples",
+      description: "Add only formats and examples verified from reliable sources.",
+      type: "array",
+      group: "tracking",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "label",
+              title: "Format Name",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "example",
+              title: "Example",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "description",
+              title: "Explanation",
+              type: "text",
+              rows: 2,
+            }),
+          ],
+          preview: {
+            select: {
+              title: "label",
+              subtitle: "example",
+            },
+          },
+        }),
+      ],
+    }),
+
+    defineField({
+      name: "howToTrack",
+      title: "How to Track a Shipment",
+      type: "blockContent",
+      group: "tracking",
+    }),
+
+    defineField({
+      name: "whenToTrack",
+      title: "When Should Customers Track?",
+      type: "blockContent",
+      group: "tracking",
+    }),
+
+    // TRACKING STATUSES
+    defineField({
+      name: "trackingStatuses",
+      title: "Tracking Status Explanations",
+      type: "array",
+      group: "statuses",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "status",
+              title: "Status Name",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "meaning",
+              title: "What It Means",
+              type: "text",
+              rows: 3,
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "nextStep",
+              title: "What Should the Customer Do?",
+              type: "text",
+              rows: 2,
+            }),
+          ],
+          preview: {
+            select: {
+              title: "status",
+              subtitle: "meaning",
+            },
+          },
+        }),
+      ],
+    }),
+
+    // DELIVERY LIFECYCLE
+    defineField({
+      name: "deliveryStages",
+      title: "Shipment Delivery Stages",
+      description: "Add the stages in their usual chronological order.",
+      type: "array",
+      group: "delivery",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "stage",
+              title: "Stage Name",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "description",
+              title: "Stage Description",
+              type: "text",
+              rows: 3,
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: {
+              title: "stage",
+              subtitle: "description",
+            },
+          },
+        }),
+      ],
+    }),
+
+    // BUSINESS INTEGRATION
+    defineField({
+      name: "integrationOverview",
+      title: "Business Integration Overview",
+      type: "blockContent",
+      group: "business",
+    }),
+
+    defineField({
+      name: "integrationMethods",
+      title: "Available Integration Methods",
+      type: "array",
+      group: "business",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "method",
+              title: "Integration Method",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "description",
+              title: "Description",
+              type: "text",
+              rows: 3,
+            }),
+          ],
+          preview: {
+            select: {
+              title: "method",
+              subtitle: "description",
+            },
+          },
+        }),
+      ],
+    }),
+
+    // SHIPPING CHARGES
+    defineField({
+      name: "chargesOverview",
+      title: "Shipping Charges Overview",
+      type: "blockContent",
+      group: "charges",
+    }),
+
+    defineField({
+      name: "chargeFactors",
+      title: "Factors Affecting Delivery Charges",
+      type: "array",
+      group: "charges",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "factor",
+              title: "Pricing Factor",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "description",
+              title: "Explanation",
+              type: "text",
+              rows: 2,
+            }),
+          ],
+          preview: {
+            select: {
+              title: "factor",
+              subtitle: "description",
+            },
+          },
+        }),
+      ],
+    }),
+
+    // TRACKING PROBLEMS
+    defineField({
+      name: "commonIssues",
+      title: "Common Tracking Problems",
+      type: "array",
+      group: "problems",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "issue",
+              title: "Problem",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "reason",
+              title: "Possible Reason",
+              type: "text",
+              rows: 2,
+            }),
+            defineField({
+              name: "solution",
+              title: "Recommended Solution",
+              type: "text",
+              rows: 3,
+            }),
+          ],
+          preview: {
+            select: {
+              title: "issue",
+              subtitle: "reason",
+            },
+          },
+        }),
+      ],
+    }),
+
+    // FAQS
+    defineField({
+      name: "faqs",
+      title: "Frequently Asked Questions",
+      type: "array",
+      group: "faqs",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "question",
+              title: "Question",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: "answer",
+              title: "Answer",
+              type: "text",
+              rows: 4,
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: {
+              title: "question",
+              subtitle: "answer",
+            },
+          },
+        }),
+      ],
+    }),
+
+    // SEO AND PUBLISHING
+    defineField({
+      name: "seoTitle",
+      title: "SEO Title",
+      type: "string",
+      group: "seo",
+      validation: (Rule) => Rule.max(60),
+    }),
+
+    defineField({
+      name: "seoDescription",
+      title: "SEO Meta Description",
+      type: "text",
+      rows: 3,
+      group: "seo",
+      validation: (Rule) => Rule.max(160),
+    }),
+
+    defineField({
+      name: "lastVerifiedAt",
+      title: "Content Last Verified",
+      type: "date",
+      group: "seo",
+    }),
+
+    defineField({
+      name: "publishedAt",
+      title: "Guide Publication Date",
+      type: "datetime",
+      group: "seo",
+    }),
+  ],
+
+  preview: {
+    select: {
+      title: "pageTitle",
+      courierId: "courierId",
+      publishedAt: "publishedAt",
+    },
+    prepare({ title, courierId, publishedAt }) {
+      return {
+        title: title || "Untitled Courier Guide",
+        subtitle: `${courierId || "No courier selected"}${
+          publishedAt ? ` • ${new Date(publishedAt).toLocaleDateString()}` : " • Draft"
+        }`,
+      };
+    },
+  },
+});
+
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\sanity\schemaTypes\courierProfileType.js
+====================================================================================================
+
+import { defineType, defineField, defineArrayMember } from "sanity";
+
+export const courierProfileType = defineType({
+  name: "courierProfile",
+  title: "Courier Profile",
+  type: "document",
+
+  groups: [
+    {
+      name: "basic",
+      title: "Basic Information",
+      default: true,
+    },
+    {
+      name: "company",
+      title: "Company Information",
+    },
+    {
+      name: "coverage",
+      title: "Countries & Coverage",
+    },
+    {
+      name: "offices",
+      title: "Office Network",
+    },
+    {
+      name: "services",
+      title: "Services",
+    },
+    {
+      name: "content",
+      title: "Page Content",
+    },
+    {
+      name: "faqs",
+      title: "FAQs",
+    },
+    {
+      name: "seo",
+      title: "SEO & Verification",
+    },
+    {
+      name: "sources",
+      title: "Sources",
+    },
+  ],
+
+  fields: [
+    // ==========================================
+    // BASIC INFORMATION
+    // ==========================================
+
+    defineField({
+      name: "courierId",
+      title: "Courier ID",
+      type: "string",
+      group: "basic",
+      description:
+        "Must exactly match the courier ID in src/data/couriers.js.",
+      options: {
+        list: [
+          { title: "TCS", value: "tcs" },
+          { title: "Leopards Courier", value: "leopards" },
+          { title: "BlueEx", value: "blueex" },
+          { title: "M&P Courier", value: "mp" },
+          { title: "Pakistan Post", value: "pakistan-post" },
+          { title: "Trax", value: "trax" },
+          { title: "USPS", value: "usps" },
+          { title: "FedEx", value: "fedex" },
+          { title: "UPS", value: "ups" },
+          { title: "DHL", value: "dhl" },
+          { title: "Aramex", value: "aramex" },
+          { title: "SF Express", value: "sf-express" },
+          { title: "Royal Mail", value: "royal-mail" },
+          { title: "Evri", value: "evri" },
+          { title: "Canada Post", value: "canada-post" },
+          { title: "Australia Post", value: "australia-post" },
+          { title: "Japan Post", value: "japan-post" },
+          { title: "India Post", value: "india-post" },
+          { title: "Poste Italiane", value: "poste-italiane" },
+          { title: "Correos", value: "correos" },
+          { title: "GLS", value: "gls" },
+          { title: "DPD", value: "dpd" },
+        ],
+      },
+     
+validation: (Rule) =>
+  Rule.required().custom(async (value, context) => {
+    if (!value) return true;
+
+    const { document, getClient } = context;
+
+    const documentId = document?._id?.replace(/^drafts\./, "");
+
+    if (!documentId) {
+      return "Unable to verify this courier ID. Please try again.";
+    }
+
+    const draftId = `drafts.${documentId}`;
+
+    const client = getClient({ apiVersion: "2025-01-01" });
+
+    const duplicate = await client.fetch(
+      `count(*[
+        _type == "courierProfile" &&
+        courierId == $courierId &&
+        _id != $documentId &&
+        _id != $draftId
+      ])`,
+      {
+        courierId: value,
+        documentId,
+        draftId,
+      }
+    );
+
+    return duplicate === 0
+      ? true
+      : "A profile for this courier ID already exists.";
+  }),
+    }),
+
+    defineField({
+      name: "companyName",
+      title: "Company Name",
+      type: "string",
+      group: "basic",
+      validation: (Rule) => Rule.required(),
+    }),
+
+    defineField({
+      name: "shortDescription",
+      title: "Short Description",
+      type: "text",
+      rows: 3,
+      group: "basic",
+      description:
+        "A concise company description for introductory use.",
+    }),
+
+    defineField({
+      name: "companyLogo",
+      title: "Company Logo",
+      type: "image",
+      group: "basic",
+      options: {
+        hotspot: true,
+      },
+      fields: [
+        defineField({
+          name: "alt",
+          title: "Alternative Text",
+          type: "string",
+        }),
+      ],
+    }),
+
+    // ==========================================
+    // COMPANY INFORMATION
+    // ==========================================
+
+    defineField({
+      name: "foundedYear",
+      title: "Founded Year",
+      type: "string",
+      group: "company",
+      description:
+        "Enter the year or an approximate period when reliably documented.",
+    }),
+
+    defineField({
+      name: "foundingLocation",
+      title: "Founding Location",
+      type: "string",
+      group: "company",
+    }),
+
+    defineField({
+      name: "headquarters",
+      title: "Headquarters",
+      type: "string",
+      group: "company",
+      description:
+        "Enter the current headquarters location, if verified.",
+    }),
+
+    defineField({
+      name: "countryOfOrigin",
+      title: "Country of Origin",
+      type: "string",
+      group: "company",
+    }),
+
+    defineField({
+      name: "companyType",
+      title: "Company Type",
+      type: "string",
+      group: "company",
+      description:
+        "For example: National postal operator, private courier, or international logistics company.",
+    }),
+
+    defineField({
+      name: "parentCompany",
+      title: "Parent Company",
+      type: "string",
+      group: "company",
+      description:
+        "Optional. Enter the parent organization where applicable.",
+    }),
+
+    defineField({
+      name: "companyOverview",
+      title: "Company Overview",
+      type: "blockContent",
+      group: "content",
+      description:
+        "Explain what the company does, who it serves, and its position in the delivery industry.",
+    }),
+
+    defineField({
+      name: "companyHistory",
+      title: "Company History",
+      type: "blockContent",
+      group: "content",
+      description:
+        "Cover its founding, major developments, milestones, and ownership changes where relevant.",
+    }),
+
+    // ==========================================
+    // COUNTRIES & COVERAGE
+    // ==========================================
+
+    defineField({
+      name: "coverageOverview",
+      title: "Coverage Overview",
+      type: "blockContent",
+      group: "coverage",
+      description:
+        "Explain the company's overall geographical coverage and how its network operates.",
+    }),
+
+    defineField({
+      name: "operatingCountries",
+      title: "Operating Countries",
+      type: "array",
+      group: "coverage",
+      description:
+        "Distinguish direct company operations from partner-based delivery coverage.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "country",
+              title: "Country",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+
+            defineField({
+              name: "coverageType",
+              title: "Coverage Type",
+              type: "string",
+              options: {
+                list: [
+                  {
+                    title: "Direct Operations",
+                    value: "direct",
+                  },
+                  {
+                    title: "Partner Network",
+                    value: "partner",
+                  },
+                  {
+                    title: "Limited / Selected Services",
+                    value: "limited",
+                  },
+                  {
+                    title: "Service-Dependent",
+                    value: "service-dependent",
+                  },
+                ],
+              },
+              validation: (Rule) => Rule.required(),
+            }),
+
+            defineField({
+              name: "details",
+              title: "Coverage Details",
+              type: "text",
+              rows: 3,
+            }),
+          ],
+          preview: {
+            select: {
+              title: "country",
+              subtitle: "coverageType",
+            },
+          },
+        }),
+      ],
+    }),
+
+    // ==========================================
+    // OFFICE NETWORK
+    // ==========================================
+
+    defineField({
+      name: "officeNetworkOverview",
+      title: "Office Network Overview",
+      type: "blockContent",
+      group: "offices",
+      description:
+        "Describe branches, sorting facilities, service points, or postal offices.",
+    }),
+
+    defineField({
+      name: "officeCount",
+      title: "Total Office / Branch Count",
+      type: "number",
+      group: "offices",
+      description:
+        "Optional. Enter only a reliably verified number. Leave empty if no dependable figure is available.",
+      validation: (Rule) => Rule.min(0).integer(),
+    }),
+
+    defineField({
+      name: "officeCountDescription",
+      title: "Office Count Explanation",
+      type: "text",
+      rows: 3,
+      group: "offices",
+      description:
+        "Explain what the number represents, its geographical scope, and any limitations.",
+    }),
+
+    defineField({
+      name: "officeCountVerifiedAt",
+      title: "Office Count Last Verified",
+      type: "date",
+      group: "offices",
+    }),
+
+    defineField({
+      name: "officeLocations",
+      title: "Office Distribution",
+      type: "array",
+      group: "offices",
+      description:
+        "Optional regional or city-level distribution. Do not enter estimated figures as confirmed counts.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "country",
+              title: "Country",
+              type: "string",
+            }),
+
+            defineField({
+              name: "region",
+              title: "State / Province / Region",
+              type: "string",
+            }),
+
+            defineField({
+              name: "city",
+              title: "City",
+              type: "string",
+            }),
+
+            defineField({
+              name: "officeCount",
+              title: "Number of Offices",
+              type: "number",
+              validation: (Rule) => Rule.min(0).integer(),
+            }),
+
+            defineField({
+              name: "details",
+              title: "Additional Details",
+              type: "text",
+              rows: 2,
+            }),
+          ],
+          preview: {
+            select: {
+              title: "city",
+              subtitle: "country",
+            },
+          },
+        }),
+      ],
+    }),
+
+    // ==========================================
+    // SERVICES
+    // ==========================================
+
+    defineField({
+      name: "servicesOverview",
+      title: "Services Overview",
+      type: "blockContent",
+      group: "services",
+      description:
+        "Explain the company's main delivery, postal, freight, and logistics services.",
+    }),
+
+    defineField({
+      name: "services",
+      title: "Individual Services",
+      type: "array",
+      group: "services",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "name",
+              title: "Service Name",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+
+            defineField({
+              name: "description",
+              title: "Service Description",
+              type: "text",
+              rows: 3,
+            }),
+
+            defineField({
+              name: "serviceType",
+              title: "Service Category",
+              type: "string",
+              options: {
+                list: [
+                  { title: "Domestic Delivery", value: "domestic" },
+                  { title: "International Delivery", value: "international" },
+                  { title: "Express Delivery", value: "express" },
+                  { title: "Postal Services", value: "postal" },
+                  { title: "Freight & Cargo", value: "freight" },
+                  { title: "E-commerce Logistics", value: "ecommerce" },
+                  { title: "Business Logistics", value: "business" },
+                  { title: "Other", value: "other" },
+                ],
+              },
+            }),
+          ],
+          preview: {
+            select: {
+              title: "name",
+              subtitle: "serviceType",
+            },
+          },
+        }),
+      ],
+    }),
+
+    // ==========================================
+    // LOGISTICS NETWORK
+    // ==========================================
+
+    defineField({
+      name: "logisticsNetwork",
+      title: "Logistics Network",
+      type: "blockContent",
+      group: "content",
+      description:
+        "Describe sorting facilities, transportation, distribution, delivery partners, and network operations.",
+    }),
+
+    // ==========================================
+    // TRACKING INFORMATION
+    // ==========================================
+
+    defineField({
+      name: "trackingInformation",
+      title: "Tracking Information",
+      type: "blockContent",
+      group: "content",
+      description:
+        "Explain how this company's tracking system works, what customers can expect, and any relevant limitations.",
+    }),
+
+    // ==========================================
+    // CUSTOMER SUPPORT
+    // ==========================================
+
+    defineField({
+      name: "customerSupport",
+      title: "Customer Support",
+      type: "blockContent",
+      group: "content",
+      description:
+        "Explain the company's official support options and how customers can request assistance.",
+    }),
+
+    // ==========================================
+    // FAQS
+    // ==========================================
+
+    defineField({
+      name: "faqs",
+      title: "Courier FAQs",
+      type: "array",
+      group: "faqs",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "question",
+              title: "Question",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+
+            defineField({
+              name: "answer",
+              title: "Answer",
+              type: "text",
+              rows: 4,
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: {
+              title: "question",
+            },
+          },
+        }),
+      ],
+    }),
+
+    // ==========================================
+    // SEO & VERIFICATION
+    // ==========================================
+
+    defineField({
+      name: "seoTitle",
+      title: "SEO Title",
+      type: "string",
+      group: "seo",
+      validation: (Rule) => Rule.max(70),
+    }),
+
+    defineField({
+      name: "seoDescription",
+      title: "SEO Meta Description",
+      type: "text",
+      rows: 3,
+      group: "seo",
+      validation: (Rule) => Rule.max(160),
+    }),
+
+    defineField({
+      name: "lastVerifiedAt",
+      title: "Profile Last Verified",
+      type: "date",
+      group: "seo",
+      description:
+        "The date when the profile's factual information was last checked.",
+    }),
+
+    // ==========================================
+    // SOURCES
+    // ==========================================
+
+    defineField({
+      name: "sources",
+      title: "Information Sources",
+      type: "array",
+      group: "sources",
+      description:
+        "Record the sources used to verify company information, coverage, services, and office figures.",
+      of: [
+        defineArrayMember({
+          type: "object",
+          fields: [
+            defineField({
+              name: "sourceName",
+              title: "Source Name",
+              type: "string",
+              validation: (Rule) => Rule.required(),
+            }),
+
+            defineField({
+              name: "url",
+              title: "Source URL",
+              type: "url",
+              validation: (Rule) => Rule.required(),
+            }),
+
+            defineField({
+              name: "sourceType",
+              title: "Source Type",
+              type: "string",
+              options: {
+                list: [
+                  { title: "Official Company Website", value: "official" },
+                  { title: "Government Source", value: "government" },
+                  { title: "Company Report", value: "report" },
+                  { title: "Reliable News Source", value: "news" },
+                  { title: "Other", value: "other" },
+                ],
+              },
+            }),
+
+            defineField({
+              name: "checkedAt",
+              title: "Date Checked",
+              type: "date",
+            }),
+
+            defineField({
+              name: "notes",
+              title: "What This Source Verifies",
+              type: "text",
+              rows: 3,
+            }),
+          ],
+          preview: {
+            select: {
+              title: "sourceName",
+              subtitle: "sourceType",
+            },
+          },
+        }),
+      ],
+    }),
+  ],
+
+  preview: {
+    select: {
+      title: "companyName",
+      subtitle: "courierId",
+      media: "companyLogo",
+    },
+  },
+});
+
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\sanity\schemaTypes\index.js
+====================================================================================================
+
+import { blockContentType } from "./blockContentType";
+import { categoryType } from "./categoryType";
+import { postType } from "./postType";
+import { authorType } from "./authorType";
+import { courierProfileType } from "./courierProfileType";
+import { courierGuideType } from "./courierGuideType";
+
+export const schema = {
+  types: [
+    blockContentType,
+    categoryType,
+    postType,
+    authorType,
+    courierProfileType,
+    courierGuideType,
+  ],
+};
+
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\sanity\schemaTypes\postType.js
+====================================================================================================
+import { defineArrayMember, defineField, defineType } from 'sanity'
+
+export const postType = defineType({
+  name: 'post',
+  title: 'Post',
+  type: 'document',
+
+  fields: [
+    defineField({
+      name: 'title',
+      title: 'Article Title',
+      type: 'string',
+      validation: (Rule) => Rule.required().max(100),
+    }),
+
+    defineField({
+      name: 'slug',
+      title: 'URL Slug',
+      type: 'slug',
+      options: {
+        source: 'title',
+        maxLength: 96,
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+
+    defineField({
+      name: 'courierId',
+      title: 'Courier',
+      type: 'string',
+      options: {
+        layout: 'dropdown',
+        list: [
+          { title: 'TCS', value: 'tcs' },
+          { title: 'Leopards Courier', value: 'leopards' },
+          { title: 'BlueEx', value: 'blueex' },
+          { title: 'M&P Courier', value: 'mp' },
+          { title: 'Pakistan Post', value: 'pakistan-post' },
+          { title: 'Trax', value: 'trax' },
+          { title: 'USPS', value: 'usps' },
+          { title: 'FedEx', value: 'fedex' },
+          { title: 'UPS', value: 'ups' },
+          { title: 'DHL', value: 'dhl' },
+          { title: 'Aramex', value: 'aramex' },
+          { title: 'SF Express', value: 'sf-express' },
+          { title: 'Royal Mail', value: 'royal-mail' },
+          { title: 'Evri', value: 'evri' },
+          { title: 'Canada Post', value: 'canada-post' },
+          { title: 'Australia Post', value: 'australia-post' },
+          { title: 'Japan Post', value: 'japan-post' },
+          { title: 'India Post', value: 'india-post' },
+          { title: 'Poste Italiane', value: 'poste-italiane' },
+          { title: 'Correos', value: 'correos' },
+          { title: 'GLS', value: 'gls' },
+          { title: 'DPD Europe & UK', value: 'dpd' },
+        ],
+      },
+      validation: (Rule) => Rule.required(),
+    }),
+
+    defineField({
+      name: 'excerpt',
+      title: 'Article Summary',
+      type: 'text',
+      rows: 3,
+      validation: (Rule) => Rule.max(250),
+    }),
+
+    defineField({
+      name: 'author',
+      title: 'Author',
+      type: 'reference',
+      to: [{ type: 'author' }],
+    }),
+
+    defineField({
+      name: 'mainImage',
+      title: 'Featured Image',
+      type: 'image',
+      options: { hotspot: true },
+      fields: [
+        defineField({
+          name: 'alt',
+          title: 'Alternative Text',
+          type: 'string',
+        }),
+      ],
+    }),
+
+    defineField({
+      name: 'categories',
+      title: 'Categories',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'reference',
+          to: [{ type: 'category' }],
+        }),
+      ],
+    }),
+
+    defineField({
+      name: 'publishedAt',
+      title: 'Publication Date',
+      type: 'datetime',
+      initialValue: () => new Date().toISOString(),
+      validation: (Rule) => Rule.required(),
+    }),
+
+    defineField({
+      name: 'updatedAt',
+      title: 'Last Updated',
+      type: 'datetime',
+    }),
+
+    defineField({
+      name: 'seoTitle',
+      title: 'SEO Title',
+      type: 'string',
+      validation: (Rule) => Rule.max(60),
+    }),
+
+    defineField({
+      name: 'seoDescription',
+      title: 'SEO Meta Description',
+      type: 'text',
+      rows: 3,
+      validation: (Rule) => Rule.max(160),
+    }),
+
+    defineField({
+      name: 'body',
+      title: 'Article Content',
+      type: 'blockContent',
+      validation: (Rule) => Rule.required(),
+    }),
+  ],
+
+  orderings: [
+    {
+      title: 'Newest First',
+      name: 'publishedAtDesc',
+      by: [{ field: 'publishedAt', direction: 'desc' }],
+    },
+  ],
+
+  preview: {
+    select: {
+      title: 'title',
+      courierId: 'courierId',
+      publishedAt: 'publishedAt',
+      media: 'mainImage',
+    },
+    prepare({ title, courierId, publishedAt, media }) {
+      const date = publishedAt
+        ? new Date(publishedAt).toLocaleDateString()
+        : 'Date not set'
+
+      return {
+        title,
+        subtitle: `${courierId || 'No courier selected'} • ${date}`,
+        media,
+      }
+    },
+  },
+})
+
+====================================================================================================
+FILE: C:\MyWebsites\trackallinone\src\sanity\structure.js
+====================================================================================================
+// https://www.sanity.io/docs/structure-builder-cheat-sheet
+export const structure = (S) =>
+  S.list()
+    .title('Blog')
+    .items([
+      S.documentTypeListItem('post').title('Posts'),
+      S.documentTypeListItem('category').title('Categories'),
+      S.documentTypeListItem('author').title('Authors'),
+      S.divider(),
+      ...S.documentTypeListItems().filter(
+        (item) => item.getId() && !['post', 'category', 'author'].includes(item.getId()),
+      ),
+    ])
+

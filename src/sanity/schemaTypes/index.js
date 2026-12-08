@@ -5,6 +5,7 @@ import { postType } from "./postType";
 import { authorType } from "./authorType";
 import { courierProfileType } from "./courierProfileType";
 import { courierGuideType } from "./courierGuideType";
+import { countryGuideType } from "./countryGuideType";
 
 export const schema = {
   types: [
@@ -14,5 +15,6 @@ export const schema = {
     authorType,
     courierProfileType,
     courierGuideType,
+    countryGuideType,
   ],
 };
