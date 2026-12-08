@@ -10,7 +10,7 @@ import styles from "./couriers.module.css";
 
 
 export const metadata = {
-  title: "Global Courier Directory | TrackAllInOne",
+  title: "Global Courier Directory",
   description:
     "Explore courier company profiles, including company history, headquarters, delivery coverage, office networks, services and tracking information.",
   alternates: {
@@ -30,45 +30,123 @@ export const metadata = {
   },
 };
 
+function CourierIcon({ children, size = 22 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  );
+}
+
+function BuildingIcon({ size }) {
+  return (
+    <CourierIcon size={size}>
+      <path d="M3 21h18" />
+      <path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16" />
+      <path d="M15 9h4a2 2 0 0 1 2 2v10" />
+      <path d="M9 7h2M9 11h2M9 15h2" />
+    </CourierIcon>
+  );
+}
+
+function PinIcon({ size }) {
+  return (
+    <CourierIcon size={size}>
+      <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </CourierIcon>
+  );
+}
+
+function GlobeIcon({ size }) {
+  return (
+    <CourierIcon size={size}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18" />
+      <path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" />
+    </CourierIcon>
+  );
+}
+
+function StoreIcon({ size }) {
+  return (
+    <CourierIcon size={size}>
+      <path d="M4 9 5.5 5h13L20 9" />
+      <path d="M4 9v11h16V9" />
+      <path d="M4 9h16" />
+      <path d="M9 20v-6h6v6" />
+    </CourierIcon>
+  );
+}
+
+function PackageIcon({ size }) {
+  return (
+    <CourierIcon size={size}>
+      <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" />
+      <path d="m3 8 9 5 9-5" />
+      <path d="M12 13v8" />
+    </CourierIcon>
+  );
+}
+
+function SearchIcon({ size }) {
+  return (
+    <CourierIcon size={size}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m21 21-4.5-4.5" />
+    </CourierIcon>
+  );
+}
+
 const profileTopics = [
   {
     number: "01",
-    icon: "🏢",
+    icon: <BuildingIcon />,
     title: "Company Background",
     description:
       "Learn about company introductions, history, founding year, country of origin, business type and important milestones.",
   },
   {
     number: "02",
-    icon: "📍",
+    icon: <PinIcon />,
     title: "Headquarters & Locations",
     description:
       "Explore headquarters information, operating locations, regional presence and available office or service-centre details.",
   },
   {
     number: "03",
-    icon: "🌍",
+    icon: <GlobeIcon />,
     title: "Delivery Coverage",
     description:
       "Understand the countries and regions served, including direct operations, partner networks and service-dependent coverage.",
   },
   {
     number: "04",
-    icon: "🏬",
+    icon: <StoreIcon />,
     title: "Office Network",
     description:
       "Find information about branch networks, office distribution, regional locations and available office details.",
   },
   {
     number: "05",
-    icon: "📦",
+    icon: <PackageIcon />,
     title: "Services & Solutions",
     description:
       "Discover available domestic, international, express, postal, freight, e-commerce and business delivery services.",
   },
   {
     number: "06",
-    icon: "🔎",
+    icon: <SearchIcon />,
     title: "Tracking & Customer Support",
     description:
       "Learn about shipment tracking options, tracking guidance, customer support information and frequently asked questions.",
@@ -146,7 +224,7 @@ export default function CouriersPage() {
             </div>
 
             <div className={`${styles.visualCard} ${styles.visualCardTop}`}>
-              <span className={styles.visualIcon}>🏢</span>
+              <span className={styles.visualIcon}><BuildingIcon /></span>
               <span>
                 <strong>Company profiles</strong>
                 <small>Background & history</small>
@@ -154,7 +232,7 @@ export default function CouriersPage() {
             </div>
 
             <div className={`${styles.visualCard} ${styles.visualCardBottom}`}>
-              <span className={styles.visualIcon}>🌍</span>
+              <span className={styles.visualIcon}><GlobeIcon /></span>
               <span>
                 <strong>Global coverage</strong>
                 <small>Locations & networks</small>

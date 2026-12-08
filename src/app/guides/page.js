@@ -2,7 +2,7 @@
 import GuidesExplorer from "./GuidesExplorer";
 
 export const metadata = {
-  title: "Courier Tracking Guides | TrackAllInOne",
+  title: "Courier Tracking Guides",
   description:
     "Explore courier tracking guides, country-specific courier information, shipment statuses, and delivery services.",
   alternates: {

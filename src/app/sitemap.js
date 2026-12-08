@@ -56,6 +56,42 @@ export default async function sitemap() {
     console.error("Could not fetch Sanity articles for sitemap:", error);
   }
 
+  // Category landing pages (the two categories that exist in Sanity).
+  const categoryUrls = ["tracking-guides", "technical-support"].map(
+    (slug) => ({
+      url: `${baseUrl}/guides/category/${slug}`,
+      lastModified: new Date(),
+    })
+  );
+
+  // Fetch published country guides from Sanity. Only guides that are
+  // actually published belong in the sitemap — the other ~193 country
+  // pages are noindex placeholders and are deliberately excluded.
+  let countryGuides = [];
+
+  try {
+    countryGuides = await client.fetch(
+      `*[
+        _type == "countryGuide" &&
+        !(_id in path("drafts.**")) &&
+        defined(slug.current) &&
+        defined(publishedAt) &&
+        publishedAt <= $now
+      ] {
+        "slug": slug.current,
+        "lastModified": _updatedAt
+      }`,
+      { now: new Date().toISOString() }
+    );
+  } catch (error) {
+    console.error("Could not fetch Sanity country guides for sitemap:", error);
+  }
+
+  const countryGuideUrls = countryGuides.map((guide) => ({
+    url: `${baseUrl}/guides/countries/${guide.slug}`,
+    lastModified: new Date(guide.lastModified || new Date()),
+  }));
+
   const articleUrls = articles.map((article) => ({
     url: `${baseUrl}/guides/${article.courierId}/${article.slug}`,
     lastModified: new Date(article.lastModified || new Date()),
@@ -65,6 +101,8 @@ export default async function sitemap() {
     ...staticUrls,
     ...courierUrls,
     ...guideHubUrls,
+    ...categoryUrls,
+    ...countryGuideUrls,
     ...articleUrls,
   ];
 }

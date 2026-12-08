@@ -1,11 +1,33 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import styles from "../../guides.module.css";
 
+function ChevronIcon() {
+  return (
+    <svg
+      className={styles.tocChevron}
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 9 6 6 6-6" />
+    </svg>
+  );
+}
+
 export default function ArticleTableOfContents({ items }) {
   const [activeId, setActiveId] = useState("");
+  // Collapsed by default; on desktop the toggle is hidden and CSS
+  // keeps the list visible regardless of this state, so there is no
+  // hydration mismatch from reading the viewport during render.
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     if (!items?.length) return;
@@ -44,14 +66,25 @@ export default function ArticleTableOfContents({ items }) {
 
   return (
     <nav
-      className={styles.toc}
+      className={`${styles.toc} ${expanded ? "" : styles.tocCollapsed}`}
       aria-label="Table of contents"
     >
+      <button
+        type="button"
+        className={styles.tocToggle}
+        aria-expanded={expanded}
+        aria-controls="article-toc-list"
+        onClick={() => setExpanded((value) => !value)}
+      >
+        <span>In this guide</span>
+        <ChevronIcon />
+      </button>
+
       <p className={styles.tocEyebrow}>IN THIS GUIDE</p>
 
       <h2 className={styles.tocTitle}>Table of Contents</h2>
 
-      <ol className={styles.tocList}>
+      <ol className={styles.tocList} id="article-toc-list">
         {items.map((item) => (
           <li
             key={item.id}

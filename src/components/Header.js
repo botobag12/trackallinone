@@ -25,7 +25,7 @@ export default function Header() {
   };
 
   return (
-    <header className="relative z-40 w-full border-b border-[#EEE5D9] bg-[#FFFDF9] shadow-sm">
+    <header className="relative z-40 w-full border-b border-[#E9E4DE] bg-white shadow-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Main header row */}
@@ -57,7 +57,7 @@ export default function Header() {
                 className={`rounded-full px-3 py-2 text-sm font-semibold transition-colors ${
                   isActive(item.href)
                     ? "bg-[#F7EAE5] text-[#7A1717]"
-                    : "text-[#514943] hover:bg-[#F8F2E9] hover:text-[#7A1717]"
+                    : "text-[#514943] hover:bg-[#FAF8F5] hover:text-[#7A1717]"
                 }`}
               >
                 {item.label}
@@ -77,7 +77,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E9DED2] bg-white text-[#25201D] transition hover:border-[#7A1717] hover:text-[#7A1717] md:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E9E4DE] bg-white text-[#25201D] transition hover:border-[#7A1717] hover:text-[#7A1717] md:hidden"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -121,7 +121,7 @@ export default function Header() {
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
-            className="border-t border-[#EEE5D9] py-3 md:hidden"
+            className="border-t border-[#E9E4DE] py-3 md:hidden"
           >
             <div className="flex flex-col gap-1">
               {navItems.map((item) => (
@@ -132,7 +132,7 @@ export default function Header() {
                   className={`rounded-lg px-4 py-3 text-sm font-semibold transition-colors ${
                     isActive(item.href)
                       ? "bg-[#F7EAE5] text-[#7A1717]"
-                      : "text-[#514943] hover:bg-[#F8F2E9] hover:text-[#7A1717]"
+                      : "text-[#514943] hover:bg-[#FAF8F5] hover:text-[#7A1717]"
                   }`}
                 >
                   {item.label}

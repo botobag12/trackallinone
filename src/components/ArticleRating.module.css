@@ -3,8 +3,8 @@
   width: 100%;
   margin: 42px 0 30px;
   padding: 32px 24px;
-  background: #fff8ed;
-  border: 1px solid #e5dcd0;
+  background: #faf8f5;
+  border: 1px solid #e9e4de;
   border-radius: 16px;
 }
 
@@ -192,7 +192,7 @@
 .ratingMessage {
   padding: 13px 16px;
   border-radius: 8px;
-  background: #f1e9dc;
+  background: #f7eae5;
   color: #4b3829;
   font-size: 13px;
   line-height: 1.6;

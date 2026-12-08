@@ -6,7 +6,9 @@ import couriers from "../../../../data/couriers";
 import styles from "../../guides.module.css";
 import ArticleTableOfContents from "./ArticleTableOfContents";
 import ArticleRating from "@/components/ArticleRating";
+import ReadingProgress from "@/components/ReadingProgress";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { stripTitleSuffix } from "@/lib/metadata";
 const ARTICLE_QUERY = `*[
   _type == "post" &&
   courierId == $courierId &&
@@ -59,19 +61,21 @@ export async function generateMetadata({ params }) {
   const courier = couriers.find((item) => item.id === courierId);
 
   if (!courier) {
-    return { title: "Article Not Found | TrackAllInOne" };
+    return { title: "Article Not Found" };
   }
 
   const article = await getArticle(courierId, slug);
 
   if (!article) {
-    return { title: "Article Not Found | TrackAllInOne" };
+    return { title: "Article Not Found" };
   }
 
   const canonical =
     `https://www.trackallinone.com/guides/${courierId}/${article.slug}`;
 
-  const title = article.seoTitle || `${article.title} | TrackAllInOne`;
+  const title = stripTitleSuffix(
+    article.seoTitle || `${article.title} | TrackAllInOne`
+  );
   const description =
     article.seoDescription ||
     article.excerpt ||
@@ -218,6 +222,7 @@ export default async function ArticlePage({ params }) {
 
   return (
     <main className={styles.articlePage}>
+      <ReadingProgress />
       <Breadcrumbs
   items={[
     { label: "Guides", href: "/guides" },

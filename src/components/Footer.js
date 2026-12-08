@@ -1,5 +1,6 @@
-
 import Link from "next/link";
+import { client } from "@/sanity/lib/client";
+import { getCountryBySlug } from "@/data/countries";
 
 const footerLinks = [
   { href: "/", label: "Home" },
@@ -8,6 +9,77 @@ const footerLinks = [
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ];
+
+const categoryLinks = [
+  { href: "/guides/category/tracking-guides", label: "Tracking Guides" },
+  { href: "/guides/category/technical-support", label: "Technical Support" },
+];
+
+/**
+ * Countries related to the site's couriers — the distinct `country`
+ * values in src/data/couriers.js, mapped to country-guide slugs in
+ * src/data/countries.js. "International" (DHL, Aramex) and "Europe"
+ * (GLS) are not countries and have no country page, so they are
+ * excluded; "China / International" maps to China and
+ * "Europe / United Kingdom" maps to the United Kingdom.
+ */
+const COURIER_COUNTRIES = [
+  { name: "Australia", slug: "australia" },
+  { name: "Canada", slug: "canada" },
+  { name: "China", slug: "china" },
+  { name: "India", slug: "india" },
+  { name: "Italy", slug: "italy" },
+  { name: "Japan", slug: "japan" },
+  { name: "Pakistan", slug: "pakistan" },
+  { name: "Spain", slug: "spain" },
+  { name: "United Kingdom", slug: "united-kingdom" },
+  { name: "United States", slug: "usa" },
+];
+
+const PUBLISHED_COUNTRY_GUIDES_QUERY = `*[
+  _type == "countryGuide" &&
+  defined(publishedAt) &&
+  publishedAt <= now()
+] {
+  "slug": slug.current
+}`;
+
+/**
+ * Footer country list = courier-related countries UNION the country
+ * guides actually published in Sanity, deduplicated by slug and
+ * sorted alphabetically. Every related country is linked now, and a
+ * country guide published later appears automatically without
+ * another footer change. If the Sanity fetch fails, the
+ * courier-related list alone is used.
+ */
+async function getFooterCountries() {
+  const bySlug = new Map(
+    COURIER_COUNTRIES.map((country) => [country.slug, country])
+  );
+
+  try {
+    const published = await client.fetch(
+      PUBLISHED_COUNTRY_GUIDES_QUERY,
+      {},
+      { next: { revalidate: 60 } }
+    );
+
+    for (const doc of published ?? []) {
+      if (!doc?.slug || bySlug.has(doc.slug)) continue;
+      const country = getCountryBySlug(doc.slug);
+      bySlug.set(doc.slug, {
+        name: country?.name ?? doc.slug,
+        slug: doc.slug,
+      });
+    }
+  } catch {
+    // Fall back to the courier-related list alone.
+  }
+
+  return [...bySlug.values()].sort((a, b) =>
+    a.name.localeCompare(b.name)
+  );
+}
 
 const contactLinks = [
   {
@@ -33,7 +105,7 @@ const contactLinks = [
   {
     label: "Phone",
     href: "tel:+923315069439",
-    color: "hover:text-white",
+    color: "hover:text-[#7A1717]",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -52,7 +124,7 @@ const contactLinks = [
   {
     label: "Email",
     href: "mailto:botobag47@gmail.com",
-    color: "hover:text-[#F4B860]",
+    color: "hover:text-[#A65D45]",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -71,13 +143,32 @@ const contactLinks = [
   },
 ];
 
-export default function Footer() {
+const navLinkClassName =
+  "w-fit text-sm text-[#625A53] transition hover:translate-x-1 hover:text-[#7A1717]";
+
+function FooterColumn({ title, children }) {
   return (
-    <footer className="bg-[#151311] px-5 pb-7 pt-14 text-white sm:px-8">
+    <div>
+      <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-[#242424]">
+        {title}
+      </h2>
+
+      <nav aria-label={`Footer — ${title}`} className="mt-5 flex flex-col gap-3">
+        {children}
+      </nav>
+    </div>
+  );
+}
+
+export default async function Footer() {
+  const countries = await getFooterCountries();
+
+  return (
+    <footer className="border-t border-[#E9E4DE] bg-white px-5 pb-7 pt-14 text-[#242424] sm:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-[1.3fr_1fr_1fr]">
+        <div className="grid grid-cols-2 gap-10 border-b border-[#E9E4DE] pb-10 md:grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr]">
           {/* Brand */}
-          <div className="max-w-sm">
+          <div className="col-span-2 max-w-sm md:col-span-1">
             <Link
               href="/"
               className="inline-flex items-center gap-3"
@@ -86,11 +177,11 @@ export default function Footer() {
               <img
                 src="/TRACK.png"
                 alt="TrackAllInOne"
-                className="h-11 w-auto rounded-md bg-white object-contain p-1"
+                className="h-11 w-auto rounded-md border border-[#E9E4DE] bg-white object-contain p-1"
               />
             </Link>
 
-            <p className="mt-5 text-sm leading-7 text-[#C4BBB2]">
+            <p className="mt-5 text-sm leading-7 text-[#625A53]">
               One simple place to track shipments across supported courier
               and postal services. Enter your tracking number and follow
               your shipment updates with ease.
@@ -98,7 +189,7 @@ export default function Footer() {
 
             <Link
               href="/#tracking"
-              className="mt-5 inline-flex items-center rounded-full bg-[#8B2525] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#A33131]"
+              className="mt-5 inline-flex items-center rounded-full bg-[#7A1717] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#5F1010]"
             >
               Track a Shipment
               <span className="ml-2" aria-hidden="true">
@@ -108,7 +199,7 @@ export default function Footer() {
 
             {/* Contact icons */}
             <div className="mt-7">
-              <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-white">
+              <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#242424]">
                 Get in Touch
               </h2>
 
@@ -127,7 +218,7 @@ export default function Footer() {
                     }
                     aria-label={contact.label}
                     title={contact.label}
-                    className={`flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#C4BBB2] transition hover:-translate-y-1 hover:border-white/30 hover:bg-white/10 ${contact.color}`}
+                    className={`flex h-11 w-11 items-center justify-center rounded-full border border-[#E9E4DE] bg-white text-[#776D65] transition hover:-translate-y-1 hover:border-[#A65D45] hover:bg-[#F7EAE5] hover:text-[#7A1717] ${contact.color}`}
                   >
                     {contact.icon}
                   </a>
@@ -137,34 +228,60 @@ export default function Footer() {
           </div>
 
           {/* Explore */}
-          <div>
-            <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-white">
-              Explore
-            </h2>
+          <FooterColumn title="Explore">
+            {footerLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={navLinkClassName}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </FooterColumn>
 
-            <nav
-              aria-label="Footer navigation"
-              className="mt-5 flex flex-col gap-3"
-            >
-              {footerLinks.map((link) => (
+          {/* Categories */}
+          <FooterColumn title="Categories">
+            {categoryLinks.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={navLinkClassName}
+              >
+                {link.label}
+              </Link>
+            ))}
+          </FooterColumn>
+
+          {/* Country Guides */}
+          {countries.length > 0 && (
+            <FooterColumn title="Country Guides">
+              {countries.map((country) => (
                 <Link
-                  key={link.href}
-                  href={link.href}
-                  className="w-fit text-sm text-[#C4BBB2] transition hover:translate-x-1 hover:text-white"
+                  key={country.slug}
+                  href={`/guides/countries/${country.slug}`}
+                  className={navLinkClassName}
                 >
-                  {link.label}
+                  {country.name}
                 </Link>
               ))}
-            </nav>
-          </div>
+
+              <Link
+                href="/guides#country-directory"
+                className="w-fit text-sm font-bold text-[#7A1717] transition hover:translate-x-1 hover:text-[#5F1010]"
+              >
+                Browse all countries →
+              </Link>
+            </FooterColumn>
+          )}
 
           {/* About the service */}
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-white">
+            <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-[#242424]">
               TrackAllInOne
             </h2>
 
-            <p className="mt-5 text-sm leading-7 text-[#C4BBB2]">
+            <p className="mt-5 text-sm leading-7 text-[#625A53]">
               An independent shipment tracking platform. Courier names,
               logos and tracking services belong to their respective owners.
             </p>
@@ -172,14 +289,14 @@ export default function Footer() {
             <div className="mt-5 flex flex-col gap-3">
               <Link
                 href="/privacy"
-                className="w-fit text-sm text-[#C4BBB2] transition hover:text-white"
+                className="w-fit text-sm text-[#625A53] transition hover:text-[#7A1717]"
               >
                 Privacy Policy
               </Link>
 
               <Link
                 href="/terms"
-                className="w-fit text-sm text-[#C4BBB2] transition hover:text-white"
+                className="w-fit text-sm text-[#625A53] transition hover:text-[#7A1717]"
               >
                 Terms & Conditions
               </Link>
@@ -189,11 +306,11 @@ export default function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-3 pt-7 text-center sm:flex-row sm:text-left">
-          <p className="text-xs leading-6 text-[#958B82]">
+          <p className="text-xs leading-6 text-[#776D65]">
             © {new Date().getFullYear()} TrackAllInOne. All rights reserved.
           </p>
 
-          <p className="text-xs text-[#958B82]">
+          <p className="text-xs text-[#776D65]">
             Made to make shipment tracking simpler.
           </p>
         </div>

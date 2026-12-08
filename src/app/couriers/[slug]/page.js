@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import styles from "../../guides/guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import { stripTitleSuffix } from "@/lib/metadata";
 
 // ==========================================
 // GROQ: COURIER PROFILE
@@ -386,7 +387,7 @@ export async function generateMetadata({ params }) {
 
   if (!courier) {
     return {
-      title: "Courier Not Found | TrackAllInOne",
+      title: "Courier Not Found",
       description:
         "The requested courier tracking page could not be found.",
     };
@@ -400,9 +401,10 @@ export async function generateMetadata({ params }) {
     console.error("Courier metadata fetch error:", error);
   }
 
-  const title =
+  const title = stripTitleSuffix(
     profile?.seoTitle?.trim() ||
-    `${courier.name} Tracking | TrackAllInOne`;
+      `${courier.name} Tracking | TrackAllInOne`
+  );
 
   const description =
     profile?.seoDescription?.trim() ||
@@ -493,7 +495,7 @@ export default async function CourierPage({ params }) {
       : courier.faqs || [];
 
   return (
-    <main className="min-h-screen bg-[#FFF8ED] text-[#111111]">
+    <main className="min-h-screen bg-white text-[#111111]">
       <Header />
 
       <Breadcrumbs
@@ -545,7 +547,7 @@ export default async function CourierPage({ params }) {
 
             {/* TRACKING PANEL */}
 
-            <div className="mt-10 rounded-2xl bg-[#FFF8ED] p-6">
+            <div className="mt-10 rounded-2xl bg-[#FAF8F5] p-6">
               <h2 className="text-2xl font-bold">
                 Track Your Shipment
               </h2>
@@ -613,7 +615,7 @@ export default async function CourierPage({ params }) {
                     .map(([label, value]) => (
                       <div
                         key={label}
-                        className="rounded-xl border border-[#E5DCD0] bg-[#FFF8ED] p-5"
+                        className="rounded-xl border border-[#E5DCD0] bg-[#FAF8F5] p-5"
                       >
                         <p className="text-sm font-semibold text-[#7A1717]">
                           {label}
@@ -652,7 +654,7 @@ export default async function CourierPage({ params }) {
                           {item.country}
                         </h4>
 
-                        <span className="rounded-full bg-[#FFF8ED] px-3 py-1 text-xs font-semibold capitalize text-[#7A1717]">
+                        <span className="rounded-full bg-[#F7EAE5] px-3 py-1 text-xs font-semibold capitalize text-[#7A1717]">
                           {item.coverageType?.replaceAll("-", " ")}
                         </span>
                       </div>
@@ -677,7 +679,7 @@ export default async function CourierPage({ params }) {
 
             {profile?.officeCount !== undefined &&
               profile?.officeCount !== null && (
-                <div className="mt-6 rounded-xl border border-[#E5DCD0] bg-[#FFF8ED] p-6">
+                <div className="mt-6 rounded-xl border border-[#E5DCD0] bg-[#FAF8F5] p-6">
                   <p className="text-sm font-semibold text-[#7A1717]">
                     Reported Office / Branch Count
                   </p>
@@ -710,7 +712,7 @@ export default async function CourierPage({ params }) {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#E5DCD0] bg-[#FFF8ED]">
+                      <tr className="border-b border-[#E5DCD0] bg-[#FAF8F5]">
                         <th className="p-3">Country</th>
                         <th className="p-3">Region</th>
                         <th className="p-3">City</th>
@@ -1053,7 +1055,7 @@ export default async function CourierPage({ params }) {
 
             {/* INDEPENDENCE DISCLAIMER */}
 
-            <div className="mt-10 rounded-xl border border-[#E5DCD0] bg-[#FFF8ED] p-5">
+            <div className="mt-10 rounded-xl border border-[#E5DCD0] bg-[#FAF8F5] p-5">
               <p className="text-sm leading-6 text-[#625B55]">
                 TrackAllInOne is an independent tracking website
                 and is not affiliated with {courier.name} unless

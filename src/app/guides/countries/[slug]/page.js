@@ -7,6 +7,7 @@ import { countries, getCountryBySlug } from "@/data/countries";
 import couriers from "@/data/couriers";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import styles from "./country-page.module.css";
+import { stripTitleSuffix } from "@/lib/metadata";
 
 export const revalidate = 60;
 export const dynamicParams = true;
@@ -48,7 +49,7 @@ export async function generateMetadata({ params }) {
 
   if (!country) {
     return {
-      title: "Country Not Found | TrackAllInOne",
+      title: "Country Not Found",
       robots: {
         index: false,
         follow: false,
@@ -63,7 +64,7 @@ export async function generateMetadata({ params }) {
 
   if (!guide) {
     return {
-      title: `Courier Services in ${countryName} | TrackAllInOne`,
+      title: `Courier Services in ${countryName}`,
       description:
         `Explore courier services, shipment tracking, and delivery information for ${countryName}. Our detailed country guide is being prepared.`,
       alternates: {
@@ -77,9 +78,10 @@ export async function generateMetadata({ params }) {
   }
 
   return {
-    title:
+    title: stripTitleSuffix(
       guide.seoTitle ||
-      `Courier Services and Tracking in ${countryName} | TrackAllInOne`,
+        `Courier Services and Tracking in ${countryName} | TrackAllInOne`
+    ),
     description:
       guide.seoDescription ||
       guide.introduction ||

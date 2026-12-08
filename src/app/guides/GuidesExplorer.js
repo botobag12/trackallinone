@@ -9,6 +9,25 @@ import { countries } from "@/data/countries";
 import styles from "./guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
 
+function FlagIcon() {
+  return (
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M5 21V4" />
+      <path d="M5 4h12l-2.5 4L17 12H5" />
+    </svg>
+  );
+}
+
 const guideTopics = [
   {
     number: "01",
@@ -28,7 +47,7 @@ const guideTopics = [
   },
   {
     number: "03",
-    icon: "⚑",
+    icon: <FlagIcon />,
     title: "Delivery problems and solutions",
     description:
       "Explore guidance for delayed shipments, missing updates, unsuccessful delivery attempts, and other common tracking problems.",

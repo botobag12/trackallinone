@@ -7,7 +7,7 @@ import couriers from "@/data/couriers";
 const courierCount = couriers.length;
 
 export const metadata = {
-  title: "Terms & Conditions | TrackAllInOne",
+  title: "Terms & Conditions",
   description:
     "Read TrackAllInOne's terms for shipment tracking, courier profiles, directory listings, third-party services, tracking limitations, and user responsibilities.",
   alternates: {
@@ -29,7 +29,7 @@ export const metadata = {
 
 export default function TermsPage() {
   return (
-    <main className="min-h-screen bg-[#FFF8ED] text-[#211D1A]">
+    <main className="min-h-screen bg-white text-[#211D1A]">
       <Header />
 
       {/* HERO */}
@@ -173,7 +173,7 @@ export default function TermsPage() {
                 communication channels.
               </p>
 
-              <div className="mt-5 rounded-xl border border-[#E9DED2] bg-[#FFF8ED] p-5">
+              <div className="mt-5 rounded-xl border border-[#E9E4DE] bg-white p-5">
                 <h3 className="font-bold text-[#7A1717]">
                   Directory Listing Does Not Guarantee Live Tracking
                 </h3>
@@ -222,7 +222,7 @@ export default function TermsPage() {
                 available courier data.
               </p>
 
-              <div className="mt-5 rounded-xl border border-[#E9DED2] bg-[#FFF8ED] p-5">
+              <div className="mt-5 rounded-xl border border-[#E9E4DE] bg-white p-5">
                 <h3 className="font-bold text-[#7A1717]">
                   No Guaranteed Tracking Results
                 </h3>

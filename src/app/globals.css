@@ -11,24 +11,26 @@
   color-scheme: light;
 
   /* Main brand palette */
-  --background: #FFF8ED;
+  --background: #FFFFFF;
   --foreground: #242424;
 
   --brand-primary: #7A1717;
   --brand-primary-dark: #5F1010;
-  --brand-blue: #7A1717;
-  --brand-blue-dark: #5F1010;
-  --brand-teal: #A65D45;
 
-  /* Legacy brand variables */
-  --brand-red: #7A1717;
-  --brand-red-dark: #5F1010;
-  --brand-cream: #FFF8ED;
-  --brand-charcoal: #242424;
+  /* Terracotta is the complementary accent colour. */
+  --brand-terracotta: #A65D45;
+  --brand-terracotta-dark: #8A4A36;
+  --brand-terracotta-soft: #F7EAE5;
+
+  /* Status blue (used for informational states such as
+     "label created"). Previously this was misleadingly
+     named --brand-blue and set to the same maroon as
+     --brand-primary. */
+  --brand-info: #2563EB;
 
   /* Surfaces */
   --surface: #FFFFFF;
-  --surface-soft: #FFF1E5;
+  --surface-soft: #FAF8F5;
   --surface-dark: #242424;
 
   /* Text */
@@ -38,14 +40,14 @@
   --text-light: #A69A90;
 
   /* Borders */
-  --border-soft: #EFE3D7;
-  --border-strong: #DCCABD;
+  --border-soft: #E9E4DE;
+  --border-strong: #D8CFC4;
 
   /* Status colours */
   --status-success: #16834A;
   --status-warning: #C47A18;
   --status-error: #DC2626;
-  --status-info: #7A1717;
+  --status-info: #2563EB;
 
   /* Shadows */
   --shadow-sm: 0 2px 8px rgba(55, 30, 20, 0.04);
@@ -68,7 +70,9 @@
 
   --color-primary: var(--brand-primary);
   --color-secondary: var(--brand-primary-dark);
-  --color-accent: var(--brand-teal);
+  --color-accent: var(--brand-terracotta);
+  --color-terracotta: var(--brand-terracotta);
+  --color-info: var(--brand-info);
 
   --font-sans: "Inter", Arial, sans-serif;
   --font-heading: "Manrope", Arial, sans-serif;
@@ -97,7 +101,7 @@ body {
 
   font-family: "Inter", Arial, Helvetica, sans-serif;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.7;
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -230,7 +234,7 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--brand-blue);
+  outline: 2px solid var(--brand-primary);
   outline-offset: 3px;
 }
 
@@ -247,7 +251,7 @@ hr {
 }
 
 ::selection {
-  background-color: var(--brand-blue);
+  background-color: var(--brand-primary);
   color: #FFFFFF;
 }
 
@@ -271,7 +275,7 @@ hr {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--brand-blue);
+  background: var(--brand-primary);
 }
 
 /* =========================================
@@ -333,7 +337,7 @@ hr {
 
 .courier-faq__eyebrow {
   margin: 0;
-  color: var(--brand-blue);
+  color: var(--brand-terracotta);
 
   font-size: 0.75rem;
   font-weight: 800;
@@ -399,7 +403,7 @@ hr {
 }
 
 .courier-faq__question:hover {
-  color: var(--brand-blue);
+  color: var(--brand-primary);
 }
 
 .courier-faq__icon {
@@ -415,8 +419,8 @@ hr {
   border: 1px solid var(--border-soft);
   border-radius: 50%;
 
-  background: #EFF6FF;
-  color: var(--brand-blue);
+  background: var(--brand-terracotta-soft);
+  color: var(--brand-primary);
 
   font-size: 1.25rem;
   font-weight: 400;
@@ -430,8 +434,8 @@ hr {
 
 .courier-faq__item[open] .courier-faq__icon {
   transform: rotate(45deg);
-  border-color: var(--brand-blue);
-  background: var(--brand-blue);
+  border-color: var(--brand-primary);
+  background: var(--brand-primary);
   color: #FFFFFF;
 }
 

@@ -6,6 +6,9 @@ import { client } from "@/sanity/lib/client";
 import couriers from "@/data/couriers";
 import styles from "../guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import ArticleTableOfContents from "./[slug]/ArticleTableOfContents";
+import ReadingProgress from "@/components/ReadingProgress";
+import { stripTitleSuffix } from "@/lib/metadata";
 
 const COURIER_GUIDE_QUERY = `*[
   _type == "courierGuide" &&
@@ -191,6 +194,61 @@ function RichContent({ value }) {
   );
 }
 
+function GuideIcon({ children }) {
+  return (
+    <svg
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  );
+}
+
+function PackageIcon() {
+  return (
+    <GuideIcon>
+      <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" />
+      <path d="m3 8 9 5 9-5" />
+      <path d="M12 13v8" />
+    </GuideIcon>
+  );
+}
+
+function SearchIcon() {
+  return (
+    <GuideIcon>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m21 21-4.5-4.5" />
+    </GuideIcon>
+  );
+}
+
+function PinIcon() {
+  return (
+    <GuideIcon>
+      <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </GuideIcon>
+  );
+}
+
+function ClockIcon() {
+  return (
+    <GuideIcon>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 7v5l3 2" />
+    </GuideIcon>
+  );
+}
+
 function SectionHeading({ eyebrow, title, description }) {
   return (
     <div className={styles.guideSectionHeading}>
@@ -209,7 +267,7 @@ export async function generateMetadata({ params }) {
 
   if (!courier) {
     return {
-      title: "Guide Not Found | TrackAllInOne",
+      title: "Guide Not Found",
       robots: { index: false, follow: true },
     };
   }
@@ -218,9 +276,10 @@ export async function generateMetadata({ params }) {
   const canonical =
     `https://www.trackallinone.com/guides/${courierId}`;
 
-  const title =
+  const title = stripTitleSuffix(
     guide?.seoTitle ||
-    `${courier.name} Tracking Guide | TrackAllInOne`;
+      `${courier.name} Tracking Guide | TrackAllInOne`
+  );
 
   const description =
     guide?.seoDescription ||
@@ -256,8 +315,88 @@ export default async function CourierGuidePage({ params }) {
 
   const hasContent = Boolean(guide);
 
+  const tocItems = guide
+    ? [
+        ...(guide.trackingNumberInfo?.length ||
+        guide.trackingNumberExamples?.length
+          ? [
+              {
+                id: "tracking-number",
+                text: "Your tracking number",
+                level: 2,
+              },
+            ]
+          : []),
+        ...(guide.howToTrack?.length || guide.whenToTrack?.length
+          ? [
+              {
+                id: "how-to-track",
+                text: `How to track ${courier.name} shipments`,
+                level: 2,
+              },
+            ]
+          : []),
+        ...(guide.trackingStatuses?.length > 0
+          ? [
+              {
+                id: "tracking-statuses",
+                text: "Shipment statuses explained",
+                level: 2,
+              },
+            ]
+          : []),
+        ...(guide.deliveryStages?.length > 0
+          ? [
+              {
+                id: "delivery-lifecycle",
+                text: "The shipment delivery lifecycle",
+                level: 2,
+              },
+            ]
+          : []),
+        ...(guide.integrationOverview?.length ||
+        guide.integrationMethods?.length
+          ? [
+              {
+                id: "business-integration",
+                text: `${courier.name} business integration`,
+                level: 2,
+              },
+            ]
+          : []),
+        ...(guide.chargesOverview?.length || guide.chargeFactors?.length
+          ? [
+              {
+                id: "shipping-charges",
+                text: `${courier.name} shipping charges`,
+                level: 2,
+              },
+            ]
+          : []),
+        ...(guide.commonIssues?.length > 0
+          ? [
+              {
+                id: "tracking-problems",
+                text: "Common tracking problems",
+                level: 2,
+              },
+            ]
+          : []),
+        ...(guide.faqs?.length > 0
+          ? [
+              {
+                id: "faqs",
+                text: `${courier.name} tracking FAQs`,
+                level: 2,
+              },
+            ]
+          : []),
+      ]
+    : [];
+
   return (
     <main className={styles.page}>
+      <ReadingProgress />
       <Breadcrumbs
         items={[
           { label: "Guides", href: "/guides" },
@@ -297,7 +436,7 @@ export default async function CourierGuidePage({ params }) {
         </div>
 
         <div className={styles.guideHeroVisual} aria-hidden="true">
-          <div className={styles.guideHeroIcon}>📦</div>
+          <div className={styles.guideHeroIcon}><PackageIcon /></div>
           <div className={styles.guideHeroVisualLabel}>
             <span className={styles.guideLiveDot} />
             Shipment tracking guide
@@ -349,6 +488,9 @@ export default async function CourierGuidePage({ params }) {
             <a href="#faqs">FAQs</a>
           </nav>
 
+          <div className={styles.guideLayout}>
+            <div className={styles.guideMain}>
+
           {/* TRACKING NUMBER */}
           {(guide.trackingNumberInfo?.length ||
             guide.trackingNumberExamples?.length) && (
@@ -365,7 +507,7 @@ export default async function CourierGuidePage({ params }) {
               <div className={styles.guideInfoGrid}>
                 {guide.trackingNumberInfo?.length > 0 && (
                   <div className={styles.guideCard}>
-                    <div className={styles.guideCardIcon}>🔎</div>
+                    <div className={styles.guideCardIcon}><SearchIcon /></div>
                     <h3>Where to find it</h3>
                     <RichContent value={guide.trackingNumberInfo} />
                   </div>
@@ -413,7 +555,7 @@ export default async function CourierGuidePage({ params }) {
               <div className={styles.guideInfoGrid}>
                 {guide.howToTrack?.length > 0 && (
                   <div className={styles.guideCard}>
-                    <div className={styles.guideCardIcon}>📍</div>
+                    <div className={styles.guideCardIcon}><PinIcon /></div>
                     <h3>How to track</h3>
                     <RichContent value={guide.howToTrack} />
                   </div>
@@ -421,7 +563,7 @@ export default async function CourierGuidePage({ params }) {
 
                 {guide.whenToTrack?.length > 0 && (
                   <div className={styles.guideCard}>
-                    <div className={styles.guideCardIcon}>🕒</div>
+                    <div className={styles.guideCardIcon}><ClockIcon /></div>
                     <h3>When should you track?</h3>
                     <RichContent value={guide.whenToTrack} />
                   </div>
@@ -506,7 +648,10 @@ export default async function CourierGuidePage({ params }) {
           {/* BUSINESS INTEGRATION */}
           {(guide.integrationOverview?.length ||
             guide.integrationMethods?.length) && (
-            <section className={styles.guideSection}>
+            <section
+              id="business-integration"
+              className={styles.guideSection}
+            >
               <SectionHeading
                 eyebrow="FOR BUSINESSES"
                 title={`${courier.name} business integration`}
@@ -539,7 +684,10 @@ export default async function CourierGuidePage({ params }) {
           {/* SHIPPING CHARGES */}
           {(guide.chargesOverview?.length ||
             guide.chargeFactors?.length) && (
-            <section className={styles.guideSection}>
+            <section
+              id="shipping-charges"
+              className={styles.guideSection}
+            >
               <SectionHeading
                 eyebrow="SHIPPING COSTS"
                 title={`${courier.name} shipping charges`}
@@ -645,6 +793,12 @@ export default async function CourierGuidePage({ params }) {
               Information last reviewed: {formatDate(guide.lastVerifiedAt)}
             </p>
           )}
+            </div>
+
+            <aside className={styles.guideTocSidebar}>
+              <ArticleTableOfContents items={tocItems} />
+            </aside>
+          </div>
         </>
       )}
 

@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 
 export const metadata = {
-  title: "Contact TrackAllInOne | Get in Touch",
+  title: "Contact Us | Get in Touch",
   description:
     "Contact Rahat Hussain at TrackAllInOne for questions, feedback, courier information, and website inquiries.",
   alternates: {
@@ -86,7 +86,7 @@ const contactDetails = [
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-[#FFF8ED] text-[#211D1A]">
+    <main className="min-h-screen bg-white text-[#211D1A]">
       <Header />
 
       {/* HERO */}
@@ -192,7 +192,7 @@ export default function ContactPage() {
 
               <Link
                 href="/"
-                className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#FFF8ED] px-6 py-3.5 text-sm font-bold text-[#7A1717] transition hover:bg-white"
+                className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#7A1717] transition hover:bg-[#FAF8F5]"
               >
                 Return to Homepage →
               </Link>

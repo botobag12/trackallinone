@@ -7,7 +7,7 @@ import couriers from "@/data/couriers";
 const courierCount = couriers.length;
 
 export const metadata = {
-  title: "About TrackAllInOne | Global Courier Directory & Tracking",
+  title: "About Us | Global Courier Directory & Tracking",
   description:
     "Learn about TrackAllInOne, our shipment tracking tools, global courier directory, delivery information, and plans for improved tracking coverage.",
   alternates: {
@@ -27,31 +27,178 @@ export const metadata = {
   },
 };
 
+function AboutIcon({ children, size = 22 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {children}
+    </svg>
+  );
+}
+
+function PackageIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <path d="M21 8 12 3 3 8v8l9 5 9-5V8Z" />
+      <path d="m3 8 9 5 9-5" />
+      <path d="M12 13v8" />
+    </AboutIcon>
+  );
+}
+
+function GlobeIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18" />
+      <path d="M12 3c2.5 2.6 3.8 5.7 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z" />
+    </AboutIcon>
+  );
+}
+
+function BuildingIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <path d="M3 21h18" />
+      <path d="M5 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16" />
+      <path d="M15 9h4a2 2 0 0 1 2 2v10" />
+      <path d="M9 7h2M9 11h2M9 15h2" />
+    </AboutIcon>
+  );
+}
+
+function BookIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+    </AboutIcon>
+  );
+}
+
+function BookOpenIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2V4Z" />
+      <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7V4Z" />
+    </AboutIcon>
+  );
+}
+
+function LandmarkIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <path d="M3 22h18" />
+      <path d="M6 18v-7M10 18v-7M14 18v-7M18 18v-7" />
+      <path d="m12 2 9 5H3l9-5Z" />
+    </AboutIcon>
+  );
+}
+
+function PinIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11Z" />
+      <circle cx="12" cy="10" r="2.5" />
+    </AboutIcon>
+  );
+}
+
+function TruckIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <path d="M1 8h13v8H1z" />
+      <path d="M14 11h4l3 3v2h-7" />
+      <circle cx="6" cy="18" r="1.8" />
+      <circle cx="17" cy="18" r="1.8" />
+    </AboutIcon>
+  );
+}
+
+function SearchIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <circle cx="11" cy="11" r="7" />
+      <path d="m21 21-4.5-4.5" />
+    </AboutIcon>
+  );
+}
+
+function FileIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Z" />
+      <path d="M14 2v6h6" />
+      <path d="M9 13h6M9 17h6" />
+    </AboutIcon>
+  );
+}
+
+function InfoIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M12 11v5" />
+      <path d="M12 8h.01" />
+    </AboutIcon>
+  );
+}
+
+function ShoppingBagIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4H6Z" />
+      <path d="M3 6h18" />
+      <path d="M16 10a4 4 0 0 1-8 0" />
+    </AboutIcon>
+  );
+}
+
+function StoreIcon({ size }) {
+  return (
+    <AboutIcon size={size}>
+      <path d="M4 9 5.5 5h13L20 9" />
+      <path d="M4 9v11h16V9" />
+      <path d="M4 9h16" />
+      <path d="M9 20v-6h6v6" />
+    </AboutIcon>
+  );
+}
+
 const features = [
   {
     number: "01",
-    icon: "📦",
+    icon: <PackageIcon size={24} />,
     title: "Shipment Tracking",
     description:
       "Submit a tracking number to retrieve available shipment information through our tracking service. The results depend on carrier coverage and the data returned by the tracking systems.",
   },
   {
     number: "02",
-    icon: "🌍",
+    icon: <GlobeIcon size={24} />,
     title: "Global Courier Directory",
     description:
       "Explore a directory of courier and postal-service listings from different countries and discover information about their operations and delivery services.",
   },
   {
     number: "03",
-    icon: "🏢",
+    icon: <BuildingIcon size={24} />,
     title: "Courier Company Profiles",
     description:
       "Learn about courier companies through dedicated profiles covering their background, headquarters, delivery coverage, office networks, and services.",
   },
   {
     number: "04",
-    icon: "📚",
+    icon: <BookIcon size={24} />,
     title: "Tracking Guides",
     description:
       "Find educational information about tracking numbers, shipment statuses, delivery processes, and common tracking problems.",
@@ -81,37 +228,37 @@ const steps = [
 
 const profileTopics = [
   {
-    icon: "🏛️",
+    icon: <LandmarkIcon size={20} />,
     title: "Company Background",
     description:
       "Company introductions, history, founding information, and relevant organizational details.",
   },
   {
-    icon: "📍",
+    icon: <PinIcon size={20} />,
     title: "Headquarters and Locations",
     description:
       "Information about company headquarters, country of origin, and available office locations.",
   },
   {
-    icon: "🌐",
+    icon: <GlobeIcon size={20} />,
     title: "Delivery Coverage",
     description:
       "An overview of domestic and international delivery coverage and the regions a courier serves.",
   },
   {
-    icon: "🏢",
+    icon: <BuildingIcon size={20} />,
     title: "Office Networks",
     description:
       "Information about service centres, branches, facilities, and the courier's wider operating network.",
   },
   {
-    icon: "🚚",
+    icon: <TruckIcon size={20} />,
     title: "Courier Services",
     description:
       "Details about available shipping, express delivery, parcel handling, and logistics services.",
   },
   {
-    icon: "🔎",
+    icon: <SearchIcon size={20} />,
     title: "Tracking and Support",
     description:
       "Information about tracking facilities, customer support channels, and where to seek shipment assistance.",
@@ -147,7 +294,7 @@ const developmentPlans = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#FFF8ED] text-[#211D1A]">
+    <main className="min-h-screen overflow-hidden bg-white text-[#211D1A]">
       <Header />
 
       {/* HERO */}
@@ -208,15 +355,15 @@ export default function AboutPage() {
                   </h2>
                 </div>
 
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F8E9E2] text-2xl">
-                  📦
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F8E9E2] text-[#7A1717]">
+                  <PackageIcon size={24} />
                 </div>
               </div>
 
-              <div className="mt-7 rounded-2xl bg-[#FFF8ED] p-5">
+              <div className="mt-7 rounded-2xl bg-[#FAF8F5] p-5">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-xl">
-                    🔍
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#7A1717]">
+                    <SearchIcon size={20} />
                   </div>
                   <div>
                     <p className="text-sm font-bold">Shipment tracking</p>
@@ -236,8 +383,8 @@ export default function AboutPage() {
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl border border-[#E9DED2] bg-[#FFFCF8] p-4">
-                  <span className="text-xl">🌍</span>
+                <div className="rounded-2xl border border-[#E9DED2] bg-[#FAF8F5] p-4">
+                  <span className="text-[#7A1717]"><GlobeIcon size={20} /></span>
                   <p className="mt-3 text-2xl font-extrabold tabular-nums">
                     {courierCount.toLocaleString()}
                   </p>
@@ -246,8 +393,8 @@ export default function AboutPage() {
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E9DED2] bg-[#FFFCF8] p-4">
-                  <span className="text-xl">📖</span>
+                <div className="rounded-2xl border border-[#E9DED2] bg-[#FAF8F5] p-4">
+                  <span className="text-[#7A1717]"><BookOpenIcon size={20} /></span>
                   <p className="mt-3 text-lg font-extrabold">
                     Resources
                   </p>
@@ -309,7 +456,7 @@ export default function AboutPage() {
             {features.map((feature) => (
               <article
                 key={feature.number}
-                className="rounded-2xl border border-[#E9DED2] bg-[#FFFCF8] p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+                className="rounded-2xl border border-[#E9DED2] bg-[#FAF8F5] p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F8E9E2] text-2xl">
@@ -412,7 +559,7 @@ export default function AboutPage() {
             </Link>
           </div>
 
-          <div className="rounded-3xl border border-[#E9DED2] bg-[#FFF8ED] p-6 sm:p-9">
+          <div className="rounded-3xl border border-[#E9DED2] bg-[#FAF8F5] p-6 sm:p-9">
             <h3 className="text-xl font-extrabold">
               What you can find in courier profiles
             </h3>
@@ -444,7 +591,7 @@ export default function AboutPage() {
       </section>
     
 {/* COUNTRY COURIER GUIDES */}
-<section className="border-y border-[#E9DED2] bg-[#FFF8ED] px-4 py-16 sm:px-6 sm:py-20">
+<section className="border-y border-[#E9E4DE] bg-[#FAF8F5] px-4 py-16 sm:px-6 sm:py-20">
   <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center">
     <div>
       <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#7A1717]">
@@ -574,8 +721,8 @@ export default function AboutPage() {
 
           <div className="mt-9 rounded-2xl border border-[#E9DED2] bg-white p-6 sm:p-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F8E9E2] text-xl">
-                ℹ️
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F8E9E2] text-[#7A1717]">
+                <InfoIcon size={20} />
               </div>
 
               <div>
@@ -631,7 +778,7 @@ export default function AboutPage() {
             {developmentPlans.map((plan) => (
               <article
                 key={plan.number}
-                className="rounded-2xl border border-[#E9DED2] bg-[#FFFCF8] p-6 sm:p-8"
+                className="rounded-2xl border border-[#E9DED2] bg-[#FAF8F5] p-6 sm:p-8"
               >
                 <div className="flex items-center justify-between">
                   <span className="text-3xl font-black text-[#E8CFC1]">
@@ -677,8 +824,8 @@ export default function AboutPage() {
       <section className="px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
           <article className="rounded-3xl border border-[#E9DED2] bg-white p-7 sm:p-9">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FFF0E5] text-2xl">
-              📄
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7EAE5] text-[#7A1717]">
+              <FileIcon size={24} />
             </div>
 
             <h2 className="mt-6 text-2xl font-extrabold">
@@ -700,8 +847,8 @@ export default function AboutPage() {
           </article>
 
           <article className="rounded-3xl border border-[#E9DED2] bg-white p-7 sm:p-9">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EAF2FF] text-2xl">
-              📚
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7EAE5] text-[#7A1717]">
+              <BookIcon size={24} />
             </div>
 
             <h2 className="mt-6 text-2xl font-extrabold">
@@ -778,7 +925,7 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/couriers"
-                className="inline-flex items-center gap-2 rounded-xl bg-[#FFF8ED] px-6 py-3.5 text-sm font-bold text-[#7A1717] transition hover:bg-white"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#7A1717] transition hover:bg-[#FAF8F5]"
               >
                 Explore Courier Directory →
               </Link>
@@ -816,25 +963,25 @@ export default function AboutPage() {
           <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {[
               {
-                icon: "🛍️",
+                icon: <ShoppingBagIcon size={24} />,
                 title: "Online Shoppers",
                 description:
                   "Check available updates for purchases and deliveries from online stores.",
               },
               {
-                icon: "📦",
+                icon: <PackageIcon size={24} />,
                 title: "Senders and Recipients",
                 description:
                   "Follow parcels and learn about the courier handling a shipment.",
               },
               {
-                icon: "🏪",
+                icon: <StoreIcon size={24} />,
                 title: "Online Sellers",
                 description:
                   "Access courier information and shipment resources useful for order fulfilment.",
               },
               {
-                icon: "🏢",
+                icon: <BuildingIcon size={24} />,
                 title: "Businesses",
                 description:
                   "Explore delivery companies, shipping services, and available tracking resources.",
@@ -842,7 +989,7 @@ export default function AboutPage() {
             ].map((item) => (
               <article
                 key={item.title}
-                className="rounded-2xl border border-[#E9DED2] bg-[#FFFCF8] p-6"
+                className="rounded-2xl border border-[#E9DED2] bg-[#FAF8F5] p-6"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F8E9E2] text-2xl">
                   {item.icon}

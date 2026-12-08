@@ -7,7 +7,7 @@ import couriers from "@/data/couriers";
 const courierCount = couriers.length;
 
 export const metadata = {
-  title: "Privacy Policy | TrackAllInOne",
+  title: "Privacy Policy",
   description:
     "Read how TrackAllInOne processes shipment tracking requests, operational analytics, website information, and data from its courier directory and tracking services.",
   alternates: {
@@ -241,7 +241,7 @@ const policySections = [
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-[#FFF8ED] text-[#211D1A]">
+    <main className="min-h-screen bg-white text-[#211D1A]">
       <Header />
 
       {/* HERO */}
@@ -266,13 +266,13 @@ export default function PrivacyPage() {
           </p>
 
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <span className="rounded-full border border-[#E9DED2] bg-white px-4 py-2 text-xs font-semibold text-[#71665E]">
+            <span className="rounded-full border border-[#E9E4DE] bg-white px-4 py-2 text-xs font-semibold text-[#71665E]">
               Shipment tracking
             </span>
-            <span className="rounded-full border border-[#E9DED2] bg-white px-4 py-2 text-xs font-semibold text-[#71665E]">
+            <span className="rounded-full border border-[#E9E4DE] bg-white px-4 py-2 text-xs font-semibold text-[#71665E]">
               Courier directory
             </span>
-            <span className="rounded-full border border-[#E9DED2] bg-white px-4 py-2 text-xs font-semibold text-[#71665E]">
+            <span className="rounded-full border border-[#E9E4DE] bg-white px-4 py-2 text-xs font-semibold text-[#71665E]">
               Website analytics
             </span>
           </div>
@@ -283,7 +283,7 @@ export default function PrivacyPage() {
       <section className="px-4 pb-20 sm:px-6">
         <div className="mx-auto max-w-4xl">
           <article className="rounded-2xl border border-[#E5DCD0] bg-white p-6 shadow-sm sm:p-8 md:p-12">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9DED2] pb-6">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9E4DE] pb-6">
               <div>
                 <p className="text-sm text-[#82766D]">
                   Last updated: November 26, 2026
@@ -370,7 +370,7 @@ export default function PrivacyPage() {
                 available when a request is submitted.
               </p>
 
-              <div className="mt-5 rounded-xl border border-[#E9DED2] bg-[#FFF8ED] p-5">
+              <div className="mt-5 rounded-xl border border-[#E9E4DE] bg-white p-5">
                 <h3 className="font-bold text-[#7A1717]">
                   Important Tracking Notice
                 </h3>
@@ -427,7 +427,7 @@ export default function PrivacyPage() {
             ))}
 
             {/* 16. CONTACT */}
-            <section className="mt-10 border-t border-[#E9DED2] pt-8">
+            <section className="mt-10 border-t border-[#E9E4DE] pt-8">
               <h2 className="text-2xl font-bold">
                 16. Contact Us
               </h2>
@@ -448,7 +448,7 @@ export default function PrivacyPage() {
             </section>
 
             {/* RELATED POLICIES */}
-            <div className="mt-10 rounded-2xl border border-[#E9DED2] bg-[#FFF8ED] p-5 sm:p-6">
+            <div className="mt-10 rounded-2xl border border-[#E9E4DE] bg-white p-5 sm:p-6">
               <h3 className="font-bold">
                 Related Website Information
               </h3>
