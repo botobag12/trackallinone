@@ -15,18 +15,39 @@ const AUTOMATIC_OPTION = {
   country: "Auto-detect",
 };
 
+// The full tracking catalog has ~785 carriers (SELECTABLE_CARRIERS
+// in universal-parcel-scraper), served by the existing backend
+// endpoint GET /api/carriers?q=<query> (max 30 results, enabled
+// carriers only). The 22 site couriers in src/data/couriers.js
+// are the featured quick picks shown before the user starts
+// typing — the guides are only for those 22, but tracking
+// covers the whole catalog.
+
 /**
  * CourierSelect — searchable courier combobox for the homepage
  * tracking bar.
  *
  * A button showing the current selection ("Automatic" by default)
- * opens a panel with a search input and the 22 couriers from
- * src/data/couriers.js (name + country). "Automatic" is always
- * listed first so the user can reset to auto-detect. Typing
- * filters by name or country (e.g. "TCS", "USPS").
+ * opens a panel with a search input and a courier list.
+ * "Automatic" is always listed first so the user can reset to
+ * auto-detect.
  *
- * The list is local data — no API call — so the dropdown works
- * even when the carrier-search API is unavailable.
+ * Option sourcing:
+ * - No search text yet: the 22 featured couriers, under a
+ *   "Popular couriers" label.
+ * - Search text (2+ characters): the full catalog, via a
+ *   debounced (250ms) query to /api/carriers — the same
+ *   endpoint and timing the previous search UI used. Each
+ *   option shows the carrier name and its countries
+ *   (or "International"), exactly as the previous UI did.
+ * - If the endpoint fails, the dropdown falls back to the 22
+ *   featured couriers filtered locally, so it stays usable.
+ *
+ * The value passed up is { id, name, country }. The id is
+ * either a featured courier's site id (the backend maps it to
+ * its catalog id via CARRIER_MAP) or a catalog carrier id
+ * (the backend passes it through unchanged) — exactly the
+ * carrier value the previous search UI sent to /api/track.
  *
  * Keyboard: ArrowDown/ArrowUp/Enter/Space opens from the button;
  * ArrowUp/ArrowDown moves the active option, Enter selects it,
@@ -51,29 +72,105 @@ export default function CourierSelect({
   highlight = false,
 }) {
   const [query, setQuery] = useState("");
+  const [catalogResults, setCatalogResults] = useState([]);
+  const [catalogLoading, setCatalogLoading] = useState(false);
+  const [catalogError, setCatalogError] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const rootRef = useRef(null);
   const searchRef = useRef(null);
   const buttonRef = useRef(null);
 
-  const options = useMemo(() => {
-    const q = query.trim().toLowerCase();
+  const searching = query.trim().length >= 2;
 
-    // "Automatic" is always first, unfiltered — it is the reset.
-    // Only the courier list is filtered by the search text.
-    const filtered = q
-      ? couriers.filter((courier) =>
-          `${courier.name} ${courier.country}`
-            .toLowerCase()
-            .includes(q)
-        )
-      : couriers;
+  // Full-catalog search, matching the previous search UI:
+  // 250ms debounce, minimum 2 characters, AbortController so a
+  // stale request never overwrites newer results.
+  useEffect(() => {
+    const q = query.trim();
 
-    return [AUTOMATIC_OPTION, ...filtered];
+    if (q.length < 2) {
+      // Defer the reset out of the effect body (lint rule
+      // react-hooks/set-state-in-effect) — same pattern as the
+      // open-reset effect below.
+      const frame = requestAnimationFrame(() => {
+        setCatalogResults([]);
+        setCatalogError(false);
+        setCatalogLoading(false);
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+
+    const controller = new AbortController();
+
+    const timeoutId = setTimeout(async () => {
+      setCatalogLoading(true);
+
+      try {
+        const response = await fetch(
+          `/api/carriers?q=${encodeURIComponent(q)}`,
+          { signal: controller.signal }
+        );
+
+        const result = await response.json();
+
+        if (response.ok && result?.success) {
+          setCatalogResults(result.carriers || []);
+          setCatalogError(false);
+        } else {
+          setCatalogResults([]);
+          setCatalogError(true);
+        }
+      } catch (searchError) {
+        if (searchError.name !== "AbortError") {
+          setCatalogResults([]);
+          setCatalogError(true);
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setCatalogLoading(false);
+        }
+      }
+    }, 250);
+
+    return () => {
+      clearTimeout(timeoutId);
+      controller.abort();
+    };
   }, [query]);
 
+  // The list behind the panel. Before searching, the 22 featured
+  // couriers. While searching, the catalog results — or, when the
+  // endpoint fails, the featured couriers filtered locally, so
+  // the dropdown keeps working.
+  const list = useMemo(() => {
+    if (!searching) {
+      return couriers;
+    }
+
+    if (catalogError) {
+      const q = query.trim().toLowerCase();
+      return couriers.filter((courier) =>
+        `${courier.name} ${courier.country}`
+          .toLowerCase()
+          .includes(q)
+      );
+    }
+
+    return catalogResults.map((carrier) => ({
+      id: carrier.id,
+      name: carrier.name,
+      country: (carrier.countries || []).join(", ") || "International",
+    }));
+  }, [searching, query, catalogResults, catalogError]);
+
+  const options = useMemo(
+    () => [AUTOMATIC_OPTION, ...list],
+    [list]
+  );
+
   // Clamp the active index during render instead of syncing it
-  // in an effect — the list shrinks as the user types.
+  // in an effect — the list shrinks as the user types and as
+  // catalog results arrive.
   const safeActiveIndex =
     options.length === 0
       ? 0
@@ -92,7 +189,7 @@ export default function CourierSelect({
     });
 
     return () => cancelAnimationFrame(frame);
-  }, [open ]);
+  }, [open]);
 
   // Click outside the combobox closes the panel.
   useEffect(() => {
@@ -134,7 +231,7 @@ export default function CourierSelect({
     const option =
       id === "automatic"
         ? AUTOMATIC_OPTION
-        : couriers.find((courier) => courier.id === id);
+        : options.find((item) => item.id === id);
 
     if (option) {
       select(option);
@@ -183,16 +280,7 @@ export default function CourierSelect({
     // When the user is searching, start on the first courier
     // match (index 1 — Automatic stays at 0) so Enter picks the
     // courier they typed, not the reset option.
-    const q = nextQuery.trim().toLowerCase();
-    const hasCourierMatch =
-      q.length > 0 &&
-      couriers.some((courier) =>
-        `${courier.name} ${courier.country}`
-          .toLowerCase()
-          .includes(q)
-      );
-
-    setActiveIndex(hasCourierMatch ? 1 : 0);
+    setActiveIndex(nextQuery.trim().length > 0 ? 1 : 0);
   };
 
   const selected = value || AUTOMATIC_OPTION;
@@ -241,7 +329,14 @@ export default function CourierSelect({
         <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_24px_60px_rgba(15,23,42,0.18)]">
           <div className="border-b border-[#F1F5F9] p-2">
             <div className="flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-3 focus-within:border-[#1D4ED8] focus-within:ring-4 focus-within:ring-[#1D4ED8]/10">
-              <IconSearch className="h-4 w-4 shrink-0 text-[#94A3B8]" />
+              {catalogLoading ? (
+                <span
+                  aria-hidden="true"
+                  className="h-4 w-4 shrink-0 animate-spin rounded-full border-2 border-[#CBD5E1] border-t-[#1D4ED8]"
+                />
+              ) : (
+                <IconSearch className="h-4 w-4 shrink-0 text-[#94A3B8]" />
+              )}
               <input
                 ref={searchRef}
                 type="text"
@@ -262,15 +357,29 @@ export default function CourierSelect({
             </div>
           </div>
 
+          {!searching && (
+            <p className="border-b border-[#F1F5F9] px-4 pb-1.5 pt-2.5 text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#94A3B8]">
+              Popular couriers
+            </p>
+          )}
+
+          {searching && catalogError && (
+            <p className="border-b border-[#F1F5F9] bg-[#FFFBEB] px-4 py-2 text-xs text-[#92400E]">
+              Full list unavailable — showing popular couriers.
+            </p>
+          )}
+
           <ul
             id="courier-listbox"
             role="listbox"
             aria-label="Couriers"
             className="max-h-72 overflow-y-auto p-1.5"
           >
-            {options.length === 0 ? (
+            {options.length === 1 ? (
               <li className="px-3 py-3 text-sm text-[#64748B]">
-                No matching courier found. Try another name.
+                {searching && catalogLoading
+                  ? "Searching couriers…"
+                  : "No matching courier found. Try another name."}
               </li>
             ) : (
               options.map((option, index) => {

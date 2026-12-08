@@ -522,8 +522,11 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
   const [analyticsRequestId, setAnalyticsRequestId] = useState(null);
 
   // Manual courier selection — the dropdown in the tracking bar.
-  // null means Automatic (auto-detect). A value is one of the 22
-  // couriers from src/data/couriers.js: { id, name, country }.
+  // null means Automatic (auto-detect). A value is
+  // { id, name, country }, where id is either a featured
+  // courier's site id (from src/data/couriers.js — the backend
+  // maps it to its catalog id) or a catalog carrier id from
+  // /api/carriers (the backend passes it through unchanged).
   const [needsCarrierSelection, setNeedsCarrierSelection] =
     useState(false);
 
@@ -955,7 +958,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                       {stats.guides}
                     </p>
                     <p className="mt-0.5 text-xs font-semibold text-[#64748B]">
-                      Tracking guides
+                      Major tracking guides
                     </p>
                   </div>
                 </Reveal>
