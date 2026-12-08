@@ -348,7 +348,7 @@ export default function AboutPage() {
               <div className="flex items-center justify-between gap-4">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#94A3B8]">
-                    Our Platform
+                    About TrackAllInOne
                   </p>
                   <h2 className="mt-2 text-xl font-extrabold">
                     One place for delivery information
@@ -436,7 +436,7 @@ export default function AboutPage() {
             </p>
 
             <p className="mt-4 leading-8 text-[#64748B]">
-              Our platform combines a shipment tracking facility
+              TrackAllInOne combines a shipment tracking facility
               with a courier directory and company information.
               Visitors can explore courier profiles, learn about
               delivery services, and consult educational resources
@@ -889,7 +889,7 @@ export default function AboutPage() {
               and courier information website. Unless expressly
               stated otherwise, we are not owned by, operated by,
               or affiliated with the courier and postal companies
-              mentioned on our platform.
+              mentioned on TrackAllInOne.
             </p>
 
             <p className="mt-4 leading-8 text-[#E2E8F0]">

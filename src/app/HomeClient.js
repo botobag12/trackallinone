@@ -1,18 +1,19 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { jsPDF } from "jspdf";
 import Header from "@/components/Header";
 import Link from "next/link";
 import TrackingTimeline from "@/components/TrackingTimeline";
+import Reveal from "@/components/Reveal";
+import CourierSelect from "@/components/CourierSelect";
 import {
   IconAlert,
   IconBook,
   IconDocument,
   IconGlobe,
   IconInfo,
-  IconPackage,
   IconTruck,
 } from "@/components/Icons";
 
@@ -520,65 +521,14 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
   const [trackingResult, setTrackingResult] = useState(null);
   const [analyticsRequestId, setAnalyticsRequestId] = useState(null);
 
-  // Manual courier selection
+  // Manual courier selection — the dropdown in the tracking bar.
+  // null means Automatic (auto-detect). A value is one of the 22
+  // couriers from src/data/couriers.js: { id, name, country }.
   const [needsCarrierSelection, setNeedsCarrierSelection] =
     useState(false);
 
-  const [carrierQuery, setCarrierQuery] = useState("");
-  const [carrierOptions, setCarrierOptions] = useState([]);
-  const [selectedCarrier, setSelectedCarrier] = useState(null);
-  const [carrierFields, setCarrierFields] = useState({});
-
-  const [carrierSearchLoading, setCarrierSearchLoading] =
-    useState(false);
-
-  /* -----------------------------------------------------
-     CARRIER SEARCH
-  ----------------------------------------------------- */
-
-  useEffect(() => {
-    const query = carrierQuery.trim();
-
-    if (query.length < 2) {
-      setCarrierOptions([]);
-      setCarrierSearchLoading(false);
-      return;
-    }
-
-    const controller = new AbortController();
-
-    const timeoutId = setTimeout(async () => {
-      setCarrierSearchLoading(true);
-
-      try {
-        const response = await fetch(
-          `/api/carriers?q=${encodeURIComponent(query)}`,
-          { signal: controller.signal }
-        );
-
-        const result = await response.json();
-
-        if (response.ok && result?.success) {
-          setCarrierOptions(result.carriers || []);
-        } else {
-          setCarrierOptions([]);
-        }
-      } catch (searchError) {
-        if (searchError.name !== "AbortError") {
-          setCarrierOptions([]);
-        }
-      } finally {
-        if (!controller.signal.aborted) {
-          setCarrierSearchLoading(false);
-        }
-      }
-    }, 250);
-
-    return () => {
-      clearTimeout(timeoutId);
-      controller.abort();
-    };
-  }, [carrierQuery]);
+  const [selectedCourier, setSelectedCourier] = useState(null);
+  const [courierMenuOpen, setCourierMenuOpen] = useState(false);
 
   /* -----------------------------------------------------
      DERIVED TRACKING DATA
@@ -661,10 +611,12 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
         headers: {
           "Content-Type": "application/json",
         },
+        // The carrier is a website courier ID (e.g. "tcs") or
+        // omitted for automatic detection. No courier has extra
+        // required fields, so no carrierFields are sent.
         body: JSON.stringify({
           trackingNumber: cleanTrackingNumber,
           ...(carrierId ? { carrier: carrierId } : {}),
-          ...(carrierId ? { carrierFields } : {}),
           ...(currentAnalyticsRequestId
             ? { analyticsRequestId: currentAnalyticsRequestId }
             : {}),
@@ -694,20 +646,18 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
 
         if (result?.needsCarrierSelection || carrierId) {
           setNeedsCarrierSelection(true);
+          // Open the courier dropdown so the user can pick one.
+          setCourierMenuOpen(true);
         }
 
         return;
       }
 
-      // Successful tracking response
+      // Successful tracking response. The courier selection is
+      // kept so the bar still shows which courier was used.
       setTrackingResult(result);
       setAnalyticsRequestId(null);
       setNeedsCarrierSelection(false);
-
-      setSelectedCarrier(null);
-      setCarrierQuery("");
-      setCarrierOptions([]);
-      setCarrierFields({});
     } catch (trackingError) {
       console.error("Tracking request failed:", trackingError);
 
@@ -734,24 +684,8 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
 
     setNeedsCarrierSelection(false);
 
-    setSelectedCarrier(null);
-    setCarrierQuery("");
-    setCarrierOptions([]);
-    setCarrierFields({});
-  };
-
-  /* -----------------------------------------------------
-     SELECT COURIER
-  ----------------------------------------------------- */
-
-  const handleSelectCarrier = (carrier) => {
-    setSelectedCarrier(carrier);
-    setCarrierQuery(carrier.name);
-    setCarrierOptions([]);
-    setCarrierFields({});
-
-    setError("");
-    setErrorTitle("");
+    // The courier selection is deliberately kept while the
+    // number is edited — the dropdown is independent of it.
   };
 
   /* -----------------------------------------------------
@@ -763,16 +697,15 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
     <main className="min-h-screen overflow-hidden bg-[#F8FAFC] text-[#1E293B]">
       <Header />
 
-      {/* HERO SECTION */}
+      {/* HERO SECTION — single centred column with one
+          prominent full-width tracking bar. */}
       <section className="relative isolate overflow-hidden px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-16">
         <div className="pointer-events-none absolute -right-40 -top-32 -z-10 h-[500px] w-[500px] rounded-full bg-[#1D4ED8]/[0.06] blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 -left-40 -z-10 h-[450px] w-[450px] rounded-full bg-[#D97706]/[0.08] blur-3xl" />
 
         <div className="mx-auto max-w-6xl">
-          <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-
-            {/* HERO INTRODUCTION */}
-            <div className="text-center lg:text-left">
+          <div className="text-center">
+            <Reveal delay={0}>
               <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#1D4ED8] shadow-sm">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1D4ED8] opacity-30" />
@@ -780,47 +713,226 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                 </span>
                 Your shipment tracking destination
               </div>
+            </Reveal>
 
-              <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-[#1E293B] sm:text-5xl md:text-6xl">
+            <Reveal delay={80}>
+              <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-[#1E293B] sm:text-5xl md:text-6xl">
                 Your parcels.
                 <br />
-                Your updates.
-                <br />
                 <span className="text-[#1D4ED8]">
-                  One simple place.
+                  Your updates.
                 </span>
               </h1>
+            </Reveal>
 
-              <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-[#475569] sm:text-lg lg:mx-0">
+            <Reveal delay={160}>
+              <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-[#475569] sm:text-lg">
                 Track shipments from supported courier and postal
                 services around the world. Enter your tracking number
                 and let TrackAllInOne help you find the latest
                 available shipment information.
               </p>
+            </Reveal>
 
-              <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
-                <a
-                  href="#tracking"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#1D4ED8]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-[#1E40AF] hover:shadow-xl"
+            {/* UNIFIED TRACKING BAR — one bar, one action:
+                [tracking number] [courier dropdown] [Track].
+                Full container width on desktop, stacked on mobile. */}
+            <Reveal delay={240}>
+              <div
+                id="tracking"
+                className="mx-auto mt-10 w-full scroll-mt-28"
+              >
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    if (!loading) {
+                      handleTrack(selectedCourier?.id || null);
+                    }
+                  }}
+                  className="flex flex-col gap-3 rounded-[20px] border border-[#E2E8F0] bg-white p-2.5 shadow-[0_24px_80px_rgba(15,23,42,0.12)] sm:p-3 lg:flex-row lg:items-stretch lg:gap-0 lg:divide-x lg:divide-[#E2E8F0]"
                 >
-                  Track a shipment
-                  <span aria-hidden="true">→</span>
-                </a>
+                  {/* TRACKING NUMBER */}
+                  <div className="min-w-0 flex-1">
+                    <label
+                      htmlFor="tracking-number"
+                      className="sr-only"
+                    >
+                      Tracking number
+                    </label>
+                    <input
+                      id="tracking-number"
+                      type="text"
+                      value={trackingNumber}
+                      onChange={(event) =>
+                        handleTrackingNumberChange(event.target.value)
+                      }
+                      placeholder="Enter your tracking number"
+                      autoComplete="off"
+                      maxLength={100}
+                      className="w-full min-w-0 rounded-xl border border-[#E2E8F0] bg-white px-4 py-4 text-base text-[#1E293B] outline-none transition placeholder:text-[#94A3B8] hover:border-[#93C5FD] focus:border-[#1D4ED8] focus:ring-4 focus:ring-[#1D4ED8]/10 lg:rounded-none lg:border-0 lg:py-3 lg:hover:border-transparent lg:focus:bg-[#F8FAFC] lg:focus:ring-0"
+                    />
+                  </div>
 
-                <a
-                  href="/couriers"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-bold text-[#1D4ED8] transition duration-200 hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:bg-[#F8FAFC]"
-                >
-                  Explore couriers
-                </a>
+                  {/* COURIER DROPDOWN */}
+                  <div className="shrink-0 lg:w-72 lg:px-1">
+                    <CourierSelect
+                      value={selectedCourier}
+                      onChange={(courier) => {
+                        setSelectedCourier(courier);
+                        setError("");
+                        setErrorTitle("");
+                        setNeedsCarrierSelection(false);
+                      }}
+                      open={courierMenuOpen}
+                      onOpenChange={setCourierMenuOpen}
+                      highlight={
+                        needsCarrierSelection && !trackingResult
+                      }
+                    />
+                  </div>
+
+                  {/* TRACK BUTTON */}
+                  <div className="shrink-0 lg:pl-3">
+                    <button
+                      type="submit"
+                      disabled={loading}
+                      className="flex h-full w-full items-center justify-center gap-3 rounded-xl bg-[#1D4ED8] px-8 py-4 text-base font-extrabold text-white shadow-lg shadow-[#1D4ED8]/15 transition duration-200 hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-60 lg:w-auto lg:py-3"
+                    >
+                      {loading ? (
+                        <>
+                          <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                          Checking…
+                        </>
+                      ) : (
+                        <>
+                          Track
+                          <span aria-hidden="true">→</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </form>
+
+                {/* HELPER LINE */}
+                <p className="mt-4 text-sm text-[#64748B]">
+                  Don&apos;t know your courier? Leave it on
+                  Automatic — we&apos;ll detect it for you.
+                </p>
               </div>
+            </Reveal>
 
-              {/* VERIFIED STATISTICS — counts come from the real
-                  data sources (courier list + published Sanity docs),
-                  passed in as props from page.js. A count that could
-                  not be fetched is omitted instead of guessed. */}
-              <div className="mt-9 flex gap-3 text-left">
-                <div className="flex-1 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
+            {/* ERROR MESSAGE */}
+            {error && (
+              <div
+                role="alert"
+                className="mx-auto mt-6 w-full rounded-2xl border border-red-200 bg-red-50 p-5 text-left"
+              >
+                <div className="flex items-start gap-3">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-700">
+                    <IconAlert className="h-5 w-5" />
+                  </span>
+
+                  <div>
+                    <h3 className="font-extrabold text-red-900">
+                      {errorTitle ||
+                        "Tracking information unavailable"}
+                    </h3>
+                    <p className="mt-1 text-sm leading-6 text-red-800">
+                      {error}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* TRACKING RESULTS — the tracking history */}
+            {trackingResult && (
+              <section
+                aria-live="polite"
+                className="mx-auto mt-8 w-full overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white text-left"
+              >
+                <div className="border-b border-[#E2E8F0] bg-white p-5 sm:p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1D4ED8]">
+                      Shipment results
+                    </p>
+
+                    <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-bold text-[#475569]">
+                      Response received
+                    </span>
+                  </div>
+
+                  <h2 className="mt-4 break-all text-xl font-extrabold text-[#1E293B] sm:text-2xl">
+                    {trackingNumber.trim()}
+                  </h2>
+
+                  <p className="mt-2 text-sm text-[#64748B]">
+                    Courier:{" "}
+                    <span className="font-bold text-[#1E293B]">
+                      {displayedCourier}
+                    </span>
+                  </p>
+                </div>
+
+                <div className="p-5 sm:p-6">
+                  <TrackingTimeline result={trackingResult} />
+
+                  {/* PDF REPORT */}
+                  <button
+                    type="button"
+                    onClick={handleDownloadReceipt}
+                    className="mt-8 flex w-full items-center justify-center gap-3 rounded-xl bg-[#1D4ED8] px-5 py-4 font-extrabold text-white shadow-md shadow-[#1D4ED8]/10 transition duration-200 hover:-translate-y-0.5 hover:bg-[#1E40AF] hover:shadow-lg active:scale-[0.99]"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    Download Tracking Report (PDF)
+                  </button>
+
+                  <p className="mt-3 text-center text-xs leading-5 text-[#64748B]">
+                    This is a generated tracking report, not an
+                    official courier receipt or proof of delivery.
+                  </p>
+
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setTrackingResult(null);
+                      setError("");
+                      setErrorTitle("");
+                      setAnalyticsRequestId(null);
+                      setNeedsCarrierSelection(false);
+                      setSelectedCourier(null);
+                      setCourierMenuOpen(false);
+                    }}
+                    className="mt-5 w-full text-center text-sm font-extrabold text-[#1D4ED8] underline underline-offset-4 transition hover:text-[#1E40AF]"
+                  >
+                    Track another shipment
+                  </button>
+                </div>
+              </section>
+            )}
+
+            {/* VERIFIED STATISTICS — counts come from the real
+                data sources (courier list + published Sanity docs),
+                passed in as props from page.js. A count that could
+                not be fetched is omitted instead of guessed. */}
+            <div className="mx-auto mt-12 grid max-w-2xl grid-cols-3 gap-3 text-left">
+              <Reveal className="min-w-0" delay={320}>
+                <div className="h-full rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
                     <IconGlobe className="h-5 w-5" />
                   </div>
@@ -831,9 +943,11 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                     Supported couriers
                   </p>
                 </div>
+              </Reveal>
 
-                {typeof stats?.guides === "number" && (
-                  <div className="flex-1 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
+              {typeof stats?.guides === "number" && (
+                <Reveal className="min-w-0" delay={380}>
+                  <div className="h-full rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
                       <IconBook className="h-5 w-5" />
                     </div>
@@ -844,10 +958,12 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                       Tracking guides
                     </p>
                   </div>
-                )}
+                </Reveal>
+              )}
 
-                {typeof stats?.articles === "number" && (
-                  <div className="flex-1 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
+              {typeof stats?.articles === "number" && (
+                <Reveal className="min-w-0" delay={440}>
+                  <div className="h-full rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
                     <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
                       <IconDocument className="h-5 w-5" />
                     </div>
@@ -858,394 +974,41 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                       Help articles
                     </p>
                   </div>
-                )}
-              </div>
-
-              <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-3 text-xs font-semibold text-[#475569] lg:justify-start">
-                <span className="inline-flex items-center gap-2">
-                  <span className="text-[#1D4ED8]">✓</span>
-                  Automatic detection
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <span className="text-[#1D4ED8]">✓</span>
-                  Manual courier search
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <span className="text-[#1D4ED8]">✓</span>
-                  Tracking history
-                </span>
-              </div>
+                </Reveal>
+              )}
             </div>
 
-            {/* TRACKING CARD */}
-            <div
-              id="tracking"
-              className="scroll-mt-28 overflow-hidden rounded-[28px] border border-[#E2E8F0] bg-white shadow-[0_24px_80px_rgba(15,23,42,0.12)]"
-            >
-              <div className="h-2 bg-[#1D4ED8]" />
-
-              <div className="p-5 sm:p-8">
-                <div className="mb-7 flex items-center gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8]">
-                    <IconPackage className="h-7 w-7" />
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1D4ED8]">
-                      Shipment lookup
-                    </p>
-                    <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#1E293B] sm:text-3xl">
-                      Track your parcel
-                    </h2>
-                    <p className="mt-1 text-sm text-[#64748B]">
-                      Enter your tracking details below.
-                    </p>
-                  </div>
-                </div>
-
-                {/* TRACKING NUMBER */}
-                <label
-                  htmlFor="tracking-number"
-                  className="mb-2 block text-sm font-bold text-[#1E293B]"
+            {/* EXPLORE COURIERS + FEATURE CHECKMARKS */}
+            <Reveal variant="fade" delay={480}>
+              <div className="mt-8 flex flex-col items-center justify-center gap-5">
+                <a
+                  href="/couriers"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-bold text-[#1D4ED8] transition duration-200 hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:bg-[#F8FAFC]"
                 >
-                  Tracking number
-                </label>
+                  Explore couriers
+                </a>
 
-                <input
-                  id="tracking-number"
-                  type="text"
-                  value={trackingNumber}
-                  onChange={(event) =>
-                    handleTrackingNumberChange(event.target.value)
-                  }
-                  onKeyDown={(event) => {
-                    if (event.key === "Enter" && !loading) {
-                      handleTrack(selectedCarrier?.id || null);
-                    }
-                  }}
-                  placeholder="e.g. Enter your tracking number"
-                  autoComplete="off"
-                  maxLength={100}
-                  className="w-full min-w-0 rounded-xl border border-[#CBD5E1] bg-white px-4 py-4 text-base text-[#1E293B] outline-none transition placeholder:text-[#94A3B8] hover:border-[#93C5FD] focus:border-[#1D4ED8] focus:ring-4 focus:ring-[#1D4ED8]/10"
-                />
-
-                {/* MANUAL COURIER SELECTION */}
-                {!trackingResult && (
-                  <div className="mt-5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-5">
-                    <div className="flex items-start gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
-                        <IconTruck className="h-6 w-6" />
-                      </div>
-
-                      <div>
-                        <h3 className="font-extrabold text-[#1E293B]">
-                          Know your courier?
-                        </h3>
-                        <p className="mt-1 text-sm leading-6 text-[#64748B]">
-                          Search for your delivery company and
-                          select it for a manual tracking attempt.
-                        </p>
-                      </div>
-                    </div>
-
-                    <label
-                      htmlFor="carrier-search"
-                      className="mb-2 mt-5 block text-sm font-bold text-[#1E293B]"
-                    >
-                      Search courier
-                    </label>
-
-                    <input
-                      id="carrier-search"
-                      type="text"
-                      value={carrierQuery}
-                      onChange={(event) => {
-                        setCarrierQuery(event.target.value);
-                        setSelectedCarrier(null);
-                      }}
-                      placeholder="Search TCS, DHL, FedEx..."
-                      autoComplete="off"
-                      className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3.5 text-[#1E293B] outline-none transition placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:ring-4 focus:ring-[#1D4ED8]/10"
-                    />
-
-                    {carrierSearchLoading && (
-                      <p className="mt-3 text-sm text-[#64748B]">
-                        Searching available couriers...
-                      </p>
-                    )}
-
-                    {!carrierSearchLoading &&
-                      carrierQuery.trim().length >= 2 &&
-                      carrierOptions.length === 0 &&
-                      !selectedCarrier && (
-                        <p className="mt-3 text-sm text-[#64748B]">
-                          No matching courier found. Try another name.
-                        </p>
-                      )}
-
-                    {/* SEARCH RESULTS */}
-                    {carrierOptions.length > 0 && !selectedCarrier && (
-                      <div className="mt-3 max-h-64 overflow-y-auto rounded-xl border border-[#CBD5E1] bg-white">
-                        {carrierOptions.map((carrier) => (
-                          <button
-                            key={carrier.id}
-                            type="button"
-                            onClick={() => handleSelectCarrier(carrier)}
-                            className="flex w-full items-center justify-between gap-3 border-b border-[#F1F5F9] px-4 py-3.5 text-left transition last:border-b-0 hover:bg-[#F8FAFC]"
-                          >
-                            <span className="min-w-0">
-                              <span className="block font-bold text-[#1E293B]">
-                                {carrier.name}
-                              </span>
-                              <span className="mt-1 block text-xs text-[#64748B]">
-                                {carrier.countries?.join(", ") ||
-                                  "International"}
-                              </span>
-                            </span>
-
-                            <span className="shrink-0 text-sm font-bold text-[#1D4ED8]">
-                              Select →
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    )}
-
-                    {/* SELECTED COURIER */}
-                    {selectedCarrier && (
-                      <div className="mt-4 rounded-xl border border-[#CBD5E1] bg-white p-4">
-                        <div className="flex items-center justify-between gap-3">
-                          <div>
-                            <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                              Selected courier
-                            </p>
-                            <p className="mt-1 font-extrabold text-[#1D4ED8]">
-                              {selectedCarrier.name}
-                            </p>
-                          </div>
-
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSelectedCarrier(null);
-                              setCarrierQuery("");
-                              setCarrierFields({});
-                              setError("");
-                              setErrorTitle("");
-                            }}
-                            className="text-sm font-bold text-[#64748B] underline transition hover:text-[#1D4ED8]"
-                          >
-                            Change
-                          </button>
-                        </div>
-
-                        {(selectedCarrier.requirements || [])
-                          .filter(
-                            (requirement) =>
-                              requirement.required !== false
-                          )
-                          .map((requirement) => (
-                            <div
-                              key={requirement.field}
-                              className="mt-4"
-                            >
-                              <label
-                                htmlFor={`carrier-field-${requirement.field}`}
-                                className="mb-2 block text-sm font-bold text-[#1E293B]"
-                              >
-                                {requirement.label || requirement.field}
-                              </label>
-
-                              <input
-                                id={`carrier-field-${requirement.field}`}
-                                type={requirement.type || "text"}
-                                value={
-                                  carrierFields[requirement.field] || ""
-                                }
-                                onChange={(event) =>
-                                  setCarrierFields((previous) => ({
-                                    ...previous,
-                                    [requirement.field]:
-                                      event.target.value,
-                                  }))
-                                }
-                                placeholder={
-                                  requirement.label || requirement.field
-                                }
-                                maxLength={
-                                  requirement.maxLength || undefined
-                                }
-                                pattern={
-                                  requirement.pattern || undefined
-                                }
-                                inputMode={
-                                  requirement.inputMode || "text"
-                                }
-                                autoComplete={
-                                  requirement.autoComplete || "off"
-                                }
-                                className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3.5 text-[#1E293B] outline-none transition placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:ring-4 focus:ring-[#1D4ED8]/10"
-                              />
-
-                              {requirement.help && (
-                                <p className="mt-2 text-xs leading-5 text-[#64748B]">
-                                  {requirement.help}
-                                </p>
-                              )}
-                            </div>
-                          ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* TRACK BUTTON */}
-                {!trackingResult && (
-                  <button
-                    type="button"
-                    onClick={() =>
-                      handleTrack(selectedCarrier?.id || null)
-                    }
-                    disabled={loading}
-                    className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl bg-[#1D4ED8] px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-[#1D4ED8]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-[#1E40AF] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
-                  >
-                    {loading ? (
-                      <>
-                        <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-                        Checking shipment...
-                      </>
-                    ) : (
-                      <>
-                        Track Shipment
-                        <span aria-hidden="true">→</span>
-                      </>
-                    )}
-                  </button>
-                )}
-
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#64748B]">
-                  <span>
-                    <span className="font-bold text-[#1D4ED8]">✓</span>{" "}
+                <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-3 text-xs font-semibold text-[#475569]">
+                  <span className="inline-flex items-center gap-2">
+                    <span className="text-[#1D4ED8]">✓</span>
                     Automatic detection
                   </span>
-                  <span>
-                    <span className="font-bold text-[#1D4ED8]">✓</span>{" "}
+                  <span className="inline-flex items-center gap-2">
+                    <span className="text-[#1D4ED8]">✓</span>
                     Manual courier search
                   </span>
+                  <span className="inline-flex items-center gap-2">
+                    <span className="text-[#1D4ED8]">✓</span>
+                    Tracking history
+                  </span>
                 </div>
-
-                {/* ERROR MESSAGE */}
-                {error && (
-                  <div
-                    role="alert"
-                    className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-5"
-                  >
-                    <div className="flex items-start gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-700">
-                        <IconAlert className="h-5 w-5" />
-                      </span>
-
-                      <div>
-                        <h3 className="font-extrabold text-red-900">
-                          {errorTitle ||
-                            "Tracking information unavailable"}
-                        </h3>
-                        <p className="mt-1 text-sm leading-6 text-red-800">
-                          {error}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* TRACKING RESULTS */}
-                {trackingResult && (
-                  <section
-                    aria-live="polite"
-                    className="mt-8 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white"
-                  >
-                    <div className="border-b border-[#E2E8F0] bg-white p-5 sm:p-6">
-                      <div className="flex flex-wrap items-center justify-between gap-3">
-                        <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1D4ED8]">
-                          Shipment results
-                        </p>
-
-                        <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-bold text-[#475569]">
-                          Response received
-                        </span>
-                      </div>
-
-                      <h2 className="mt-4 break-all text-xl font-extrabold text-[#1E293B] sm:text-2xl">
-                        {trackingNumber.trim()}
-                      </h2>
-
-                      <p className="mt-2 text-sm text-[#64748B]">
-                        Courier:{" "}
-                        <span className="font-bold text-[#1E293B]">
-                          {displayedCourier}
-                        </span>
-                      </p>
-                    </div>
-
-                    <div className="p-5 sm:p-6">
-                      <TrackingTimeline result={trackingResult} />
-
-                      {/* PDF REPORT */}
-                      <button
-                        type="button"
-                        onClick={handleDownloadReceipt}
-                        className="mt-8 flex w-full items-center justify-center gap-3 rounded-xl bg-[#1D4ED8] px-5 py-4 font-extrabold text-white shadow-md shadow-[#1D4ED8]/10 transition duration-200 hover:-translate-y-0.5 hover:bg-[#1E40AF] hover:shadow-lg active:scale-[0.99]"
-                      >
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          width="20"
-                          height="20"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          strokeWidth="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          aria-hidden="true"
-                        >
-                          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                          <polyline points="7 10 12 15 17 10" />
-                          <line x1="12" y1="15" x2="12" y2="3" />
-                        </svg>
-                        Download Tracking Report (PDF)
-                      </button>
-
-                      <p className="mt-3 text-center text-xs leading-5 text-[#64748B]">
-                        This is a generated tracking report, not an
-                        official courier receipt or proof of delivery.
-                      </p>
-
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setTrackingResult(null);
-                          setError("");
-                          setErrorTitle("");
-                          setAnalyticsRequestId(null);
-                          setNeedsCarrierSelection(false);
-                          setSelectedCarrier(null);
-                          setCarrierQuery("");
-                          setCarrierOptions([]);
-                          setCarrierFields({});
-                        }}
-                        className="mt-5 w-full text-center text-sm font-extrabold text-[#1D4ED8] underline underline-offset-4 transition hover:text-[#1E40AF]"
-                      >
-                        Track another shipment
-                      </button>
-                    </div>
-                  </section>
-                )}
               </div>
-            </div>
+            </Reveal>
           </div>
 
           {/* HOW TRACKALLINONE WORKS */}
           <div className="mt-16 border-t border-[#E2E8F0] pt-12">
+            <Reveal>
             <div className="text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1D4ED8]">
                 Simple tracking process
@@ -1261,9 +1024,11 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                 identifying it.
               </p>
             </div>
+            </Reveal>
 
             <div className="mt-8 grid gap-5 md:grid-cols-3">
-              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+              <Reveal delay={0} className="min-w-0">
+              <div className="h-full rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-2xl">
                   <span>01</span>
                 </div>
@@ -1275,8 +1040,10 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                   or online store to begin your shipment lookup.
                 </p>
               </div>
+              </Reveal>
 
-              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+              <Reveal delay={80} className="min-w-0">
+              <div className="h-full rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-2xl">
                   <span>02</span>
                 </div>
@@ -1289,8 +1056,10 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                   supported service manually.
                 </p>
               </div>
+              </Reveal>
 
-              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+              <Reveal delay={160} className="min-w-0">
+              <div className="h-full rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-2xl">
                   <span>03</span>
                 </div>
@@ -1303,11 +1072,13 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                   the returned information.
                 </p>
               </div>
+              </Reveal>
             </div>
           </div>
 
           {/* EXPLORE DIRECTORIES */}
           <div className="mt-16 border-t border-[#E2E8F0] pt-12">
+            <Reveal>
             <div className="text-center">
               <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1D4ED8]">
                 Explore TrackAllInOne
@@ -1319,17 +1090,19 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
 
               <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#475569] sm:text-base">
                 Explore courier profiles, learn about shipment
-                tracking, and discover how our independent platform
+                tracking, and discover how TrackAllInOne
                 brings available tracking information together.
               </p>
             </div>
+            </Reveal>
 
             <div className="mt-8 grid gap-5 md:grid-cols-3">
 
               {/* COURIER DIRECTORY */}
+              <Reveal delay={0} className="min-w-0">
               <a
                 href="/couriers"
-                className="group flex flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-xl"
+                className="group flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-xl"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] transition group-hover:bg-[#1D4ED8] group-hover:text-white">
                   <IconTruck className="h-6 w-6" />
@@ -1353,11 +1126,13 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                   </span>
                 </span>
               </a>
+              </Reveal>
 
               {/* TRACKING GUIDES */}
+              <Reveal delay={80} className="min-w-0">
               <a
                 href="/guides"
-                className="group flex flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-xl"
+                className="group flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-xl"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] transition group-hover:bg-[#1D4ED8] group-hover:text-white">
                   <IconBook className="h-6 w-6" />
@@ -1380,11 +1155,13 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                   </span>
                 </span>
               </a>
+              </Reveal>
 
               {/* ABOUT */}
+              <Reveal delay={160} className="min-w-0">
               <a
                 href="/about"
-                className="group flex flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-xl"
+                className="group flex h-full flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-xl"
               >
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] transition group-hover:bg-[#1D4ED8] group-hover:text-white">
                   <IconInfo className="h-6 w-6" />
@@ -1395,20 +1172,22 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                 </h3>
 
                 <p className="mt-3 flex-1 text-sm leading-7 text-[#64748B]">
-                  Learn how our independent tracking platform
-                  works, how courier detection operates, and what
-                  to expect from the tracking information provided.
+                  Learn how TrackAllInOne works, how courier
+                  detection operates, and what to expect from the
+                  tracking information provided.
                 </p>
 
                 <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#1D4ED8]">
-                  Learn about our platform
+                  Learn about TrackAllInOne
                   <span className="transition group-hover:translate-x-1">
                     →
                   </span>
                 </span>
               </a>
+              </Reveal>
 {/* FULL-WIDTH COUNTRY COURIER GUIDES */}
-<section className="md:col-span-2 lg:col-span-3 w-full">
+<Reveal delay={240} className="md:col-span-2 lg:col-span-3 w-full min-w-0">
+<section className="w-full">
   <div className="w-full flex flex-col md:flex-row md:items-center md:justify-between gap-6 rounded-2xl border border-[#E2E8F0] bg-white px-7 py-8 md:px-10 md:py-9 shadow-sm">
 
     {/* LEFT CONTENT */}
@@ -1444,10 +1223,12 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
 
   </div>
 </section>
+</Reveal>
             </div>
           </div>
 
           {/* BOTTOM CALL TO ACTION */}
+          <Reveal>
           <div className="mt-14 overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white px-6 py-10 text-center shadow-sm sm:px-10 sm:py-12">
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1D4ED8]">
               Ready to check a shipment?
@@ -1470,6 +1251,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
               <span aria-hidden="true">→</span>
             </a>
           </div>
+          </Reveal>
         </div>
       </section>
 

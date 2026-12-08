@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { client } from "@/sanity/lib/client";
 import couriers from "@/data/couriers";
+import Reveal from "@/components/Reveal";
 import styles from "@/app/guides/guides.module.css";
 
 const LATEST_ARTICLES_QUERY = `*[
@@ -39,6 +40,7 @@ export default async function LatestGuides() {
 
   return (
     <section className={styles.content}>
+      <Reveal>
       <div className={styles.sectionHeading}>
         <div>
           <span className={styles.sectionEyebrow}>
@@ -57,9 +59,10 @@ export default async function LatestGuides() {
           View All Guides →
         </Link>
       </div>
+      </Reveal>
 
       <div className={styles.grid}>
-        {articles.map((article) => {
+        {articles.map((article, index) => {
           const courier = couriers.find(
             (item) => item.id === article.courierId
           );
@@ -69,9 +72,13 @@ export default async function LatestGuides() {
             `/guides/${article.courierId}/${article.slug}`;
 
           return (
-            <article
-              className={styles.articleCard}
+            <Reveal
               key={article._id}
+              delay={Math.min(index * 80, 400)}
+              className="h-full min-w-0"
+            >
+            <article
+              className={`${styles.articleCard} h-full`}
             >
               <Link
                 href={articleUrl}
@@ -129,6 +136,7 @@ export default async function LatestGuides() {
                 </div>
               </div>
             </article>
+            </Reveal>
           );
         })}
       </div>

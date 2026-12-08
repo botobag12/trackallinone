@@ -182,9 +182,9 @@ export default async function Footer() {
             </Link>
 
             <p className="mt-5 text-sm leading-7 text-[#475569]">
-              One simple place to track shipments across supported courier
-              and postal services. Enter your tracking number and follow
-              your shipment updates with ease.
+              Track shipments across supported courier and postal
+              services. Enter your tracking number and follow your
+              shipment updates with ease.
             </p>
 
             <Link

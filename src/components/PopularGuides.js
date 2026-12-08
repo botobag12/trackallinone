@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { client } from "@/sanity/lib/client";
 import couriers from "@/data/couriers";
+import Reveal from "@/components/Reveal";
 import styles from "@/app/guides/guides.module.css";
 
 /**
@@ -68,6 +69,7 @@ export default async function PopularGuides() {
 
   return (
     <section className={styles.content}>
+      <Reveal>
       <div className={styles.sectionHeading}>
         <div>
           <span className={styles.sectionEyebrow}>POPULAR GUIDES</span>
@@ -85,15 +87,21 @@ export default async function PopularGuides() {
           View All Guides →
         </Link>
       </div>
+      </Reveal>
 
       <div className={styles.grid}>
-        {ordered.map((article) => {
+        {ordered.map((article, index) => {
           const courier = couriers.find((item) => item.id === article.courierId);
           const courierName = courier?.name || "Courier Guide";
           const articleUrl = `/guides/${article.courierId}/${article.slug}`;
 
           return (
-            <article className={styles.articleCard} key={article._id}>
+            <Reveal
+              key={article._id}
+              delay={Math.min(index * 80, 480)}
+              className="h-full min-w-0"
+            >
+            <article className={`${styles.articleCard} h-full`}>
               <Link
                 href={articleUrl}
                 className={styles.thumbnailWrap}
@@ -138,6 +146,7 @@ export default async function PopularGuides() {
                 </div>
               </div>
             </article>
+            </Reveal>
           );
         })}
       </div>

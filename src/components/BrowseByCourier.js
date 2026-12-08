@@ -1,5 +1,6 @@
 import Link from "next/link";
 import couriers from "@/data/couriers";
+import Reveal from "@/components/Reveal";
 
 /**
  * Browse by Courier — homepage courier discovery.
@@ -11,6 +12,7 @@ import couriers from "@/data/couriers";
 export default function BrowseByCourier() {
   return (
     <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+      <Reveal>
       <div className="text-center">
         <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1D4ED8]">
           Browse by courier
@@ -25,13 +27,18 @@ export default function BrowseByCourier() {
           helpful articles.
         </p>
       </div>
+      </Reveal>
 
       <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {couriers.map((courier) => (
-          <Link
+        {couriers.map((courier, index) => (
+          <Reveal
             key={courier.id}
+            delay={Math.min(index * 60, 500)}
+            className="h-full min-w-0"
+          >
+          <Link
             href={`/couriers/${courier.id}`}
-            className="group flex items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#D97706] hover:shadow-lg"
+            className="group flex h-full items-center gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-[#D97706] hover:shadow-lg"
             aria-label={`${courier.name} — view profile and tracking guides`}
           >
             <span className="flex h-12 w-16 shrink-0 items-center justify-center rounded-xl border border-[#F1F5F9] bg-white px-2">
@@ -54,9 +61,11 @@ export default function BrowseByCourier() {
               </span>
             </span>
           </Link>
+          </Reveal>
         ))}
       </div>
 
+      <Reveal variant="fade" delay={100}>
       <div className="mt-8 text-center">
         <Link
           href="/couriers"
@@ -66,6 +75,7 @@ export default function BrowseByCourier() {
           <span aria-hidden="true">→</span>
         </Link>
       </div>
+      </Reveal>
     </section>
   );
 }

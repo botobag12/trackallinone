@@ -481,3 +481,41 @@ hr {
     transition: none;
   }
 }
+
+/* =========================================
+   16. SCROLL REVEAL (homepage)
+   Calm fade-and-rise as sections enter the viewport.
+   Only opacity + transform are animated, so elements keep
+   their normal space while hidden — no layout shift.
+========================================= */
+
+/* The hidden state applies ONLY once JavaScript has run:
+   the Reveal component adds `js-reveal` to <html> on mount.
+   Without JS (or if the observer never fires) every element
+   stays visible — content can never get stuck invisible. */
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-reveal .reveal--fade {
+  transform: none;
+}
+
+.js-reveal .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Reduced motion: no animation, content visible immediately. */
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
