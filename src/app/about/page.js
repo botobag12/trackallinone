@@ -294,27 +294,27 @@ const developmentPlans = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-white text-[#211D1A]">
+    <main className="min-h-screen overflow-hidden bg-[#F8FAFC] text-[#1E293B]">
       <Header />
 
       {/* HERO */}
       <section className="relative px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-24">
-        <div className="absolute -right-32 top-0 h-80 w-80 rounded-full bg-[#EED8C9]/50 blur-3xl" />
-        <div className="absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-[#E8E2D4]/60 blur-3xl" />
+        <div className="absolute -right-32 top-0 h-80 w-80 rounded-full bg-[#FFFBEB]/50 blur-3xl" />
+        <div className="absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-[#E2E8F0]/60 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E8D6C7] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#7A1717]">
-              <span className="h-2 w-2 rounded-full bg-[#7A1717]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#1D4ED8]">
+              <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
               About TrackAllInOne
             </div>
 
             <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
               Bringing courier information and shipment tracking
-              <span className="text-[#7A1717]"> together.</span>
+              <span className="text-[#1D4ED8]"> together.</span>
             </h1>
 
-            <p className="mt-6 max-w-xl text-base leading-8 text-[#71665E] sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-8 text-[#64748B] sm:text-lg">
               TrackAllInOne is an independent shipment tracking and
               courier information platform. We bring tracking tools,
               courier company profiles, and practical delivery
@@ -325,14 +325,14 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1717] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#7A1717]/15 transition hover:-translate-y-0.5 hover:bg-[#5F1010]"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#1D4ED8]/15 transition hover:-translate-y-0.5 hover:bg-[#1E40AF]"
               >
                 Track a Shipment →
               </Link>
 
               <Link
                 href="/couriers"
-                className="inline-flex items-center justify-center rounded-xl border border-[#DCC8B8] bg-white px-6 py-3.5 text-sm font-bold text-[#7A1717] transition hover:border-[#7A1717]"
+                className="inline-flex items-center justify-center rounded-xl border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-bold text-[#1D4ED8] transition hover:border-[#1D4ED8]"
               >
                 Explore Couriers
               </Link>
@@ -341,13 +341,13 @@ export default function AboutPage() {
 
           {/* HERO VISUAL */}
           <div className="relative mx-auto w-full max-w-lg">
-            <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-[#F2DDD0] blur-3xl" />
-            <div className="absolute -bottom-8 -left-8 h-40 w-40 rounded-full bg-[#E8E2D4] blur-3xl" />
+            <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-[#FFFBEB] blur-3xl" />
+            <div className="absolute -bottom-8 -left-8 h-40 w-40 rounded-full bg-[#E2E8F0] blur-3xl" />
 
-            <div className="relative rounded-[30px] border border-[#E9DED2] bg-white p-6 shadow-[0_25px_70px_rgba(62,35,22,0.10)] sm:p-8">
+            <div className="relative rounded-[30px] border border-[#E2E8F0] bg-white p-6 shadow-[0_25px_70px_rgba(15,23,42,0.10)] sm:p-8">
               <div className="flex items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#9A8B80]">
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#94A3B8]">
                     Our Platform
                   </p>
                   <h2 className="mt-2 text-xl font-extrabold">
@@ -355,56 +355,56 @@ export default function AboutPage() {
                   </h2>
                 </div>
 
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#F8E9E2] text-[#7A1717]">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8]">
                   <PackageIcon size={24} />
                 </div>
               </div>
 
-              <div className="mt-7 rounded-2xl bg-[#FAF8F5] p-5">
+              <div className="mt-7 rounded-2xl bg-[#F8FAFC] p-5">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#7A1717]">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#1D4ED8]">
                     <SearchIcon size={20} />
                   </div>
                   <div>
                     <p className="text-sm font-bold">Shipment tracking</p>
-                    <p className="mt-1 text-xs text-[#82766D]">
+                    <p className="mt-1 text-xs text-[#64748B]">
                       Check available delivery updates
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-5 flex h-12 items-center rounded-xl border border-[#E8DED3] bg-white px-4 text-sm text-[#A09388]">
+                <div className="mt-5 flex h-12 items-center rounded-xl border border-[#E2E8F0] bg-white px-4 text-sm text-[#94A3B8]">
                   Enter tracking number...
                 </div>
 
-                <div className="mt-3 rounded-xl bg-[#7A1717] py-3 text-center text-sm font-bold text-white">
+                <div className="mt-3 rounded-xl bg-[#1D4ED8] py-3 text-center text-sm font-bold text-white">
                   Track Shipment →
                 </div>
               </div>
 
               <div className="mt-6 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl border border-[#E9DED2] bg-[#FAF8F5] p-4">
-                  <span className="text-[#7A1717]"><GlobeIcon size={20} /></span>
+                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                  <span className="text-[#1D4ED8]"><GlobeIcon size={20} /></span>
                   <p className="mt-3 text-2xl font-extrabold tabular-nums">
                     {courierCount.toLocaleString()}
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-[#82766D]">
+                  <p className="mt-1 text-xs leading-5 text-[#64748B]">
                     Courier and postal listings
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#E9DED2] bg-[#FAF8F5] p-4">
-                  <span className="text-[#7A1717]"><BookOpenIcon size={20} /></span>
+                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
+                  <span className="text-[#1D4ED8]"><BookOpenIcon size={20} /></span>
                   <p className="mt-3 text-lg font-extrabold">
                     Resources
                   </p>
-                  <p className="mt-1 text-xs leading-5 text-[#82766D]">
+                  <p className="mt-1 text-xs leading-5 text-[#64748B]">
                     Profiles and tracking guides
                   </p>
                 </div>
               </div>
 
-              <p className="mt-5 text-xs leading-6 text-[#82766D]">
+              <p className="mt-5 text-xs leading-6 text-[#64748B]">
                 Directory listings represent courier information
                 availability, not guaranteed live tracking support
                 for every carrier.
@@ -415,10 +415,10 @@ export default function AboutPage() {
       </section>
 
       {/* INTRODUCTION */}
-      <section className="border-y border-[#E9DED2] bg-white px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-y border-[#E2E8F0] bg-white px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#7A1717]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1D4ED8]">
               Who We Are
             </p>
 
@@ -426,7 +426,7 @@ export default function AboutPage() {
               Making courier and shipment information easier to access.
             </h2>
 
-            <p className="mt-6 leading-8 text-[#71665E]">
+            <p className="mt-6 leading-8 text-[#64748B]">
               Finding shipment information can sometimes involve
               visiting different courier websites, identifying
               the correct tracking service, and understanding
@@ -435,7 +435,7 @@ export default function AboutPage() {
               useful resources together in one place.
             </p>
 
-            <p className="mt-4 leading-8 text-[#71665E]">
+            <p className="mt-4 leading-8 text-[#64748B]">
               Our platform combines a shipment tracking facility
               with a courier directory and company information.
               Visitors can explore courier profiles, learn about
@@ -444,7 +444,7 @@ export default function AboutPage() {
               supported live tracking integration.
             </p>
 
-            <p className="mt-4 leading-8 text-[#71665E]">
+            <p className="mt-4 leading-8 text-[#64748B]">
               We aim to serve online shoppers, individuals,
               senders, recipients, online sellers, and businesses
               that want a clearer understanding of parcel
@@ -456,13 +456,13 @@ export default function AboutPage() {
             {features.map((feature) => (
               <article
                 key={feature.number}
-                className="rounded-2xl border border-[#E9DED2] bg-[#FAF8F5] p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
+                className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 transition duration-200 hover:-translate-y-1 hover:shadow-lg"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F8E9E2] text-2xl">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-2xl">
                     {feature.icon}
                   </div>
-                  <span className="text-sm font-extrabold text-[#B6A79B]">
+                  <span className="text-sm font-extrabold text-[#94A3B8]">
                     {feature.number}
                   </span>
                 </div>
@@ -471,7 +471,7 @@ export default function AboutPage() {
                   {feature.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-[#71665E]">
+                <p className="mt-3 text-sm leading-7 text-[#64748B]">
                   {feature.description}
                 </p>
               </article>
@@ -484,7 +484,7 @@ export default function AboutPage() {
       <section className="px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#7A1717]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1D4ED8]">
               Our Mission
             </p>
 
@@ -493,15 +493,15 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="rounded-3xl border border-[#E9DED2] bg-white p-6 shadow-sm sm:p-9">
-            <p className="leading-8 text-[#71665E]">
+          <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-9">
+            <p className="leading-8 text-[#64748B]">
               Our mission is to make shipment tracking and courier
               information more accessible through practical tools,
               informative company profiles, and useful educational
               content.
             </p>
 
-            <p className="mt-4 leading-8 text-[#71665E]">
+            <p className="mt-4 leading-8 text-[#64748B]">
               We believe that a useful tracking platform should
               provide more than a shipment status. It should also
               help visitors understand the courier responsible
@@ -509,7 +509,7 @@ export default function AboutPage() {
               coverage, and where to find relevant assistance.
             </p>
 
-            <p className="mt-4 leading-8 text-[#71665E]">
+            <p className="mt-4 leading-8 text-[#64748B]">
               We are continuously working to improve the platform,
               expand its information resources, and make available
               tracking results easier to understand.
@@ -519,10 +519,10 @@ export default function AboutPage() {
       </section>
 
       {/* COURIER DIRECTORY */}
-      <section className="border-y border-[#E9DED2] bg-white px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-y border-[#E2E8F0] bg-white px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center">
           <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#7A1717]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1D4ED8]">
               Global Courier Directory
             </p>
 
@@ -530,7 +530,7 @@ export default function AboutPage() {
               Explore courier companies beyond their tracking numbers.
             </h2>
 
-            <p className="mt-6 leading-8 text-[#71665E]">
+            <p className="mt-6 leading-8 text-[#64748B]">
               Our courier directory brings together approximately{" "}
               {courierCount.toLocaleString()} courier and postal-service
               listings. It is designed to help visitors discover
@@ -538,14 +538,14 @@ export default function AboutPage() {
               their operations.
             </p>
 
-            <p className="mt-4 leading-8 text-[#71665E]">
+            <p className="mt-4 leading-8 text-[#64748B]">
               Each available company profile is intended to provide
               useful information about its background, country
               of origin, headquarters, delivery coverage, office
               network, services, and customer support.
             </p>
 
-            <p className="mt-4 leading-8 text-[#71665E]">
+            <p className="mt-4 leading-8 text-[#64748B]">
               The directory is an information resource. A listing
               does not automatically mean that the courier is
               currently integrated with our live tracking system.
@@ -553,18 +553,18 @@ export default function AboutPage() {
 
             <Link
               href="/couriers"
-              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#7A1717] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#5F1010]"
+              className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#1D4ED8] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#1E40AF]"
             >
               Browse Courier Directory →
             </Link>
           </div>
 
-          <div className="rounded-3xl border border-[#E9DED2] bg-[#FAF8F5] p-6 sm:p-9">
+          <div className="rounded-3xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-9">
             <h3 className="text-xl font-extrabold">
               What you can find in courier profiles
             </h3>
 
-            <p className="mt-3 text-sm leading-7 text-[#71665E]">
+            <p className="mt-3 text-sm leading-7 text-[#64748B]">
               Individual profiles are designed to organize
               company-specific information in one convenient place.
             </p>
@@ -579,7 +579,7 @@ export default function AboutPage() {
                     <h4 className="text-sm font-extrabold">
                       {topic.title}
                     </h4>
-                    <p className="mt-1 text-xs leading-6 text-[#71665E]">
+                    <p className="mt-1 text-xs leading-6 text-[#64748B]">
                       {topic.description}
                     </p>
                   </div>
@@ -591,10 +591,10 @@ export default function AboutPage() {
       </section>
     
 {/* COUNTRY COURIER GUIDES */}
-<section className="border-y border-[#E9E4DE] bg-[#FAF8F5] px-4 py-16 sm:px-6 sm:py-20">
+<section className="border-y border-[#E2E8F0] bg-[#F8FAFC] px-4 py-16 sm:px-6 sm:py-20">
   <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:items-center">
     <div>
-      <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#7A1717]">
+      <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1D4ED8]">
         Country-Specific Courier Guides
       </p>
 
@@ -602,21 +602,21 @@ export default function AboutPage() {
         Discover courier services across countries around the world.
       </h2>
 
-      <p className="mt-6 leading-8 text-[#71665E]">
+      <p className="mt-6 leading-8 text-[#64748B]">
         TrackAllInOne is expanding its educational resources with
         country-specific courier guides. Visitors can browse countries
         and explore information about the courier companies, postal
         services, and delivery options serving each location.
       </p>
 
-      <p className="mt-4 leading-8 text-[#71665E]">
+      <p className="mt-4 leading-8 text-[#64748B]">
         These guides are designed to make it easier to understand
         how parcel delivery works in different countries, discover
         relevant courier services, and find useful shipment tracking
         information.
       </p>
 
-      <p className="mt-4 leading-8 text-[#71665E]">
+      <p className="mt-4 leading-8 text-[#64748B]">
         Our country directory includes 195 country entries. Detailed
         information is being developed and published progressively,
         so the availability of information varies by country.
@@ -624,13 +624,13 @@ export default function AboutPage() {
 
       <Link
         href="/guides#country-directory"
-        className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#7A1717] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#5F1010]"
+        className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#1D4ED8] px-6 py-3.5 text-sm font-bold text-white transition hover:bg-[#1E40AF]"
       >
         Explore Country Guides →
       </Link>
     </div>
 
-    <div className="rounded-3xl border border-[#E9DED2] bg-white p-6 shadow-sm sm:p-9">
+    <div className="rounded-3xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-9">
       <h3 className="text-xl font-extrabold">
         What country guides cover
       </h3>
@@ -663,12 +663,12 @@ export default function AboutPage() {
           },
         ].map((item) => (
           <div key={item.title} className="flex gap-4">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFF0E5] text-xl">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#FFFBEB] text-xl">
               {item.icon}
             </div>
             <div>
               <h4 className="font-extrabold">{item.title}</h4>
-              <p className="mt-1 text-sm leading-7 text-[#71665E]">
+              <p className="mt-1 text-sm leading-7 text-[#64748B]">
                 {item.description}
               </p>
             </div>
@@ -684,7 +684,7 @@ export default function AboutPage() {
       <section className="px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#7A1717]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1D4ED8]">
               Tracking Process
             </p>
 
@@ -692,7 +692,7 @@ export default function AboutPage() {
               How TrackAllInOne Works
             </h2>
 
-            <p className="mt-4 leading-7 text-[#71665E]">
+            <p className="mt-4 leading-7 text-[#64748B]">
               A straightforward process for requesting and
               reviewing available shipment information.
             </p>
@@ -702,9 +702,9 @@ export default function AboutPage() {
             {steps.map((step) => (
               <article
                 key={step.number}
-                className="rounded-2xl border border-[#E9DED2] bg-white p-6 sm:p-7"
+                className="rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-7"
               >
-                <span className="text-4xl font-black text-[#E8CFC1]">
+                <span className="text-4xl font-black text-[#BFDBFE]">
                   {step.number}
                 </span>
 
@@ -712,16 +712,16 @@ export default function AboutPage() {
                   {step.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-[#71665E]">
+                <p className="mt-3 text-sm leading-7 text-[#64748B]">
                   {step.description}
                 </p>
               </article>
             ))}
           </div>
 
-          <div className="mt-9 rounded-2xl border border-[#E9DED2] bg-white p-6 sm:p-8">
+          <div className="mt-9 rounded-2xl border border-[#E2E8F0] bg-white p-6 sm:p-8">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F8E9E2] text-[#7A1717]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
                 <InfoIcon size={20} />
               </div>
 
@@ -729,7 +729,7 @@ export default function AboutPage() {
                 <h3 className="font-extrabold">
                   Understanding tracking availability
                 </h3>
-                <p className="mt-2 text-sm leading-7 text-[#71665E]">
+                <p className="mt-2 text-sm leading-7 text-[#64748B]">
                   Tracking availability depends on the courier,
                   tracking number, shipment type, and information
                   returned by the external tracking systems. Some
@@ -745,7 +745,7 @@ export default function AboutPage() {
           <div className="mt-9 text-center">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#7A1717] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#5F1010]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#1D4ED8] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#1E40AF]"
             >
               Start Tracking →
             </Link>
@@ -754,10 +754,10 @@ export default function AboutPage() {
       </section>
 
       {/* FUTURE DEVELOPMENT */}
-      <section className="border-y border-[#E9DED2] bg-white px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-y border-[#E2E8F0] bg-white px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="max-w-3xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#7A1717]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1D4ED8]">
               Looking Ahead
             </p>
 
@@ -765,7 +765,7 @@ export default function AboutPage() {
               Building a more informative and capable tracking platform.
             </h2>
 
-            <p className="mt-5 leading-8 text-[#71665E]">
+            <p className="mt-5 leading-8 text-[#64748B]">
               TrackAllInOne is an evolving platform. Our future
               development priorities focus on expanding tracking
               capabilities, improving the quality of available
@@ -778,13 +778,13 @@ export default function AboutPage() {
             {developmentPlans.map((plan) => (
               <article
                 key={plan.number}
-                className="rounded-2xl border border-[#E9DED2] bg-[#FAF8F5] p-6 sm:p-8"
+                className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6 sm:p-8"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-3xl font-black text-[#E8CFC1]">
+                  <span className="text-3xl font-black text-[#BFDBFE]">
                     {plan.number}
                   </span>
-                  <span className="rounded-full border border-[#E8D6C7] bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#7A1717]">
+                  <span className="rounded-full border border-[#CBD5E1] bg-white px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#1D4ED8]">
                     Development Priority
                   </span>
                 </div>
@@ -793,21 +793,21 @@ export default function AboutPage() {
                   {plan.title}
                 </h3>
 
-                <p className="mt-3 text-sm leading-7 text-[#71665E]">
+                <p className="mt-3 text-sm leading-7 text-[#64748B]">
                   {plan.description}
                 </p>
               </article>
             ))}
           </div>
 
-          <div className="mt-8 rounded-2xl bg-[#211D1A] p-6 text-white sm:p-8">
-            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#E6B9A3]">
+          <div className="mt-8 rounded-2xl bg-[#1E293B] p-6 text-white sm:p-8">
+            <p className="text-xs font-extrabold uppercase tracking-[0.18em] text-[#FCD34D]">
               Our Long-Term Direction
             </p>
-            <h3 className="mt-3 text-2xl bg-gradient-to-r from-[#E6B9A3] to-[#D7CCC3] bg-clip-text text-transparent font-extrabold">
+            <h3 className="mt-3 text-2xl bg-gradient-to-r from-[#FCD34D] to-[#E2E8F0] bg-clip-text text-transparent font-extrabold">
               Connecting courier information with more useful tracking experiences.
             </h3>
-            <p className="mt-4 max-w-3xl text-sm leading-7 text-[#D7CCC3]">
+            <p className="mt-4 max-w-3xl text-sm leading-7 text-[#E2E8F0]">
               Our long-term objective is to make the courier directory
               and tracking experience more closely connected. We aim
               to provide more carrier-specific guidance, improve
@@ -823,8 +823,8 @@ export default function AboutPage() {
       {/* GUIDES AND RESOURCES */}
       <section className="px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto grid max-w-6xl gap-6 md:grid-cols-2">
-          <article className="rounded-3xl border border-[#E9DED2] bg-white p-7 sm:p-9">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7EAE5] text-[#7A1717]">
+          <article className="rounded-3xl border border-[#E2E8F0] bg-white p-7 sm:p-9">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8]">
               <FileIcon size={24} />
             </div>
 
@@ -832,22 +832,22 @@ export default function AboutPage() {
               Tracking Reports and PDF Downloads
             </h2>
 
-            <p className="mt-4 leading-8 text-[#71665E]">
+            <p className="mt-4 leading-8 text-[#64748B]">
               Where available, users can download a PDF summary
               of the tracking information displayed by TrackAllInOne.
               These reports are intended to help users keep a
               personal reference of the available shipment details.
             </p>
 
-            <p className="mt-4 text-sm leading-7 text-[#82766D]">
+            <p className="mt-4 text-sm leading-7 text-[#64748B]">
               A TrackAllInOne report is not an official courier
               document, proof of payment, shipping receipt, or
               independent confirmation of delivery.
             </p>
           </article>
 
-          <article className="rounded-3xl border border-[#E9DED2] bg-white p-7 sm:p-9">
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7EAE5] text-[#7A1717]">
+          <article className="rounded-3xl border border-[#E2E8F0] bg-white p-7 sm:p-9">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8]">
               <BookIcon size={24} />
             </div>
 
@@ -855,7 +855,7 @@ export default function AboutPage() {
               Educational Tracking Guides
             </h2>
 
-            <p className="mt-4 leading-8 text-[#71665E]">
+            <p className="mt-4 leading-8 text-[#64748B]">
               Our educational resources aim to explain tracking
               terminology, common shipment statuses, tracking
               number formats, and situations where shipment
@@ -864,7 +864,7 @@ export default function AboutPage() {
 
             <Link
               href="/guides"
-              className="mt-6 inline-flex items-center gap-2 font-bold text-[#7A1717] hover:underline"
+              className="mt-6 inline-flex items-center gap-2 font-bold text-[#1D4ED8] hover:underline"
             >
               Explore Tracking Guides →
             </Link>
@@ -874,17 +874,17 @@ export default function AboutPage() {
 
       {/* TRANSPARENCY AND INDEPENDENCE */}
       <section className="px-4 pb-16 sm:px-6 sm:pb-20">
-        <div className="mx-auto max-w-6xl rounded-3xl bg-[#211D1A] p-7 text-white sm:p-10 lg:p-12">
+        <div className="mx-auto max-w-6xl rounded-3xl bg-[#1E293B] p-7 text-white sm:p-10 lg:p-12">
           <div className="max-w-4xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#E6B9A3]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#FCD34D]">
               Transparency and Independence
             </p>
 
-            <h2 className="mt-4 text-3xl bg-gradient-to-r from-[#E6B9A3] to-[#D7CCC3] bg-clip-text text-transparent font-extrabold tracking-tight sm:text-4xl">
+            <h2 className="mt-4 text-3xl bg-gradient-to-r from-[#FCD34D] to-[#E2E8F0] bg-clip-text text-transparent font-extrabold tracking-tight sm:text-4xl">
               An independent platform, with clear information about its limitations.
             </h2>
 
-            <p className="mt-6 leading-8 text-[#D7CCC3]">
+            <p className="mt-6 leading-8 text-[#E2E8F0]">
               TrackAllInOne is an independent shipment tracking
               and courier information website. Unless expressly
               stated otherwise, we are not owned by, operated by,
@@ -892,14 +892,14 @@ export default function AboutPage() {
               mentioned on our platform.
             </p>
 
-            <p className="mt-4 leading-8 text-[#D7CCC3]">
+            <p className="mt-4 leading-8 text-[#E2E8F0]">
               Courier names, logos, trademarks, and company
               information belong to their respective owners.
               Their inclusion is for identification and
               informational purposes.
             </p>
 
-            <p className="mt-4 leading-8 text-[#D7CCC3]">
+            <p className="mt-4 leading-8 text-[#E2E8F0]">
               Tracking information is obtained through available
               external tracking services and carrier systems.
               We do not control the source courier's scanning
@@ -907,7 +907,7 @@ export default function AboutPage() {
               or accuracy of the original shipment data.
             </p>
 
-            <p className="mt-4 leading-8 text-[#D7CCC3]">
+            <p className="mt-4 leading-8 text-[#E2E8F0]">
               Information on courier profiles and guides should
               be treated as general informational content.
               Company services, office locations, coverage,
@@ -916,7 +916,7 @@ export default function AboutPage() {
               relevant courier's official channels.
             </p>
 
-            <p className="mt-4 leading-8 text-[#D7CCC3]">
+            <p className="mt-4 leading-8 text-[#E2E8F0]">
               For official delivery confirmation, shipment
               documentation, claims, or delivery disputes,
               users should contact the relevant courier directly.
@@ -925,7 +925,7 @@ export default function AboutPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 href="/couriers"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#7A1717] transition hover:bg-[#FAF8F5]"
+                className="inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#1D4ED8] transition hover:bg-[#F8FAFC]"
               >
                 Explore Courier Directory →
               </Link>
@@ -942,10 +942,10 @@ export default function AboutPage() {
       </section>
 
       {/* WHO CAN USE THE PLATFORM */}
-      <section className="border-y border-[#E9DED2] bg-white px-4 py-16 sm:px-6 sm:py-20">
+      <section className="border-y border-[#E2E8F0] bg-white px-4 py-16 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-6xl">
           <div className="max-w-2xl">
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#7A1717]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1D4ED8]">
               Who We Serve
             </p>
 
@@ -953,7 +953,7 @@ export default function AboutPage() {
               Useful shipment information for different delivery needs.
             </h2>
 
-            <p className="mt-4 leading-7 text-[#71665E]">
+            <p className="mt-4 leading-7 text-[#64748B]">
               Our resources are intended for people and organizations
               who need to follow parcels or learn more about courier
               services.
@@ -989,13 +989,13 @@ export default function AboutPage() {
             ].map((item) => (
               <article
                 key={item.title}
-                className="rounded-2xl border border-[#E9DED2] bg-[#FAF8F5] p-6"
+                className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-6"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F8E9E2] text-2xl">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-2xl">
                   {item.icon}
                 </div>
                 <h3 className="mt-5 font-extrabold">{item.title}</h3>
-                <p className="mt-2 text-sm leading-7 text-[#71665E]">
+                <p className="mt-2 text-sm leading-7 text-[#64748B]">
                   {item.description}
                 </p>
               </article>
@@ -1006,8 +1006,8 @@ export default function AboutPage() {
 
       {/* CONTACT CTA */}
       <section className="px-4 py-16 sm:px-6 sm:py-20">
-        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E9DED2] bg-white px-6 py-12 text-center shadow-sm sm:px-12 sm:py-14">
-          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#7A1717]">
+        <div className="mx-auto max-w-5xl rounded-3xl border border-[#E2E8F0] bg-white px-6 py-12 text-center shadow-sm sm:px-12 sm:py-14">
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1D4ED8]">
             Get in Touch
           </p>
 
@@ -1015,7 +1015,7 @@ export default function AboutPage() {
             Help us make TrackAllInOne better.
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl leading-7 text-[#71665E]">
+          <p className="mx-auto mt-4 max-w-2xl leading-7 text-[#64748B]">
             Have a question, found information that needs updating,
             or have a suggestion for improving our courier directory
             and tracking resources? We welcome feedback from our visitors.
@@ -1023,7 +1023,7 @@ export default function AboutPage() {
 
           <Link
             href="/contact"
-            className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#7A1717] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#5F1010]"
+            className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#1D4ED8] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#1E40AF]"
           >
             Contact TrackAllInOne →
           </Link>

@@ -105,7 +105,7 @@ const contactLinks = [
   {
     label: "Phone",
     href: "tel:+923315069439",
-    color: "hover:text-[#7A1717]",
+    color: "hover:text-[#1D4ED8]",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -124,7 +124,7 @@ const contactLinks = [
   {
     label: "Email",
     href: "mailto:botobag47@gmail.com",
-    color: "hover:text-[#A65D45]",
+    color: "hover:text-[#D97706]",
     icon: (
       <svg
         viewBox="0 0 24 24"
@@ -144,12 +144,12 @@ const contactLinks = [
 ];
 
 const navLinkClassName =
-  "w-fit text-sm text-[#625A53] transition hover:translate-x-1 hover:text-[#7A1717]";
+  "w-fit text-sm text-[#475569] transition hover:translate-x-1 hover:text-[#1D4ED8]";
 
 function FooterColumn({ title, children }) {
   return (
     <div>
-      <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-[#242424]">
+      <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-[#1E293B]">
         {title}
       </h2>
 
@@ -164,9 +164,9 @@ export default async function Footer() {
   const countries = await getFooterCountries();
 
   return (
-    <footer className="border-t border-[#E9E4DE] bg-white px-5 pb-7 pt-14 text-[#242424] sm:px-8">
+    <footer className="border-t-2 border-[#CBD5E1] bg-[#F8FAFC] px-5 pb-7 pt-14 text-[#1E293B] sm:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-2 gap-10 border-b border-[#E9E4DE] pb-10 md:grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr]">
+        <div className="grid grid-cols-2 gap-10 border-b border-[#E2E8F0] pb-10 md:grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr]">
           {/* Brand */}
           <div className="col-span-2 max-w-sm md:col-span-1">
             <Link
@@ -177,11 +177,11 @@ export default async function Footer() {
               <img
                 src="/TRACK.png"
                 alt="TrackAllInOne"
-                className="h-11 w-auto rounded-md border border-[#E9E4DE] bg-white object-contain p-1"
+                className="h-11 w-auto rounded-md border border-[#E2E8F0] bg-white object-contain p-1"
               />
             </Link>
 
-            <p className="mt-5 text-sm leading-7 text-[#625A53]">
+            <p className="mt-5 text-sm leading-7 text-[#475569]">
               One simple place to track shipments across supported courier
               and postal services. Enter your tracking number and follow
               your shipment updates with ease.
@@ -189,7 +189,7 @@ export default async function Footer() {
 
             <Link
               href="/#tracking"
-              className="mt-5 inline-flex items-center rounded-full bg-[#7A1717] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#5F1010]"
+              className="mt-5 inline-flex items-center rounded-full bg-[#1D4ED8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#1E40AF]"
             >
               Track a Shipment
               <span className="ml-2" aria-hidden="true">
@@ -199,7 +199,7 @@ export default async function Footer() {
 
             {/* Contact icons */}
             <div className="mt-7">
-              <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#242424]">
+              <h2 className="text-xs font-bold uppercase tracking-[0.16em] text-[#1E293B]">
                 Get in Touch
               </h2>
 
@@ -218,7 +218,7 @@ export default async function Footer() {
                     }
                     aria-label={contact.label}
                     title={contact.label}
-                    className={`flex h-11 w-11 items-center justify-center rounded-full border border-[#E9E4DE] bg-white text-[#776D65] transition hover:-translate-y-1 hover:border-[#A65D45] hover:bg-[#F7EAE5] hover:text-[#7A1717] ${contact.color}`}
+                    className={`flex h-11 w-11 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#64748B] transition hover:-translate-y-1 hover:border-[#D97706] hover:bg-[#EFF6FF] hover:text-[#1D4ED8] ${contact.color}`}
                   >
                     {contact.icon}
                   </a>
@@ -268,7 +268,7 @@ export default async function Footer() {
 
               <Link
                 href="/guides#country-directory"
-                className="w-fit text-sm font-bold text-[#7A1717] transition hover:translate-x-1 hover:text-[#5F1010]"
+                className="w-fit text-sm font-bold text-[#1D4ED8] transition hover:translate-x-1 hover:text-[#1E40AF]"
               >
                 Browse all countries →
               </Link>
@@ -277,11 +277,11 @@ export default async function Footer() {
 
           {/* About the service */}
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-[#242424]">
+            <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-[#1E293B]">
               TrackAllInOne
             </h2>
 
-            <p className="mt-5 text-sm leading-7 text-[#625A53]">
+            <p className="mt-5 text-sm leading-7 text-[#475569]">
               An independent shipment tracking platform. Courier names,
               logos and tracking services belong to their respective owners.
             </p>
@@ -289,14 +289,14 @@ export default async function Footer() {
             <div className="mt-5 flex flex-col gap-3">
               <Link
                 href="/privacy"
-                className="w-fit text-sm text-[#625A53] transition hover:text-[#7A1717]"
+                className="w-fit text-sm text-[#475569] transition hover:text-[#1D4ED8]"
               >
                 Privacy Policy
               </Link>
 
               <Link
                 href="/terms"
-                className="w-fit text-sm text-[#625A53] transition hover:text-[#7A1717]"
+                className="w-fit text-sm text-[#475569] transition hover:text-[#1D4ED8]"
               >
                 Terms & Conditions
               </Link>
@@ -306,11 +306,11 @@ export default async function Footer() {
 
         {/* Bottom bar */}
         <div className="flex flex-col items-center justify-between gap-3 pt-7 text-center sm:flex-row sm:text-left">
-          <p className="text-xs leading-6 text-[#776D65]">
+          <p className="text-xs leading-6 text-[#64748B]">
             © {new Date().getFullYear()} TrackAllInOne. All rights reserved.
           </p>
 
-          <p className="text-xs text-[#776D65]">
+          <p className="text-xs text-[#64748B]">
             Made to make shipment tracking simpler.
           </p>
         </div>

@@ -26,7 +26,7 @@ const contactDetails = [
     value: "botobag47@gmail.com",
     href: "mailto:botobag47@gmail.com",
     description: "Send us your questions and feedback.",
-    color: "bg-[#FCE9E7] text-[#C5221F]",
+    color: "bg-[#EFF6FF] text-[#1D4ED8]",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden="true">
         <path
@@ -48,7 +48,7 @@ const contactDetails = [
     title: "WhatsApp",
     href: "https://wa.me/923315069439",
     description: "Message us directly on WhatsApp.",
-    color: "bg-[#E5F6E9] text-[#16833D]",
+    color: "bg-[#ECFDF5] text-[#059669]",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden="true">
         <path
@@ -69,7 +69,7 @@ const contactDetails = [
     title: "Phone",
     href: "tel:+923315069439",
     description: "Call us for general inquiries.",
-    color: "bg-[#EAF2FF] text-[#285E9B]",
+    color: "bg-[#EFF6FF] text-[#1D4ED8]",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden="true">
         <path
@@ -86,22 +86,22 @@ const contactDetails = [
 
 export default function ContactPage() {
   return (
-    <main className="min-h-screen bg-white text-[#211D1A]">
+    <main className="min-h-screen bg-[#F8FAFC] text-[#1E293B]">
       <Header />
 
       {/* HERO */}
       <section className="px-4 pb-16 pt-16 text-center sm:px-6 sm:pb-20 sm:pt-24">
         <div className="mx-auto max-w-4xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E8D6C7] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#7A1717]">
-            <span className="h-2 w-2 rounded-full bg-[#7A1717]" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#1D4ED8]">
+            <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
             Get In Touch
           </div>
 
           <h1 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-            Contact <span className="text-[#7A1717]">TrackAllInOne</span>
+            Contact <span className="text-[#1D4ED8]">TrackAllInOne</span>
           </h1>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#71665E] sm:text-lg">
+          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#64748B] sm:text-lg">
             Have a question, suggestion, or feedback? We'd be happy
             to hear from you. Choose your preferred way to get in touch.
           </p>
@@ -118,14 +118,14 @@ export default function ContactPage() {
                 href={item.href}
                 target={item.title === "WhatsApp" ? "_blank" : undefined}
                 rel={item.title === "WhatsApp" ? "noopener noreferrer" : undefined}
-                className="group rounded-2xl border border-[#E9DED2] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#D6B7A5] hover:shadow-lg sm:p-7"
+                className="group rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#CBD5E1] hover:shadow-lg sm:p-7"
               >
                 <div className="flex items-center justify-between">
                   <div className={`flex h-14 w-14 items-center justify-center rounded-2xl ${item.color}`}>
                     {item.icon}
                   </div>
 
-                  <span className="text-xl font-bold text-[#C5B5A9] transition group-hover:text-[#7A1717]">
+                  <span className="text-xl font-bold text-[#CBD5E1] transition group-hover:text-[#1D4ED8]">
                     ↗
                   </span>
                 </div>
@@ -135,12 +135,12 @@ export default function ContactPage() {
                 </h2>
 
                 {item.value && (
-                  <p className="mt-2 break-words font-semibold text-[#7A1717]">
+                  <p className="mt-2 break-words font-semibold text-[#1D4ED8]">
                     {item.value}
                   </p>
                 )}
 
-                <p className="mt-3 text-sm leading-6 text-[#82766D]">
+                <p className="mt-3 text-sm leading-6 text-[#64748B]">
                   {item.description}
                 </p>
               </a>
@@ -148,9 +148,9 @@ export default function ContactPage() {
           </div>
 
           {/* OWNER INFORMATION */}
-          <div className="mt-8 grid gap-8 rounded-3xl border border-[#E9DED2] bg-white p-7 shadow-sm md:grid-cols-[0.8fr_1.2fr] md:items-center md:p-10">
+          <div className="mt-8 grid gap-8 rounded-3xl border border-[#E2E8F0] bg-white p-7 shadow-sm md:grid-cols-[0.8fr_1.2fr] md:items-center md:p-10">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#7A1717]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1D4ED8]">
                 Platform Contact
               </p>
 
@@ -158,13 +158,13 @@ export default function ContactPage() {
                 Rahat Hussain
               </h2>
 
-              <p className="mt-2 font-medium text-[#82766D]">
+              <p className="mt-2 font-medium text-[#64748B]">
                 Owner of TrackAllInOne
               </p>
             </div>
 
             <div>
-              <p className="leading-8 text-[#71665E]">
+              <p className="leading-8 text-[#64748B]">
                 For general inquiries, website feedback, courier
                 information corrections, or suggestions, you can
                 contact Rahat Hussain using any of the contact
@@ -174,17 +174,17 @@ export default function ContactPage() {
           </div>
 
           {/* GENERAL INQUIRIES */}
-          <div className="mt-8 rounded-3xl bg-[#211D1A] p-7 text-white sm:p-10">
+          <div className="mt-8 rounded-3xl bg-[#1E293B] p-7 text-white sm:p-10">
             <div className="max-w-3xl">
-              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#E6B9A3]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#FCD34D]">
                 We're Listening
               </p>
 
-              <h2 className="mt-4 text-2xl font-extrabold sm:text-3xl">
+              <h2 className="mt-4 text-2xl font-extrabold text-white sm:text-3xl">
                 How can we help you?
               </h2>
 
-              <p className="mt-4 leading-8 text-[#D7CCC3]">
+              <p className="mt-4 leading-8 text-[#E2E8F0]">
                 We welcome questions about our tracking tools,
                 courier directory, tracking guides, website
                 functionality, and possible improvements.
@@ -192,7 +192,7 @@ export default function ContactPage() {
 
               <Link
                 href="/"
-                className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#7A1717] transition hover:bg-[#FAF8F5]"
+                className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-6 py-3.5 text-sm font-bold text-[#1D4ED8] transition hover:bg-[#F8FAFC]"
               >
                 Return to Homepage →
               </Link>

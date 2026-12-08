@@ -294,8 +294,13 @@ function addCourierLinks(portableText) {
 
 const portableTextComponents = {
   block: {
-    h2: ({ children }) => (
-      <h2 className={styles.articleH2}>{children}</h2>
+    h2: ({ children, value }) => (
+      <h2
+        id={`section-${value._key}`}
+        className={styles.articleH2}
+      >
+        {children}
+      </h2>
     ),
     h3: ({ children }) => (
       <h3 className={styles.articleH3}>{children}</h3>
@@ -356,6 +361,31 @@ const portableTextComponents = {
   },
 };
 
+/* Split a PortableText body into sections on h2 headings so each
+   section can render inside its own bordered card. Blocks before
+   the first h2 (the intro) stay unboxed. Block objects are passed
+   through untouched, so keys and images are preserved. */
+function splitBodyIntoSections(body = []) {
+  const intro = [];
+  const sections = [];
+  let current = null;
+
+  for (const block of body ?? []) {
+    if (block?._type === "block" && block.style === "h2") {
+      if (current) sections.push(current);
+      current = [block];
+    } else if (current) {
+      current.push(block);
+    } else {
+      intro.push(block);
+    }
+  }
+
+  if (current) sections.push(current);
+
+  return { intro, sections };
+}
+
 export default async function CountryGuidePage({ params }) {
   const { slug } = await params;
   const country = getCountryBySlug(slug);
@@ -371,6 +401,8 @@ export default async function CountryGuidePage({ params }) {
   const linkedBody = guide?.body
     ? addCourierLinks(guide.body)
     : null;
+
+  const { intro, sections } = splitBodyIntoSections(linkedBody);
 
   return (
     <div className={styles.countryPage}>
@@ -428,10 +460,28 @@ export default async function CountryGuidePage({ params }) {
 
             <article className={styles.countryArticle}>
               {linkedBody ? (
-                <PortableText
-                  value={linkedBody}
-                  components={portableTextComponents}
-                />
+                <>
+                  {intro.length > 0 && (
+                    <div className={styles.countryIntro}>
+                      <PortableText
+                        value={intro}
+                        components={portableTextComponents}
+                      />
+                    </div>
+                  )}
+
+                  {sections.map((sectionBlocks) => (
+                    <section
+                      key={sectionBlocks[0]._key}
+                      className={styles.countrySection}
+                    >
+                      <PortableText
+                        value={sectionBlocks}
+                        components={portableTextComponents}
+                      />
+                    </section>
+                  ))}
+                </>
               ) : (
                 <p>
                   Detailed information for this country is being prepared.

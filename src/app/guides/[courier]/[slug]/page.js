@@ -125,6 +125,32 @@ function getTableOfContents(body = []) {
     .filter((item) => item.text);
 }
 
+/* Split a PortableText body into sections on h2 headings so each
+   section can render inside its own bordered card. Blocks before
+   the first h2 (the intro) stay unboxed. Block objects are passed
+   through untouched, so keys, images and the h2 ids the table of
+   contents links to are preserved. */
+function splitBodyIntoSections(body = []) {
+  const intro = [];
+  const sections = [];
+  let current = null;
+
+  for (const block of body ?? []) {
+    if (block?._type === "block" && block.style === "h2") {
+      if (current) sections.push(current);
+      current = [block];
+    } else if (current) {
+      current.push(block);
+    } else {
+      intro.push(block);
+    }
+  }
+
+  if (current) sections.push(current);
+
+  return { intro, sections };
+}
+
 const portableTextComponents = {
   types: {
     image: ({ value }) => {
@@ -219,6 +245,7 @@ export default async function ArticlePage({ params }) {
 
   const imageUrl = article.mainImage?.asset?.url;
   const tableOfContents = getTableOfContents(article.body);
+  const { intro, sections } = splitBodyIntoSections(article.body);
 
   return (
     <main className={styles.articlePage}>
@@ -270,12 +297,26 @@ export default async function ArticlePage({ params }) {
 
         <div className={styles.articleLayout}>
           <div className={styles.articleBody}>
-            {article.body && (
-              <PortableText
-                value={article.body}
-                components={portableTextComponents}
-              />
+            {intro.length > 0 && (
+              <div className={styles.articleIntro}>
+                <PortableText
+                  value={intro}
+                  components={portableTextComponents}
+                />
+              </div>
             )}
+
+            {sections.map((sectionBlocks) => (
+              <section
+                key={sectionBlocks[0]._key}
+                className={styles.articleSection}
+              >
+                <PortableText
+                  value={sectionBlocks}
+                  components={portableTextComponents}
+                />
+              </section>
+            ))}
           </div>
 
           <aside className={styles.articleSidebar}>

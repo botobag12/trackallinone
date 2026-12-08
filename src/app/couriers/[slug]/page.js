@@ -213,7 +213,7 @@ function renderPortableText(blocks) {
             loading="lazy"
           />
           {block.alt && (
-            <figcaption className="mt-2 text-sm text-[#756B63]">
+            <figcaption className="mt-2 text-sm text-[#64748B]">
               {block.alt}
             </figcaption>
           )}
@@ -262,7 +262,7 @@ function renderPortableText(blocks) {
                       ? "noopener noreferrer"
                       : undefined
                   }
-                  className="font-semibold text-[#7A1717] underline hover:text-[#941F1F]"
+                  className="font-semibold text-[#1D4ED8] underline hover:text-[#1E40AF]"
                 >
                   {content}
                 </a>
@@ -286,7 +286,7 @@ function renderPortableText(blocks) {
         return (
           <h2
             key={block._key || index}
-            className="mb-4 mt-8 text-3xl font-bold text-[#211D1A]"
+            className="mb-4 mt-8 text-3xl font-bold text-[#1E293B]"
           >
             {content}
           </h2>
@@ -296,7 +296,7 @@ function renderPortableText(blocks) {
         return (
           <h2
             key={block._key || index}
-            className="mb-4 mt-8 text-2xl font-bold text-[#211D1A]"
+            className="mb-4 mt-8 text-2xl font-bold text-[#1E293B]"
           >
             {content}
           </h2>
@@ -306,7 +306,7 @@ function renderPortableText(blocks) {
         return (
           <h3
             key={block._key || index}
-            className="mb-3 mt-7 text-xl font-bold text-[#211D1A]"
+            className="mb-3 mt-7 text-xl font-bold text-[#1E293B]"
           >
             {content}
           </h3>
@@ -316,7 +316,7 @@ function renderPortableText(blocks) {
         return (
           <h4
             key={block._key || index}
-            className="mb-3 mt-6 text-lg font-bold text-[#211D1A]"
+            className="mb-3 mt-6 text-lg font-bold text-[#1E293B]"
           >
             {content}
           </h4>
@@ -326,7 +326,7 @@ function renderPortableText(blocks) {
         return (
           <blockquote
             key={block._key || index}
-            className="my-6 border-l-4 border-[#7A1717] pl-5 italic leading-8 text-[#625B55]"
+            className="my-6 border-l-4 border-[#1D4ED8] pl-5 italic leading-8 text-[#475569]"
           >
             {content}
           </blockquote>
@@ -337,7 +337,7 @@ function renderPortableText(blocks) {
           return (
             <ul
               key={block._key || index}
-              className="my-3 list-disc pl-6 leading-8 text-[#625B55]"
+              className="my-3 list-disc pl-6 leading-8 text-[#475569]"
             >
               <li>{content}</li>
             </ul>
@@ -347,7 +347,7 @@ function renderPortableText(blocks) {
         return (
           <p
             key={block._key || index}
-            className="mb-4 leading-8 text-[#625B55]"
+            className="mb-4 leading-8 text-[#475569]"
           >
             {content}
           </p>
@@ -365,7 +365,7 @@ function ContentSection({ title, content }) {
 
   return (
     <section className="mt-12">
-      <h2 className="mb-5 text-2xl font-bold text-[#211D1A]">
+      <h2 className="mb-5 text-2xl font-bold text-[#1E293B]">
         {title}
       </h2>
 
@@ -495,7 +495,7 @@ export default async function CourierPage({ params }) {
       : courier.faqs || [];
 
   return (
-    <main className="min-h-screen bg-white text-[#111111]">
+    <main className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
       <Header />
 
       <Breadcrumbs
@@ -509,12 +509,12 @@ export default async function CourierPage({ params }) {
         <div className="mx-auto max-w-4xl">
           <Link
             href="/couriers"
-            className="font-medium text-[#7A1717] transition hover:text-[#941F1F]"
+            className="font-medium text-[#1D4ED8] transition hover:text-[#1E40AF]"
           >
             ← All Couriers
           </Link>
 
-          <div className="mt-8 rounded-2xl border border-[#E5DCD0] bg-white p-8 shadow-sm md:p-12">
+          <div className="mt-8 rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-sm md:p-12">
 
             {/* COURIER BANNER */}
 
@@ -532,7 +532,7 @@ export default async function CourierPage({ params }) {
 
             {/* BASIC INFORMATION */}
 
-            <p className="font-semibold uppercase tracking-[0.15em] text-[#7A1717]">
+            <p className="font-semibold uppercase tracking-[0.15em] text-[#1D4ED8]">
               {courier.country}
             </p>
 
@@ -540,19 +540,19 @@ export default async function CourierPage({ params }) {
               {courier.name} Tracking
             </h1>
 
-            <p className="mt-5 text-lg leading-8 text-[#625B55]">
+            <p className="mt-5 text-lg leading-8 text-[#475569]">
               {profile?.shortDescription ||
                 `Find information about ${courier.name} shipments and return to TrackAllInOne to submit a tracking request for supported shipments.`}
             </p>
 
             {/* TRACKING PANEL */}
 
-            <div className="mt-10 rounded-2xl bg-[#FAF8F5] p-6">
+            <div className="mt-10 rounded-2xl bg-[#F8FAFC] p-6">
               <h2 className="text-2xl font-bold">
                 Track Your Shipment
               </h2>
 
-              <p className="mt-3 leading-7 text-[#625B55]">
+              <p className="mt-3 leading-7 text-[#475569]">
                 You can start a tracking request from the
                 TrackAllInOne homepage. Enter your tracking number
                 and select the appropriate courier if it is
@@ -561,12 +561,12 @@ export default async function CourierPage({ params }) {
 
               <Link
                 href="/"
-                className="mt-6 inline-flex rounded-xl bg-[#7A1717] px-7 py-4 font-bold text-white transition hover:bg-[#941F1F]"
+                className="mt-6 inline-flex rounded-xl bg-[#1D4ED8] px-7 py-4 font-bold text-white transition hover:bg-[#1E40AF]"
               >
                 Track on TrackAllInOne →
               </Link>
 
-              <p className="mt-4 text-sm leading-6 text-[#625B55]">
+              <p className="mt-4 text-sm leading-6 text-[#475569]">
                 Live tracking availability depends on the courier
                 and our tracking provider&apos;s coverage. A courier
                 appearing in this directory does not guarantee
@@ -615,13 +615,13 @@ export default async function CourierPage({ params }) {
                     .map(([label, value]) => (
                       <div
                         key={label}
-                        className="rounded-xl border border-[#E5DCD0] bg-[#FAF8F5] p-5"
+                        className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5"
                       >
-                        <p className="text-sm font-semibold text-[#7A1717]">
+                        <p className="text-sm font-semibold text-[#1D4ED8]">
                           {label}
                         </p>
 
-                        <p className="mt-2 font-medium text-[#211D1A]">
+                        <p className="mt-2 font-medium text-[#1E293B]">
                           {value}
                         </p>
                       </div>
@@ -647,20 +647,20 @@ export default async function CourierPage({ params }) {
                   {profile.operatingCountries.map((item, index) => (
                     <div
                       key={`${item.country}-${index}`}
-                      className="rounded-xl border border-[#E5DCD0] p-5"
+                      className="rounded-xl border border-[#E2E8F0] p-5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <h4 className="font-bold">
                           {item.country}
                         </h4>
 
-                        <span className="rounded-full bg-[#F7EAE5] px-3 py-1 text-xs font-semibold capitalize text-[#7A1717]">
+                        <span className="rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-semibold capitalize text-[#1D4ED8]">
                           {item.coverageType?.replaceAll("-", " ")}
                         </span>
                       </div>
 
                       {item.details && (
-                        <p className="mt-3 leading-7 text-[#625B55]">
+                        <p className="mt-3 leading-7 text-[#475569]">
                           {item.details}
                         </p>
                       )}
@@ -679,8 +679,8 @@ export default async function CourierPage({ params }) {
 
             {profile?.officeCount !== undefined &&
               profile?.officeCount !== null && (
-                <div className="mt-6 rounded-xl border border-[#E5DCD0] bg-[#FAF8F5] p-6">
-                  <p className="text-sm font-semibold text-[#7A1717]">
+                <div className="mt-6 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-6">
+                  <p className="text-sm font-semibold text-[#1D4ED8]">
                     Reported Office / Branch Count
                   </p>
 
@@ -689,13 +689,13 @@ export default async function CourierPage({ params }) {
                   </p>
 
                   {profile.officeCountDescription && (
-                    <p className="mt-3 leading-7 text-[#625B55]">
+                    <p className="mt-3 leading-7 text-[#475569]">
                       {profile.officeCountDescription}
                     </p>
                   )}
 
                   {profile.officeCountVerifiedAt && (
-                    <p className="mt-3 text-xs text-[#756B63]">
+                    <p className="mt-3 text-xs text-[#64748B]">
                       Office count last verified:{" "}
                       {formatDate(profile.officeCountVerifiedAt)}
                     </p>
@@ -712,7 +712,7 @@ export default async function CourierPage({ params }) {
                 <div className="overflow-x-auto">
                   <table className="w-full border-collapse text-left text-sm">
                     <thead>
-                      <tr className="border-b border-[#E5DCD0] bg-[#FAF8F5]">
+                      <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
                         <th className="p-3">Country</th>
                         <th className="p-3">Region</th>
                         <th className="p-3">City</th>
@@ -724,7 +724,7 @@ export default async function CourierPage({ params }) {
                       {profile.officeLocations.map((location, index) => (
                         <tr
                           key={index}
-                          className="border-b border-[#E5DCD0]"
+                          className="border-b border-[#E2E8F0]"
                         >
                           <td className="p-3">
                             {location.country || "—"}
@@ -757,7 +757,7 @@ export default async function CourierPage({ params }) {
                       .map((item, index) => (
                         <p
                           key={index}
-                          className="text-sm leading-7 text-[#625B55]"
+                          className="text-sm leading-7 text-[#475569]"
                         >
                           <strong>
                             {item.city || item.region || item.country}:
@@ -783,20 +783,20 @@ export default async function CourierPage({ params }) {
                   {profile.services.map((service, index) => (
                     <article
                       key={`${service.name}-${index}`}
-                      className="rounded-xl border border-[#E5DCD0] p-5"
+                      className="rounded-xl border border-[#E2E8F0] p-5"
                     >
                       <h3 className="text-lg font-bold">
                         {service.name}
                       </h3>
 
                       {service.serviceType && (
-                        <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#7A1717]">
+                        <p className="mt-2 text-xs font-semibold uppercase tracking-wider text-[#1D4ED8]">
                           {service.serviceType.replaceAll("-", " ")}
                         </p>
                       )}
 
                       {service.description && (
-                        <p className="mt-3 leading-7 text-[#625B55]">
+                        <p className="mt-3 leading-7 text-[#475569]">
                           {service.description}
                         </p>
                       )}
@@ -828,7 +828,7 @@ export default async function CourierPage({ params }) {
                   About {courier.name} Tracking
                 </h2>
 
-                <p className="mt-4 leading-8 text-[#625B55]">
+                <p className="mt-4 leading-8 text-[#475569]">
                   A tracking number is a reference used to identify
                   a shipment within a courier&apos;s tracking system.
                   You can normally find it on a shipping receipt,
@@ -837,7 +837,7 @@ export default async function CourierPage({ params }) {
                   booked.
                 </p>
 
-                <p className="mt-4 leading-8 text-[#625B55]">
+                <p className="mt-4 leading-8 text-[#475569]">
                   TrackAllInOne provides courier information and a
                   tracking tool for supported shipments. Available
                   shipment statuses and tracking events depend on
@@ -861,28 +861,28 @@ export default async function CourierPage({ params }) {
                 How to Start Tracking a {courier.name} Shipment
               </h2>
 
-              <ol className="mt-5 space-y-3 leading-7 text-[#625B55]">
+              <ol className="mt-5 space-y-3 leading-7 text-[#475569]">
                 <li>
-                  <strong className="text-[#111111]">1.</strong>{" "}
+                  <strong className="text-[#0F172A]">1.</strong>{" "}
                   Find your shipment tracking number on your
                   receipt, order confirmation, or shipping label.
                 </li>
 
                 <li>
-                  <strong className="text-[#111111]">2.</strong>{" "}
+                  <strong className="text-[#0F172A]">2.</strong>{" "}
                   Return to the TrackAllInOne homepage using
                   the button above.
                 </li>
 
                 <li>
-                  <strong className="text-[#111111]">3.</strong>{" "}
+                  <strong className="text-[#0F172A]">3.</strong>{" "}
                   Enter your tracking number and select the
                   matching courier if it is supported by the
                   tracking tool.
                 </li>
 
                 <li>
-                  <strong className="text-[#111111]">4.</strong>{" "}
+                  <strong className="text-[#0F172A]">4.</strong>{" "}
                   Submit the request and review the shipment
                   information returned, if available.
                 </li>
@@ -890,7 +890,7 @@ export default async function CourierPage({ params }) {
 
               <Link
                 href="/"
-                className="mt-6 inline-flex font-semibold text-[#7A1717] hover:underline"
+                className="mt-6 inline-flex font-semibold text-[#1D4ED8] hover:underline"
               >
                 Return to the TrackAllInOne homepage →
               </Link>
@@ -899,7 +899,7 @@ export default async function CourierPage({ params }) {
             {/* COURIER-SPECIFIC PUBLISHED GUIDES */}
 
             {articles.length > 0 && (
-              <section className="mt-14 border-t border-[#E5DCD0] pt-10">
+              <section className="mt-14 border-t border-[#E2E8F0] pt-10">
                 <div className="mb-8">
                   <span className={styles.sectionEyebrow}>
                     COURIER-SPECIFIC ARTICLES
@@ -909,7 +909,7 @@ export default async function CourierPage({ params }) {
                     Latest {courier.name} Tracking Guides
                   </h2>
 
-                  <p className="mt-3 leading-7 text-[#625B55]">
+                  <p className="mt-3 leading-7 text-[#475569]">
                     Explore our latest {courier.name} guides for
                     tracking information, delivery updates, and
                     helpful shipment advice.
@@ -987,7 +987,7 @@ export default async function CourierPage({ params }) {
                 <div className="mt-8">
                   <Link
                     href={`/guides/${courier.id}`}
-                    className="inline-flex font-semibold text-[#7A1717] transition hover:text-[#941F1F] hover:underline"
+                    className="inline-flex font-semibold text-[#1D4ED8] transition hover:text-[#1E40AF] hover:underline"
                   >
                     View All {courier.name} Guides →
                   </Link>
@@ -998,12 +998,12 @@ export default async function CourierPage({ params }) {
             {/* SOURCE REFERENCES */}
 
             {profile?.sources?.length > 0 && (
-              <section className="mt-14 border-t border-[#E5DCD0] pt-10">
+              <section className="mt-14 border-t border-[#E2E8F0] pt-10">
                 <h2 className="text-2xl font-bold">
                   Sources and Verification
                 </h2>
 
-                <p className="mt-3 leading-7 text-[#625B55]">
+                <p className="mt-3 leading-7 text-[#475569]">
                   The following sources were used to verify
                   information presented on this page.
                 </p>
@@ -1012,31 +1012,31 @@ export default async function CourierPage({ params }) {
                   {profile.sources.map((source, index) => (
                     <li
                       key={`${source.url}-${index}`}
-                      className="rounded-xl border border-[#E5DCD0] p-5"
+                      className="rounded-xl border border-[#E2E8F0] p-5"
                     >
                       <a
                         href={source.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="font-semibold text-[#7A1717] underline hover:text-[#941F1F]"
+                        className="font-semibold text-[#1D4ED8] underline hover:text-[#1E40AF]"
                       >
                         {source.sourceName || "View Source"}
                       </a>
 
                       {source.sourceType && (
-                        <p className="mt-2 text-xs capitalize text-[#756B63]">
+                        <p className="mt-2 text-xs capitalize text-[#64748B]">
                           {source.sourceType.replaceAll("-", " ")}
                         </p>
                       )}
 
                       {source.notes && (
-                        <p className="mt-2 text-sm leading-7 text-[#625B55]">
+                        <p className="mt-2 text-sm leading-7 text-[#475569]">
                           {source.notes}
                         </p>
                       )}
 
                       {source.checkedAt && (
-                        <p className="mt-2 text-xs text-[#756B63]">
+                        <p className="mt-2 text-xs text-[#64748B]">
                           Checked: {formatDate(source.checkedAt)}
                         </p>
                       )}
@@ -1047,7 +1047,7 @@ export default async function CourierPage({ params }) {
             )}
 
             {profile?.lastVerifiedAt && (
-              <p className="mt-6 text-xs text-[#756B63]">
+              <p className="mt-6 text-xs text-[#64748B]">
                 Company profile last verified:{" "}
                 {formatDate(profile.lastVerifiedAt)}
               </p>
@@ -1055,8 +1055,8 @@ export default async function CourierPage({ params }) {
 
             {/* INDEPENDENCE DISCLAIMER */}
 
-            <div className="mt-10 rounded-xl border border-[#E5DCD0] bg-[#FAF8F5] p-5">
-              <p className="text-sm leading-6 text-[#625B55]">
+            <div className="mt-10 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-5">
+              <p className="text-sm leading-6 text-[#475569]">
                 TrackAllInOne is an independent tracking website
                 and is not affiliated with {courier.name} unless
                 expressly stated otherwise. Courier names and
@@ -1071,36 +1071,36 @@ export default async function CourierPage({ params }) {
           {/* FAQ SECTION */}
 
           {faqs.length > 0 && (
-            <section className="mt-12 rounded-2xl border border-[#E5DCD0] bg-white p-6 shadow-sm sm:p-8 md:p-10">
+            <section className="mt-12 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8 md:p-10">
               <div className="mx-auto max-w-4xl">
-                <p className="text-sm font-bold uppercase tracking-[0.15em] text-[#7A1717]">
+                <p className="text-sm font-bold uppercase tracking-[0.15em] text-[#1D4ED8]">
                   Frequently Asked Questions
                 </p>
 
-                <h2 className="mt-3 text-2xl font-bold text-[#211D1A] sm:text-3xl">
+                <h2 className="mt-3 text-2xl font-bold text-[#1E293B] sm:text-3xl">
                   {courier.name} Tracking FAQs
                 </h2>
 
-                <p className="mt-3 text-sm leading-7 text-[#756B63]">
+                <p className="mt-3 text-sm leading-7 text-[#64748B]">
                   Find answers to common questions about {courier.name}{" "}
                   tracking, delivery updates, and shipment status.
                 </p>
 
-                <div className="mt-8 divide-y divide-[#E5DCD0]">
+                <div className="mt-8 divide-y divide-[#E2E8F0]">
                   {faqs.map((faq, index) => (
                     <details
                       key={faq._key || index}
                       className="group py-5"
                     >
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#211D1A] marker:hidden">
+                      <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-[#1E293B] marker:hidden">
                         <span>{faq.question}</span>
 
-                        <span className="shrink-0 text-xl text-[#7A1717] transition-transform duration-200 group-open:rotate-45">
+                        <span className="shrink-0 text-xl text-[#1D4ED8] transition-transform duration-200 group-open:rotate-45">
                           +
                         </span>
                       </summary>
 
-                      <p className="mt-4 pr-6 text-sm leading-7 text-[#756B63]">
+                      <p className="mt-4 pr-6 text-sm leading-7 text-[#64748B]">
                         {faq.answer}
                       </p>
                     </details>

@@ -173,11 +173,11 @@ function downloadTrackingReceipt({
   const generatedAt = new Date();
 
   const colors = {
-    red: [122, 23, 23],
-    cream: [255, 248, 237],
-    dark: [25, 25, 25],
-    muted: [98, 91, 85],
-    border: [229, 220, 208],
+    red: [29, 78, 216],
+    cream: [239, 246, 255],
+    dark: [30, 41, 59],
+    muted: [100, 116, 139],
+    border: [226, 232, 240],
     white: [255, 255, 255],
   };
 
@@ -760,38 +760,38 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
 
   
   return (
-    <main className="min-h-screen overflow-hidden bg-white text-[#242424]">
+    <main className="min-h-screen overflow-hidden bg-[#F8FAFC] text-[#1E293B]">
       <Header />
 
       {/* HERO SECTION */}
       <section className="relative isolate overflow-hidden px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-16">
-        <div className="pointer-events-none absolute -right-40 -top-32 -z-10 h-[500px] w-[500px] rounded-full bg-[#7A1717]/[0.06] blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-40 -left-40 -z-10 h-[450px] w-[450px] rounded-full bg-[#A65D45]/[0.08] blur-3xl" />
+        <div className="pointer-events-none absolute -right-40 -top-32 -z-10 h-[500px] w-[500px] rounded-full bg-[#1D4ED8]/[0.06] blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-40 -left-40 -z-10 h-[450px] w-[450px] rounded-full bg-[#D97706]/[0.08] blur-3xl" />
 
         <div className="mx-auto max-w-6xl">
           <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
 
             {/* HERO INTRODUCTION */}
             <div className="text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#E8D5C9] bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#7A1717] shadow-sm">
+              <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#1D4ED8] shadow-sm">
                 <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7A1717] opacity-30" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#7A1717]" />
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1D4ED8] opacity-30" />
+                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#1D4ED8]" />
                 </span>
                 Your shipment tracking destination
               </div>
 
-              <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-[#242424] sm:text-5xl md:text-6xl">
+              <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight text-[#1E293B] sm:text-5xl md:text-6xl">
                 Your parcels.
                 <br />
                 Your updates.
                 <br />
-                <span className="text-[#7A1717]">
+                <span className="text-[#1D4ED8]">
                   One simple place.
                 </span>
               </h1>
 
-              <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-[#625A53] sm:text-lg lg:mx-0">
+              <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-[#475569] sm:text-lg lg:mx-0">
                 Track shipments from supported courier and postal
                 services around the world. Enter your tracking number
                 and let TrackAllInOne help you find the latest
@@ -801,7 +801,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
               <div className="mt-7 flex flex-wrap justify-center gap-3 lg:justify-start">
                 <a
                   href="#tracking"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1717] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#7A1717]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-[#5F1010] hover:shadow-xl"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#1D4ED8]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-[#1E40AF] hover:shadow-xl"
                 >
                   Track a shipment
                   <span aria-hidden="true">→</span>
@@ -809,7 +809,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
 
                 <a
                   href="/couriers"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#DCCABD] bg-white px-6 py-3.5 text-sm font-bold text-[#7A1717] transition duration-200 hover:-translate-y-0.5 hover:border-[#7A1717] hover:bg-[#FAF8F5]"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-bold text-[#1D4ED8] transition duration-200 hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:bg-[#F8FAFC]"
                 >
                   Explore couriers
                 </a>
@@ -820,58 +820,58 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                   passed in as props from page.js. A count that could
                   not be fetched is omitted instead of guessed. */}
               <div className="mt-9 flex gap-3 text-left">
-                <div className="flex-1 rounded-2xl border border-[#E9E4DE] bg-white p-4 shadow-sm">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F7EAE5] text-[#7A1717]">
+                <div className="flex-1 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
                     <IconGlobe className="h-5 w-5" />
                   </div>
-                  <p className="mt-3 text-2xl font-extrabold text-[#7A1717]">
+                  <p className="mt-3 text-2xl font-extrabold text-[#1D4ED8]">
                     {stats?.couriers ?? "—"}
                   </p>
-                  <p className="mt-0.5 text-xs font-semibold text-[#776D65]">
+                  <p className="mt-0.5 text-xs font-semibold text-[#64748B]">
                     Supported couriers
                   </p>
                 </div>
 
                 {typeof stats?.guides === "number" && (
-                  <div className="flex-1 rounded-2xl border border-[#E9E4DE] bg-white p-4 shadow-sm">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F7EAE5] text-[#7A1717]">
+                  <div className="flex-1 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
                       <IconBook className="h-5 w-5" />
                     </div>
-                    <p className="mt-3 text-2xl font-extrabold text-[#7A1717]">
+                    <p className="mt-3 text-2xl font-extrabold text-[#1D4ED8]">
                       {stats.guides}
                     </p>
-                    <p className="mt-0.5 text-xs font-semibold text-[#776D65]">
+                    <p className="mt-0.5 text-xs font-semibold text-[#64748B]">
                       Tracking guides
                     </p>
                   </div>
                 )}
 
                 {typeof stats?.articles === "number" && (
-                  <div className="flex-1 rounded-2xl border border-[#E9E4DE] bg-white p-4 shadow-sm">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F7EAE5] text-[#7A1717]">
+                  <div className="flex-1 rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
                       <IconDocument className="h-5 w-5" />
                     </div>
-                    <p className="mt-3 text-2xl font-extrabold text-[#7A1717]">
+                    <p className="mt-3 text-2xl font-extrabold text-[#1D4ED8]">
                       {stats.articles}
                     </p>
-                    <p className="mt-0.5 text-xs font-semibold text-[#776D65]">
+                    <p className="mt-0.5 text-xs font-semibold text-[#64748B]">
                       Help articles
                     </p>
                   </div>
                 )}
               </div>
 
-              <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-3 text-xs font-semibold text-[#625A53] lg:justify-start">
+              <div className="mt-6 flex flex-wrap justify-center gap-x-5 gap-y-3 text-xs font-semibold text-[#475569] lg:justify-start">
                 <span className="inline-flex items-center gap-2">
-                  <span className="text-[#7A1717]">✓</span>
+                  <span className="text-[#1D4ED8]">✓</span>
                   Automatic detection
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <span className="text-[#7A1717]">✓</span>
+                  <span className="text-[#1D4ED8]">✓</span>
                   Manual courier search
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <span className="text-[#7A1717]">✓</span>
+                  <span className="text-[#1D4ED8]">✓</span>
                   Tracking history
                 </span>
               </div>
@@ -880,24 +880,24 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
             {/* TRACKING CARD */}
             <div
               id="tracking"
-              className="scroll-mt-28 overflow-hidden rounded-[28px] border border-[#E9E4DE] bg-white shadow-[0_24px_80px_rgba(55,30,20,0.12)]"
+              className="scroll-mt-28 overflow-hidden rounded-[28px] border border-[#E2E8F0] bg-white shadow-[0_24px_80px_rgba(15,23,42,0.12)]"
             >
-              <div className="h-2 bg-[#7A1717]" />
+              <div className="h-2 bg-[#1D4ED8]" />
 
               <div className="p-5 sm:p-8">
                 <div className="mb-7 flex items-center gap-4">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#F7EAE5] text-[#7A1717]">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8]">
                     <IconPackage className="h-7 w-7" />
                   </div>
 
                   <div>
-                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#7A1717]">
+                    <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1D4ED8]">
                       Shipment lookup
                     </p>
-                    <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#242424] sm:text-3xl">
+                    <h2 className="mt-1 text-2xl font-extrabold tracking-tight text-[#1E293B] sm:text-3xl">
                       Track your parcel
                     </h2>
-                    <p className="mt-1 text-sm text-[#776D65]">
+                    <p className="mt-1 text-sm text-[#64748B]">
                       Enter your tracking details below.
                     </p>
                   </div>
@@ -906,7 +906,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                 {/* TRACKING NUMBER */}
                 <label
                   htmlFor="tracking-number"
-                  className="mb-2 block text-sm font-bold text-[#342C27]"
+                  className="mb-2 block text-sm font-bold text-[#1E293B]"
                 >
                   Tracking number
                 </label>
@@ -926,22 +926,22 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                   placeholder="e.g. Enter your tracking number"
                   autoComplete="off"
                   maxLength={100}
-                  className="w-full min-w-0 rounded-xl border border-[#E4D8CC] bg-white px-4 py-4 text-base text-[#242424] outline-none transition placeholder:text-[#A69A90] hover:border-[#C9A994] focus:border-[#7A1717] focus:ring-4 focus:ring-[#7A1717]/10"
+                  className="w-full min-w-0 rounded-xl border border-[#CBD5E1] bg-white px-4 py-4 text-base text-[#1E293B] outline-none transition placeholder:text-[#94A3B8] hover:border-[#93C5FD] focus:border-[#1D4ED8] focus:ring-4 focus:ring-[#1D4ED8]/10"
                 />
 
                 {/* MANUAL COURIER SELECTION */}
                 {!trackingResult && (
-                  <div className="mt-5 rounded-2xl border border-[#E9E4DE] bg-[#FAF8F5] p-4 sm:p-5">
+                  <div className="mt-5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 sm:p-5">
                     <div className="flex items-start gap-3">
-                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F7EAE5] text-[#7A1717]">
+                      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">
                         <IconTruck className="h-6 w-6" />
                       </div>
 
                       <div>
-                        <h3 className="font-extrabold text-[#242424]">
+                        <h3 className="font-extrabold text-[#1E293B]">
                           Know your courier?
                         </h3>
-                        <p className="mt-1 text-sm leading-6 text-[#776D65]">
+                        <p className="mt-1 text-sm leading-6 text-[#64748B]">
                           Search for your delivery company and
                           select it for a manual tracking attempt.
                         </p>
@@ -950,7 +950,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
 
                     <label
                       htmlFor="carrier-search"
-                      className="mb-2 mt-5 block text-sm font-bold text-[#342C27]"
+                      className="mb-2 mt-5 block text-sm font-bold text-[#1E293B]"
                     >
                       Search courier
                     </label>
@@ -965,11 +965,11 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                       }}
                       placeholder="Search TCS, DHL, FedEx..."
                       autoComplete="off"
-                      className="w-full rounded-xl border border-[#E4D8CC] bg-white px-4 py-3.5 text-[#242424] outline-none transition placeholder:text-[#A69A90] focus:border-[#7A1717] focus:ring-4 focus:ring-[#7A1717]/10"
+                      className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3.5 text-[#1E293B] outline-none transition placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:ring-4 focus:ring-[#1D4ED8]/10"
                     />
 
                     {carrierSearchLoading && (
-                      <p className="mt-3 text-sm text-[#776D65]">
+                      <p className="mt-3 text-sm text-[#64748B]">
                         Searching available couriers...
                       </p>
                     )}
@@ -978,32 +978,32 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                       carrierQuery.trim().length >= 2 &&
                       carrierOptions.length === 0 &&
                       !selectedCarrier && (
-                        <p className="mt-3 text-sm text-[#776D65]">
+                        <p className="mt-3 text-sm text-[#64748B]">
                           No matching courier found. Try another name.
                         </p>
                       )}
 
                     {/* SEARCH RESULTS */}
                     {carrierOptions.length > 0 && !selectedCarrier && (
-                      <div className="mt-3 max-h-64 overflow-y-auto rounded-xl border border-[#E4D8CC] bg-white">
+                      <div className="mt-3 max-h-64 overflow-y-auto rounded-xl border border-[#CBD5E1] bg-white">
                         {carrierOptions.map((carrier) => (
                           <button
                             key={carrier.id}
                             type="button"
                             onClick={() => handleSelectCarrier(carrier)}
-                            className="flex w-full items-center justify-between gap-3 border-b border-[#F0E8DF] px-4 py-3.5 text-left transition last:border-b-0 hover:bg-[#FAF8F5]"
+                            className="flex w-full items-center justify-between gap-3 border-b border-[#F1F5F9] px-4 py-3.5 text-left transition last:border-b-0 hover:bg-[#F8FAFC]"
                           >
                             <span className="min-w-0">
-                              <span className="block font-bold text-[#342C27]">
+                              <span className="block font-bold text-[#1E293B]">
                                 {carrier.name}
                               </span>
-                              <span className="mt-1 block text-xs text-[#776D65]">
+                              <span className="mt-1 block text-xs text-[#64748B]">
                                 {carrier.countries?.join(", ") ||
                                   "International"}
                               </span>
                             </span>
 
-                            <span className="shrink-0 text-sm font-bold text-[#7A1717]">
+                            <span className="shrink-0 text-sm font-bold text-[#1D4ED8]">
                               Select →
                             </span>
                           </button>
@@ -1013,13 +1013,13 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
 
                     {/* SELECTED COURIER */}
                     {selectedCarrier && (
-                      <div className="mt-4 rounded-xl border border-[#DCCABD] bg-white p-4">
+                      <div className="mt-4 rounded-xl border border-[#CBD5E1] bg-white p-4">
                         <div className="flex items-center justify-between gap-3">
                           <div>
-                            <p className="text-xs font-bold uppercase tracking-wider text-[#776D65]">
+                            <p className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                               Selected courier
                             </p>
-                            <p className="mt-1 font-extrabold text-[#7A1717]">
+                            <p className="mt-1 font-extrabold text-[#1D4ED8]">
                               {selectedCarrier.name}
                             </p>
                           </div>
@@ -1033,7 +1033,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                               setError("");
                               setErrorTitle("");
                             }}
-                            className="text-sm font-bold text-[#776D65] underline transition hover:text-[#7A1717]"
+                            className="text-sm font-bold text-[#64748B] underline transition hover:text-[#1D4ED8]"
                           >
                             Change
                           </button>
@@ -1051,7 +1051,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                             >
                               <label
                                 htmlFor={`carrier-field-${requirement.field}`}
-                                className="mb-2 block text-sm font-bold text-[#342C27]"
+                                className="mb-2 block text-sm font-bold text-[#1E293B]"
                               >
                                 {requirement.label || requirement.field}
                               </label>
@@ -1084,11 +1084,11 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                                 autoComplete={
                                   requirement.autoComplete || "off"
                                 }
-                                className="w-full rounded-xl border border-[#E4D8CC] bg-white px-4 py-3.5 text-[#242424] outline-none transition placeholder:text-[#A69A90] focus:border-[#7A1717] focus:ring-4 focus:ring-[#7A1717]/10"
+                                className="w-full rounded-xl border border-[#CBD5E1] bg-white px-4 py-3.5 text-[#1E293B] outline-none transition placeholder:text-[#94A3B8] focus:border-[#1D4ED8] focus:ring-4 focus:ring-[#1D4ED8]/10"
                               />
 
                               {requirement.help && (
-                                <p className="mt-2 text-xs leading-5 text-[#776D65]">
+                                <p className="mt-2 text-xs leading-5 text-[#64748B]">
                                   {requirement.help}
                                 </p>
                               )}
@@ -1107,7 +1107,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                       handleTrack(selectedCarrier?.id || null)
                     }
                     disabled={loading}
-                    className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl bg-[#7A1717] px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-[#7A1717]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-[#5F1010] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
+                    className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl bg-[#1D4ED8] px-7 py-4 text-base font-extrabold text-white shadow-lg shadow-[#1D4ED8]/15 transition duration-200 hover:-translate-y-0.5 hover:bg-[#1E40AF] hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0"
                   >
                     {loading ? (
                       <>
@@ -1123,13 +1123,13 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                   </button>
                 )}
 
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#776D65]">
+                <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium text-[#64748B]">
                   <span>
-                    <span className="font-bold text-[#7A1717]">✓</span>{" "}
+                    <span className="font-bold text-[#1D4ED8]">✓</span>{" "}
                     Automatic detection
                   </span>
                   <span>
-                    <span className="font-bold text-[#7A1717]">✓</span>{" "}
+                    <span className="font-bold text-[#1D4ED8]">✓</span>{" "}
                     Manual courier search
                   </span>
                 </div>
@@ -1162,26 +1162,26 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                 {trackingResult && (
                   <section
                     aria-live="polite"
-                    className="mt-8 overflow-hidden rounded-2xl border border-[#E9E4DE] bg-white"
+                    className="mt-8 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white"
                   >
-                    <div className="border-b border-[#E9E4DE] bg-white p-5 sm:p-6">
+                    <div className="border-b border-[#E2E8F0] bg-white p-5 sm:p-6">
                       <div className="flex flex-wrap items-center justify-between gap-3">
-                        <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#7A1717]">
+                        <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1D4ED8]">
                           Shipment results
                         </p>
 
-                        <span className="rounded-full border border-[#E9E4DE] bg-[#FAF8F5] px-3 py-1.5 text-xs font-bold text-[#625A53]">
+                        <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5 text-xs font-bold text-[#475569]">
                           Response received
                         </span>
                       </div>
 
-                      <h2 className="mt-4 break-all text-xl font-extrabold text-[#242424] sm:text-2xl">
+                      <h2 className="mt-4 break-all text-xl font-extrabold text-[#1E293B] sm:text-2xl">
                         {trackingNumber.trim()}
                       </h2>
 
-                      <p className="mt-2 text-sm text-[#776D65]">
+                      <p className="mt-2 text-sm text-[#64748B]">
                         Courier:{" "}
-                        <span className="font-bold text-[#342C27]">
+                        <span className="font-bold text-[#1E293B]">
                           {displayedCourier}
                         </span>
                       </p>
@@ -1194,7 +1194,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                       <button
                         type="button"
                         onClick={handleDownloadReceipt}
-                        className="mt-8 flex w-full items-center justify-center gap-3 rounded-xl bg-[#7A1717] px-5 py-4 font-extrabold text-white shadow-md shadow-[#7A1717]/10 transition duration-200 hover:-translate-y-0.5 hover:bg-[#5F1010] hover:shadow-lg active:scale-[0.99]"
+                        className="mt-8 flex w-full items-center justify-center gap-3 rounded-xl bg-[#1D4ED8] px-5 py-4 font-extrabold text-white shadow-md shadow-[#1D4ED8]/10 transition duration-200 hover:-translate-y-0.5 hover:bg-[#1E40AF] hover:shadow-lg active:scale-[0.99]"
                       >
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
@@ -1215,7 +1215,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                         Download Tracking Report (PDF)
                       </button>
 
-                      <p className="mt-3 text-center text-xs leading-5 text-[#776D65]">
+                      <p className="mt-3 text-center text-xs leading-5 text-[#64748B]">
                         This is a generated tracking report, not an
                         official courier receipt or proof of delivery.
                       </p>
@@ -1233,7 +1233,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                           setCarrierOptions([]);
                           setCarrierFields({});
                         }}
-                        className="mt-5 w-full text-center text-sm font-extrabold text-[#7A1717] underline underline-offset-4 transition hover:text-[#5F1010]"
+                        className="mt-5 w-full text-center text-sm font-extrabold text-[#1D4ED8] underline underline-offset-4 transition hover:text-[#1E40AF]"
                       >
                         Track another shipment
                       </button>
@@ -1245,17 +1245,17 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
           </div>
 
           {/* HOW TRACKALLINONE WORKS */}
-          <div className="mt-16 border-t border-[#E9E4DE] pt-12">
+          <div className="mt-16 border-t border-[#E2E8F0] pt-12">
             <div className="text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#7A1717]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1D4ED8]">
                 Simple tracking process
               </p>
 
-              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#242424] sm:text-3xl">
+              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#1E293B] sm:text-3xl">
                 How TrackAllInOne works
               </h2>
 
-              <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#625A53] sm:text-base">
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#475569] sm:text-base">
                 Find shipment information through a straightforward
                 process, whether you know your courier or need help
                 identifying it.
@@ -1263,41 +1263,41 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
             </div>
 
             <div className="mt-8 grid gap-5 md:grid-cols-3">
-              <div className="rounded-2xl border border-[#E9E4DE] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7EAE5] text-2xl">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-2xl">
                   <span>01</span>
                 </div>
-                <h3 className="mt-5 text-lg font-extrabold text-[#242424]">
+                <h3 className="mt-5 text-lg font-extrabold text-[#1E293B]">
                   Enter your number
                 </h3>
-                <p className="mt-2 text-sm leading-7 text-[#776D65]">
+                <p className="mt-2 text-sm leading-7 text-[#64748B]">
                   Add the tracking number provided by your courier
                   or online store to begin your shipment lookup.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#E9E4DE] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7EAE5] text-2xl">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-2xl">
                   <span>02</span>
                 </div>
-                <h3 className="mt-5 text-lg font-extrabold text-[#242424]">
+                <h3 className="mt-5 text-lg font-extrabold text-[#1E293B]">
                   Find your courier
                 </h3>
-                <p className="mt-2 text-sm leading-7 text-[#776D65]">
+                <p className="mt-2 text-sm leading-7 text-[#64748B]">
                   Automatic detection may identify the courier.
                   If needed, search the directory and select a
                   supported service manually.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-[#E9E4DE] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7EAE5] text-2xl">
+              <div className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-2xl">
                   <span>03</span>
                 </div>
-                <h3 className="mt-5 text-lg font-extrabold text-[#242424]">
+                <h3 className="mt-5 text-lg font-extrabold text-[#1E293B]">
                   Review your updates
                 </h3>
-                <p className="mt-2 text-sm leading-7 text-[#776D65]">
+                <p className="mt-2 text-sm leading-7 text-[#64748B]">
                   Review the available shipment status and tracking
                   history. You can also generate a PDF report of
                   the returned information.
@@ -1307,17 +1307,17 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
           </div>
 
           {/* EXPLORE DIRECTORIES */}
-          <div className="mt-16 border-t border-[#E9E4DE] pt-12">
+          <div className="mt-16 border-t border-[#E2E8F0] pt-12">
             <div className="text-center">
-              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#7A1717]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1D4ED8]">
                 Explore TrackAllInOne
               </p>
 
-              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#242424] sm:text-3xl">
+              <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-[#1E293B] sm:text-3xl">
                 More resources for your shipments
               </h2>
 
-              <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#625A53] sm:text-base">
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#475569] sm:text-base">
                 Explore courier profiles, learn about shipment
                 tracking, and discover how our independent platform
                 brings available tracking information together.
@@ -1329,24 +1329,24 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
               {/* COURIER DIRECTORY */}
               <a
                 href="/couriers"
-                className="group flex flex-col rounded-2xl border border-[#E9E4DE] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#C9A994] hover:shadow-xl"
+                className="group flex flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-xl"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7EAE5] text-[#7A1717] transition group-hover:bg-[#7A1717] group-hover:text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] transition group-hover:bg-[#1D4ED8] group-hover:text-white">
                   <IconTruck className="h-6 w-6" />
                 </div>
 
-                <h3 className="mt-5 text-lg font-extrabold text-[#242424] transition group-hover:text-[#7A1717]">
+                <h3 className="mt-5 text-lg font-extrabold text-[#1E293B] transition group-hover:text-[#1D4ED8]">
                   Courier Directory
                 </h3>
 
-                <p className="mt-3 flex-1 text-sm leading-7 text-[#776D65]">
+                <p className="mt-3 flex-1 text-sm leading-7 text-[#64748B]">
                   Explore courier and postal service listings
                   worldwide. Discover individual courier profiles,
                   service information, supported countries, and
                   available tracking resources.
                 </p>
 
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#7A1717]">
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#1D4ED8]">
                   Browse courier services
                   <span className="transition group-hover:translate-x-1">
                     →
@@ -1357,23 +1357,23 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
               {/* TRACKING GUIDES */}
               <a
                 href="/guides"
-                className="group flex flex-col rounded-2xl border border-[#E9E4DE] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#C9A994] hover:shadow-xl"
+                className="group flex flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-xl"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7EAE5] text-[#7A1717] transition group-hover:bg-[#7A1717] group-hover:text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] transition group-hover:bg-[#1D4ED8] group-hover:text-white">
                   <IconBook className="h-6 w-6" />
                 </div>
 
-                <h3 className="mt-5 text-lg font-extrabold text-[#242424] transition group-hover:text-[#7A1717]">
+                <h3 className="mt-5 text-lg font-extrabold text-[#1E293B] transition group-hover:text-[#1D4ED8]">
                   Tracking Guides
                 </h3>
 
-                <p className="mt-3 flex-1 text-sm leading-7 text-[#776D65]">
+                <p className="mt-3 flex-1 text-sm leading-7 text-[#64748B]">
                   Read helpful articles about courier services,
                   tracking procedures, shipment statuses, delivery
                   updates, and common tracking questions.
                 </p>
 
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#7A1717]">
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#1D4ED8]">
                   Read tracking guides
                   <span className="transition group-hover:translate-x-1">
                     →
@@ -1384,23 +1384,23 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
               {/* ABOUT */}
               <a
                 href="/about"
-                className="group flex flex-col rounded-2xl border border-[#E9E4DE] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#C9A994] hover:shadow-xl"
+                className="group flex flex-col rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm transition duration-200 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-xl"
               >
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#F7EAE5] text-[#7A1717] transition group-hover:bg-[#7A1717] group-hover:text-white">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8] transition group-hover:bg-[#1D4ED8] group-hover:text-white">
                   <IconInfo className="h-6 w-6" />
                 </div>
 
-                <h3 className="mt-5 text-lg font-extrabold text-[#242424] transition group-hover:text-[#7A1717]">
+                <h3 className="mt-5 text-lg font-extrabold text-[#1E293B] transition group-hover:text-[#1D4ED8]">
                   About TrackAllInOne
                 </h3>
 
-                <p className="mt-3 flex-1 text-sm leading-7 text-[#776D65]">
+                <p className="mt-3 flex-1 text-sm leading-7 text-[#64748B]">
                   Learn how our independent tracking platform
                   works, how courier detection operates, and what
                   to expect from the tracking information provided.
                 </p>
 
-                <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#7A1717]">
+                <span className="mt-5 inline-flex items-center gap-2 text-sm font-extrabold text-[#1D4ED8]">
                   Learn about our platform
                   <span className="transition group-hover:translate-x-1">
                     →
@@ -1409,15 +1409,15 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
               </a>
 {/* FULL-WIDTH COUNTRY COURIER GUIDES */}
 <section className="md:col-span-2 lg:col-span-3 w-full">
-  <div className="w-full flex flex-col md:flex-row md:items-center md:justify-between gap-6 rounded-2xl border border-[#E9E4DE] bg-white px-7 py-8 md:px-10 md:py-9 shadow-sm">
+  <div className="w-full flex flex-col md:flex-row md:items-center md:justify-between gap-6 rounded-2xl border border-[#E2E8F0] bg-white px-7 py-8 md:px-10 md:py-9 shadow-sm">
 
     {/* LEFT CONTENT */}
     <div className="flex-1">
-      <span className="text-xs font-bold uppercase tracking-widest text-[#8B2924]">
+      <span className="text-xs font-bold uppercase tracking-widest text-[#1E40AF]">
         Worldwide Courier Directory
       </span>
 
-      <h2 className="mt-3 text-2xl md:text-3xl font-bold text-[#5F1010]">
+      <h2 className="mt-3 text-2xl md:text-3xl font-bold text-[#1E40AF]">
         Explore Courier Services Around the World
       </h2>
 
@@ -1435,7 +1435,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
     <div className="flex-shrink-0">
       <Link
         href="/guides#country-directory"
-        className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#7A1717] px-7 py-4 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#5F1010] hover:shadow-lg"
+        className="inline-flex items-center justify-center gap-3 rounded-xl bg-[#1D4ED8] px-7 py-4 text-sm font-semibold text-white transition-all duration-200 hover:bg-[#1E40AF] hover:shadow-lg"
       >
         Browse Country Guides
         <span aria-hidden="true" className="text-lg">→</span>
@@ -1448,23 +1448,23 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
           </div>
 
           {/* BOTTOM CALL TO ACTION */}
-          <div className="mt-14 overflow-hidden rounded-3xl border border-[#E9E4DE] bg-white px-6 py-10 text-center shadow-sm sm:px-10 sm:py-12">
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#A65D45]">
+          <div className="mt-14 overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white px-6 py-10 text-center shadow-sm sm:px-10 sm:py-12">
+            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#1D4ED8]">
               Ready to check a shipment?
             </p>
 
-            <h2 className="mt-3 text-2xl font-extrabold text-[#242424] sm:text-3xl">
+            <h2 className="mt-3 text-2xl font-extrabold text-[#1E293B] sm:text-3xl">
               Start tracking in one place.
             </h2>
 
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#625A53]">
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#475569]">
               Enter your tracking number and explore the available
               shipment information from supported courier services.
             </p>
 
             <a
               href="#tracking"
-              className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#7A1717] px-7 py-3.5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#5F1010]"
+              className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-7 py-3.5 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:bg-[#1E40AF]"
             >
               Track your shipment
               <span aria-hidden="true">→</span>

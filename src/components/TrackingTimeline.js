@@ -299,7 +299,7 @@ const TONES = {
   },
   info: {
     chip: "border-blue-200 bg-blue-50 text-blue-800",
-    dot: "bg-[#2563EB]",
+    dot: "bg-[#1D4ED8]",
     label: "Label created",
   },
   exception: {
@@ -416,8 +416,8 @@ export default function TrackingTimeline({ result }) {
   return (
     <div>
       {/* ---------- STATUS CHIP + KEY FACTS ---------- */}
-      <div className="rounded-2xl border border-[#E9E4DE] bg-white p-5">
-        <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#776D65]">
+      <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5">
+        <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#64748B]">
           Current shipment status
         </p>
 
@@ -430,19 +430,19 @@ export default function TrackingTimeline({ result }) {
             {chipText}
           </span>
 
-          <span className="rounded-full border border-[#E9E4DE] bg-[#FAF8F5] px-3 py-2 text-xs font-bold text-[#625A53]">
+          <span className="rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-bold text-[#475569]">
             {tone.label}
           </span>
         </div>
 
         {(expectedDelivery || lastUpdate) && (
-          <dl className="mt-4 grid gap-3 border-t border-[#F0EBE4] pt-4 text-sm sm:grid-cols-2">
+          <dl className="mt-4 grid gap-3 border-t border-[#F1F5F9] pt-4 text-sm sm:grid-cols-2">
             {expectedDelivery && (
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-[#776D65]">
+                <dt className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                   Expected delivery
                 </dt>
-                <dd className="mt-1 font-bold text-[#242424]">
+                <dd className="mt-1 font-bold text-[#1E293B]">
                   {formatEventDate(expectedDelivery)}
                 </dd>
               </div>
@@ -450,10 +450,10 @@ export default function TrackingTimeline({ result }) {
 
             {lastUpdate && (
               <div>
-                <dt className="text-xs font-bold uppercase tracking-wider text-[#776D65]">
+                <dt className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                   Last update
                 </dt>
-                <dd className="mt-1 font-bold text-[#242424]">
+                <dd className="mt-1 font-bold text-[#1E293B]">
                   {formatEventDate(lastUpdate)}
                 </dd>
               </div>
@@ -466,11 +466,11 @@ export default function TrackingTimeline({ result }) {
       {hasJourney && (
         <div className="mt-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#7A1717]">
+            <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#1D4ED8]">
               Delivery progress
             </p>
 
-            <p className="text-sm font-bold text-[#242424]">
+            <p className="text-sm font-bold text-[#1E293B]">
               {delivered
                 ? "Delivered — journey complete"
                 : `Stage ${currentIndex + 1} of ${STAGES.length} — ${STAGES[currentIndex].title}`}
@@ -478,7 +478,7 @@ export default function TrackingTimeline({ result }) {
           </div>
 
           <div
-            className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#F0EBE4]"
+            className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-[#F1F5F9]"
             role="progressbar"
             aria-valuenow={progressPct}
             aria-valuemin={0}
@@ -488,10 +488,10 @@ export default function TrackingTimeline({ result }) {
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 delivered
-                  ? "bg-[#16834A]"
+                  ? "bg-gradient-to-r from-[#1D4ED8] to-[#059669]"
                   : exception
                     ? "bg-[#DC2626]"
-                    : "bg-gradient-to-r from-[#7A1717] to-[#A65D45]"
+                    : "bg-gradient-to-r from-[#1D4ED8] to-[#D97706]"
               }`}
               style={{ width: `${progressPct}%` }}
             />
@@ -515,7 +515,7 @@ export default function TrackingTimeline({ result }) {
                   <span
                     aria-hidden="true"
                     className={`absolute left-6 top-3 hidden h-0.5 w-full sm:block ${
-                      index < currentIndex || delivered ? "bg-[#7A1717]" : "bg-[#E9E4DE]"
+                      index < currentIndex || delivered ? "bg-[#1D4ED8]" : "bg-[#E2E8F0]"
                     }`}
                   />
                 )}
@@ -526,10 +526,10 @@ export default function TrackingTimeline({ result }) {
                     isExceptionStage
                       ? "border-[#DC2626] bg-[#DC2626] text-white"
                       : isCompleted
-                        ? "border-[#7A1717] bg-[#7A1717] text-white"
+                        ? "border-[#1D4ED8] bg-[#1D4ED8] text-white"
                         : isCurrent
-                          ? "border-[#A65D45] bg-white text-[#A65D45] ring-4 ring-[#F7EAE5]"
-                          : "border-[#D8CFC4] bg-white text-[#A69A90]"
+                          ? "border-[#D97706] bg-white text-[#D97706] ring-4 ring-[#EFF6FF]"
+                          : "border-[#CBD5E1] bg-white text-[#94A3B8]"
                   }`}
                 >
                   {isCompleted || delivered ? (
@@ -544,13 +544,13 @@ export default function TrackingTimeline({ result }) {
                 <span className="sm:mt-3">
                   <span
                     className={`block text-sm font-bold leading-5 ${
-                      isUpcoming ? "text-[#A69A90]" : "text-[#242424]"
+                      isUpcoming ? "text-[#94A3B8]" : "text-[#1E293B]"
                     }`}
                   >
                     {stage.title}
                   </span>
 
-                  <span className="mt-0.5 block text-xs leading-5 text-[#776D65]">
+                  <span className="mt-0.5 block text-xs leading-5 text-[#64748B]">
                     {isCompleted
                       ? "Completed"
                       : isCurrent
@@ -559,7 +559,7 @@ export default function TrackingTimeline({ result }) {
                   </span>
 
                   {stageDates[index] && (isCompleted || isCurrent) && (
-                    <span className="mt-0.5 block text-xs leading-5 text-[#776D65]">
+                    <span className="mt-0.5 block text-xs leading-5 text-[#64748B]">
                       {formatEventDate(stageDates[index])}
                     </span>
                   )}
@@ -592,13 +592,13 @@ export default function TrackingTimeline({ result }) {
         <div className="mt-8">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#7A1717]">
+              <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-[#1D4ED8]">
                 Tracking updates
               </p>
-              <h3 className="mt-1 text-xl font-extrabold text-[#242424]">Shipment journey</h3>
+              <h3 className="mt-1 text-xl font-extrabold text-[#1E293B]">Shipment journey</h3>
             </div>
 
-            <span className="rounded-full bg-[#F7EAE5] px-3 py-1.5 text-xs font-bold text-[#7A1717]">
+            <span className="rounded-full bg-[#EFF6FF] px-3 py-1.5 text-xs font-bold text-[#1D4ED8]">
               {events.length} update{events.length === 1 ? "" : "s"}
             </span>
           </div>
@@ -622,48 +622,48 @@ export default function TrackingTimeline({ result }) {
               return (
                 <li
                   key={`${date}-${index}`}
-                  className="relative border-l-2 border-[#E9E4DE] pb-2 pl-7 last:border-l-0"
+                  className="relative border-l-2 border-[#E2E8F0] pb-2 pl-7 last:border-l-0"
                 >
                   <span
                     aria-hidden="true"
                     className={`absolute -left-[7px] top-1 h-3 w-3 rounded-full border-2 border-white ${
-                      index === 0 ? "bg-[#7A1717] ring-4 ring-[#F7EAE5]" : "bg-[#C9A994]"
+                      index === 0 ? "bg-[#1D4ED8] ring-4 ring-[#EFF6FF]" : "bg-[#93C5FD]"
                     }`}
                   />
 
                   <div
                     className={`rounded-xl border p-4 ${
                       index === 0
-                        ? "border-[#DCCABD] bg-white shadow-sm"
-                        : "border-[#EEE9E2] bg-white"
+                        ? "border-[#CBD5E1] bg-white shadow-sm"
+                        : "border-[#F1F5F9] bg-white"
                     }`}
                   >
                     <div className="flex flex-wrap items-center gap-2">
-                      <p className="font-bold text-[#342C27]">{eventStatus}</p>
+                      <p className="font-bold text-[#1E293B]">{eventStatus}</p>
 
                       {index === 0 && (
-                        <span className="rounded-full bg-[#7A1717] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-white">
+                        <span className="rounded-full bg-[#1D4ED8] px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wide text-white">
                           Latest update
                         </span>
                       )}
                     </div>
 
                     {description && description !== eventStatus && (
-                      <p className="mt-2 text-sm leading-6 text-[#625A53]">{description}</p>
+                      <p className="mt-2 text-sm leading-6 text-[#475569]">{description}</p>
                     )}
 
                     {location && (
-                      <p className="mt-2 flex items-start gap-1.5 text-sm text-[#625A53]">
-                        <IconPin className="mt-0.5 h-4 w-4 shrink-0 text-[#A65D45]" />
+                      <p className="mt-2 flex items-start gap-1.5 text-sm text-[#475569]">
+                        <IconPin className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
                         <span>
-                          <span className="font-semibold text-[#7A1717]">Location:</span> {location}
+                          <span className="font-semibold text-[#1D4ED8]">Location:</span> {location}
                         </span>
                       </p>
                     )}
 
                     {date && (
-                      <p className="mt-2 flex items-center gap-1.5 text-xs text-[#776D65]">
-                        <IconClock className="h-3.5 w-3.5 shrink-0 text-[#A69A90]" />
+                      <p className="mt-2 flex items-center gap-1.5 text-xs text-[#64748B]">
+                        <IconClock className="h-3.5 w-3.5 shrink-0 text-[#94A3B8]" />
                         {formatEventDate(date)}
                       </p>
                     )}
@@ -676,14 +676,14 @@ export default function TrackingTimeline({ result }) {
       )}
 
       {!hasJourney && events.length === 0 && !shipment?.status && (
-        <p className="mt-6 rounded-xl border border-[#E9E4DE] bg-white p-4 text-sm leading-6 text-[#625A53]">
+        <p className="mt-6 rounded-xl border border-[#E2E8F0] bg-white p-4 text-sm leading-6 text-[#475569]">
           The tracking service returned information, but we could not identify a current status or
           event history in the response.
         </p>
       )}
 
       {historyTruncated && (
-        <p className="mt-5 text-xs leading-5 text-[#776D65]">
+        <p className="mt-5 text-xs leading-5 text-[#64748B]">
           Showing the most recent tracking updates — the full history may be longer.
         </p>
       )}

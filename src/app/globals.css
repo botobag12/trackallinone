@@ -10,49 +10,47 @@
 :root {
   color-scheme: light;
 
-  /* Main brand palette */
-  --background: #FFFFFF;
-  --foreground: #242424;
+  /* Main brand palette — Palette 1 "Clean Trust & Clarity" */
+  --background: #F8FAFC;
+  --foreground: #1E293B;
 
-  --brand-primary: #7A1717;
-  --brand-primary-dark: #5F1010;
+  --brand-primary: #1D4ED8;
+  --brand-primary-dark: #1E40AF;
 
-  /* Terracotta is the complementary accent colour. */
-  --brand-terracotta: #A65D45;
-  --brand-terracotta-dark: #8A4A36;
-  --brand-terracotta-soft: #F7EAE5;
+  /* Warm amber accent (pending / highlight states). */
+  --brand-accent: #D97706;
+  --brand-success: #059669;
 
   /* Status blue (used for informational states such as
-     "label created"). Previously this was misleadingly
-     named --brand-blue and set to the same maroon as
-     --brand-primary. */
-  --brand-info: #2563EB;
+     "label created"). Same as the primary brand colour. */
+  --brand-info: #1D4ED8;
 
   /* Surfaces */
   --surface: #FFFFFF;
-  --surface-soft: #FAF8F5;
-  --surface-dark: #242424;
+  --surface-soft: #F1F5F9;
+  --surface-dark: #1E293B;
 
   /* Text */
-  --text-primary: #242424;
-  --text-secondary: #514943;
-  --text-muted: #776D65;
-  --text-light: #A69A90;
+  --text-primary: #1E293B;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-light: #94A3B8;
 
   /* Borders */
-  --border-soft: #E9E4DE;
-  --border-strong: #D8CFC4;
+  --border-soft: #E2E8F0;
+  --border-strong: #CBD5E1;
 
   /* Status colours */
-  --status-success: #16834A;
-  --status-warning: #C47A18;
+  --status-success: #059669;
+  --status-warning: #D97706;
+  /* No red in Palette 1; red is kept for errors only. */
   --status-error: #DC2626;
-  --status-info: #2563EB;
+  --status-info: #1D4ED8;
 
   /* Shadows */
-  --shadow-sm: 0 2px 8px rgba(55, 30, 20, 0.04);
-  --shadow-md: 0 8px 24px rgba(55, 30, 20, 0.07);
-  --shadow-lg: 0 16px 40px rgba(55, 30, 20, 0.10);
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.10);
 
   /* Radius */
   --radius-card: 16px;
@@ -70,8 +68,8 @@
 
   --color-primary: var(--brand-primary);
   --color-secondary: var(--brand-primary-dark);
-  --color-accent: var(--brand-terracotta);
-  --color-terracotta: var(--brand-terracotta);
+  --color-accent: var(--brand-accent);
+  --color-success: var(--brand-success);
   --color-info: var(--brand-info);
 
   --font-sans: "Inter", Arial, sans-serif;
@@ -265,12 +263,12 @@ hr {
 }
 
 ::-webkit-scrollbar-track {
-  background: #EDF2F7;
+  background: #F1F5F9;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #AAB8C8;
-  border: 2px solid #EDF2F7;
+  background: #94A3B8;
+  border: 2px solid #F1F5F9;
   border-radius: 20px;
 }
 
@@ -337,7 +335,7 @@ hr {
 
 .courier-faq__eyebrow {
   margin: 0;
-  color: var(--brand-terracotta);
+  color: var(--brand-primary);
 
   font-size: 0.75rem;
   font-weight: 800;
@@ -419,7 +417,7 @@ hr {
   border: 1px solid var(--border-soft);
   border-radius: 50%;
 
-  background: var(--brand-terracotta-soft);
+  background: var(--surface-soft);
   color: var(--brand-primary);
 
   font-size: 1.25rem;

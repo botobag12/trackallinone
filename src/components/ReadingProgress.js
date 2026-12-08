@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 /**
  * Thin reading-progress bar fixed to the very top of the viewport.
- * Burgundy-to-terracotta gradient; width follows scroll progress
+ * Ocean-blue gradient; width follows scroll progress
  * through the page. Renders at width 0 on first paint and only
  * updates inside useEffect, so there is no layout shift or
  * hydration mismatch.
@@ -48,7 +48,7 @@ export default function ReadingProgress() {
         zIndex: 60,
         height: 3,
         width: `${progress * 100}%`,
-        background: "linear-gradient(90deg, #7a1717, #a65d45)",
+        background: "linear-gradient(90deg, #1D4ED8, #D97706)",
         pointerEvents: "none",
       }}
     />

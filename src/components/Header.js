@@ -25,7 +25,7 @@ export default function Header() {
   };
 
   return (
-    <header className="relative z-40 w-full border-b border-[#E9E4DE] bg-white shadow-sm">
+    <header className="relative z-40 w-full border-b border-[#CBD5E1] bg-white shadow-sm">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
         {/* Main header row */}
@@ -56,8 +56,8 @@ export default function Header() {
                 href={item.href}
                 className={`rounded-full px-3 py-2 text-sm font-semibold transition-colors ${
                   isActive(item.href)
-                    ? "bg-[#F7EAE5] text-[#7A1717]"
-                    : "text-[#514943] hover:bg-[#FAF8F5] hover:text-[#7A1717]"
+                    ? "bg-[#EFF6FF] text-[#1D4ED8]"
+                    : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#1D4ED8]"
                 }`}
               >
                 {item.label}
@@ -66,7 +66,7 @@ export default function Header() {
 
             <Link
               href="/#tracking"
-              className="ml-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#7A1717] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#5F1010]"
+              className="ml-2 inline-flex items-center justify-center gap-2 rounded-full bg-[#1D4ED8] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#1E40AF]"
             >
               Track a Parcel
               <span aria-hidden="true">→</span>
@@ -77,7 +77,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setMenuOpen((open) => !open)}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E9E4DE] bg-white text-[#25201D] transition hover:border-[#7A1717] hover:text-[#7A1717] md:hidden"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-[#E2E8F0] bg-white text-[#1E293B] transition hover:border-[#1D4ED8] hover:text-[#1D4ED8] md:hidden"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -121,7 +121,7 @@ export default function Header() {
           <nav
             id="mobile-navigation"
             aria-label="Mobile navigation"
-            className="border-t border-[#E9E4DE] py-3 md:hidden"
+            className="border-t border-[#E2E8F0] py-3 md:hidden"
           >
             <div className="flex flex-col gap-1">
               {navItems.map((item) => (
@@ -131,8 +131,8 @@ export default function Header() {
                   onClick={closeMenu}
                   className={`rounded-lg px-4 py-3 text-sm font-semibold transition-colors ${
                     isActive(item.href)
-                      ? "bg-[#F7EAE5] text-[#7A1717]"
-                      : "text-[#514943] hover:bg-[#FAF8F5] hover:text-[#7A1717]"
+                      ? "bg-[#EFF6FF] text-[#1D4ED8]"
+                      : "text-[#475569] hover:bg-[#F8FAFC] hover:text-[#1D4ED8]"
                   }`}
                 >
                   {item.label}
@@ -142,7 +142,7 @@ export default function Header() {
               <Link
                 href="/#tracking"
                 onClick={closeMenu}
-                className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#7A1717] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#5F1010]"
+                className="mt-2 flex items-center justify-center gap-2 rounded-lg bg-[#1D4ED8] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#1E40AF]"
               >
                 Track Your Shipment
                 <span aria-hidden="true">→</span>

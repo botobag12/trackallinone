@@ -241,17 +241,17 @@ const policySections = [
 
 export default function PrivacyPage() {
   return (
-    <main className="min-h-screen bg-white text-[#211D1A]">
+    <main className="min-h-screen bg-[#F8FAFC] text-[#1E293B]">
       <Header />
 
       {/* HERO */}
       <section className="relative overflow-hidden px-4 py-16 text-center sm:px-6 sm:py-20">
-        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#F2DDD0]/60 blur-3xl" />
-        <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#E8E2D4]/60 blur-3xl" />
+        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#FFFBEB]/60 blur-3xl" />
+        <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#E2E8F0]/60 blur-3xl" />
 
         <div className="relative mx-auto max-w-4xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#E8D6C7] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#7A1717]">
-            <span className="h-2 w-2 rounded-full bg-[#7A1717]" />
+          <p className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">
+            <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
             Legal & Privacy
           </p>
 
@@ -259,20 +259,20 @@ export default function PrivacyPage() {
             Privacy Policy
           </h1>
 
-          <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#71665E]">
+          <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#64748B]">
             Learn how TrackAllInOne processes information when
             you use our shipment tracking tools, explore courier
             profiles, read educational resources, or contact us.
           </p>
 
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <span className="rounded-full border border-[#E9E4DE] bg-white px-4 py-2 text-xs font-semibold text-[#71665E]">
+            <span className="rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#64748B]">
               Shipment tracking
             </span>
-            <span className="rounded-full border border-[#E9E4DE] bg-white px-4 py-2 text-xs font-semibold text-[#71665E]">
+            <span className="rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#64748B]">
               Courier directory
             </span>
-            <span className="rounded-full border border-[#E9E4DE] bg-white px-4 py-2 text-xs font-semibold text-[#71665E]">
+            <span className="rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#64748B]">
               Website analytics
             </span>
           </div>
@@ -282,18 +282,18 @@ export default function PrivacyPage() {
       {/* POLICY CONTENT */}
       <section className="px-4 pb-20 sm:px-6">
         <div className="mx-auto max-w-4xl">
-          <article className="rounded-2xl border border-[#E5DCD0] bg-white p-6 shadow-sm sm:p-8 md:p-12">
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E9E4DE] pb-6">
+          <article className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8 md:p-12">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-6">
               <div>
-                <p className="text-sm text-[#82766D]">
+                <p className="text-sm text-[#64748B]">
                   Last updated: November 26, 2026
                 </p>
-                <p className="mt-1 text-xs text-[#A09388]">
+                <p className="mt-1 text-xs text-[#94A3B8]">
                   TrackAllInOne
                 </p>
               </div>
 
-              <span className="rounded-full bg-[#F8E9E2] px-3 py-1 text-xs font-bold text-[#7A1717]">
+              <span className="rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
                 Privacy Information
               </span>
             </div>
@@ -304,11 +304,11 @@ export default function PrivacyPage() {
                 1. Introduction
               </h2>
 
-              <p className="mt-4 leading-8 text-[#625B55]">
+              <p className="mt-4 leading-8 text-[#475569]">
                 TrackAllInOne operates at{" "}
                 <a
                   href="https://www.trackallinone.com"
-                  className="font-medium text-[#7A1717] hover:underline"
+                  className="font-medium text-[#1D4ED8] hover:underline"
                 >
                   www.trackallinone.com
                 </a>
@@ -317,7 +317,7 @@ export default function PrivacyPage() {
                 tracking resources.
               </p>
 
-              <p className="mt-4 leading-8 text-[#625B55]">
+              <p className="mt-4 leading-8 text-[#475569]">
                 This Privacy Policy explains what information
                 may be processed when you visit our website,
                 submit tracking requests, explore courier
@@ -326,11 +326,11 @@ export default function PrivacyPage() {
                 help us monitor and improve website performance.
               </p>
 
-              <p className="mt-4 leading-8 text-[#625B55]">
+              <p className="mt-4 leading-8 text-[#475569]">
                 Please read this policy together with our{" "}
                 <Link
                   href="/terms"
-                  className="font-medium text-[#7A1717] hover:underline"
+                  className="font-medium text-[#1D4ED8] hover:underline"
                 >
                   Terms & Conditions
                 </Link>
@@ -346,7 +346,7 @@ export default function PrivacyPage() {
                 2. Courier Directory and Tracking Availability
               </h2>
 
-              <p className="mt-4 leading-8 text-[#625B55]">
+              <p className="mt-4 leading-8 text-[#475569]">
                 TrackAllInOne maintains a courier and postal-service
                 directory containing approximately{" "}
                 <strong>{courierCount.toLocaleString()} listings</strong>.
@@ -355,7 +355,7 @@ export default function PrivacyPage() {
                 services and operations.
               </p>
 
-              <p className="mt-4 leading-8 text-[#625B55]">
+              <p className="mt-4 leading-8 text-[#475569]">
                 The directory and the live tracking system serve
                 different purposes. Listing a courier on our
                 website does not necessarily mean that live
@@ -363,19 +363,19 @@ export default function PrivacyPage() {
                 by that courier.
               </p>
 
-              <p className="mt-4 leading-8 text-[#625B55]">
+              <p className="mt-4 leading-8 text-[#475569]">
                 Tracking support depends on the coverage provided
                 by our tracking provider, the relevant courier's
                 systems, the shipment, and the information
                 available when a request is submitted.
               </p>
 
-              <div className="mt-5 rounded-xl border border-[#E9E4DE] bg-white p-5">
-                <h3 className="font-bold text-[#7A1717]">
+              <div className="mt-5 rounded-xl border border-[#E2E8F0] bg-white p-5">
+                <h3 className="font-bold text-[#1D4ED8]">
                   Important Tracking Notice
                 </h3>
 
-                <p className="mt-2 leading-7 text-[#625B55]">
+                <p className="mt-2 leading-7 text-[#475569]">
                   The number of courier directory listings is
                   not the number of confirmed live tracking
                   integrations. We cannot guarantee a successful
@@ -383,7 +383,7 @@ export default function PrivacyPage() {
                 </p>
               </div>
 
-              <p className="mt-4 leading-8 text-[#625B55]">
+              <p className="mt-4 leading-8 text-[#475569]">
                 A tracking request may return no results,
                 incomplete information, an error, or an
                 unavailable status. Possible reasons include
@@ -404,14 +404,14 @@ export default function PrivacyPage() {
                 {section.paragraphs?.map((paragraph, index) => (
                   <p
                     key={index}
-                    className="mt-4 leading-8 text-[#625B55]"
+                    className="mt-4 leading-8 text-[#475569]"
                   >
                     {paragraph}
                   </p>
                 ))}
 
                 {section.bullets && (
-                  <ul className="mt-4 list-disc space-y-3 pl-6 leading-7 text-[#625B55]">
+                  <ul className="mt-4 list-disc space-y-3 pl-6 leading-7 text-[#475569]">
                     {section.bullets.map((bullet, index) => (
                       <li key={index}>{bullet}</li>
                     ))}
@@ -419,7 +419,7 @@ export default function PrivacyPage() {
                 )}
 
                 {section.ending && (
-                  <p className="mt-4 leading-8 text-[#625B55]">
+                  <p className="mt-4 leading-8 text-[#475569]">
                     {section.ending}
                   </p>
                 )}
@@ -427,12 +427,12 @@ export default function PrivacyPage() {
             ))}
 
             {/* 16. CONTACT */}
-            <section className="mt-10 border-t border-[#E9E4DE] pt-8">
+            <section className="mt-10 border-t border-[#E2E8F0] pt-8">
               <h2 className="text-2xl font-bold">
                 16. Contact Us
               </h2>
 
-              <p className="mt-4 leading-8 text-[#625B55]">
+              <p className="mt-4 leading-8 text-[#475569]">
                 For privacy questions, information requests,
                 or other enquiries about this policy, please
                 contact the TrackAllInOne team through our
@@ -441,19 +441,19 @@ export default function PrivacyPage() {
 
               <Link
                 href="/contact"
-                className="mt-5 inline-flex items-center gap-2 font-semibold text-[#7A1717] hover:underline"
+                className="mt-5 inline-flex items-center gap-2 font-semibold text-[#1D4ED8] hover:underline"
               >
                 Contact TrackAllInOne →
               </Link>
             </section>
 
             {/* RELATED POLICIES */}
-            <div className="mt-10 rounded-2xl border border-[#E9E4DE] bg-white p-5 sm:p-6">
+            <div className="mt-10 rounded-2xl border border-[#E2E8F0] bg-white p-5 sm:p-6">
               <h3 className="font-bold">
                 Related Website Information
               </h3>
 
-              <p className="mt-2 text-sm leading-7 text-[#71665E]">
+              <p className="mt-2 text-sm leading-7 text-[#64748B]">
                 You can also review our website terms and learn
                 more about the platform and its services.
               </p>
@@ -461,21 +461,21 @@ export default function PrivacyPage() {
               <div className="mt-4 flex flex-wrap gap-4 text-sm font-bold">
                 <Link
                   href="/terms"
-                  className="text-[#7A1717] hover:underline"
+                  className="text-[#1D4ED8] hover:underline"
                 >
                   Terms & Conditions →
                 </Link>
 
                 <Link
                   href="/about"
-                  className="text-[#7A1717] hover:underline"
+                  className="text-[#1D4ED8] hover:underline"
                 >
                   About Us →
                 </Link>
 
                 <Link
                   href="/contact"
-                  className="text-[#7A1717] hover:underline"
+                  className="text-[#1D4ED8] hover:underline"
                 >
                   Contact →
                 </Link>

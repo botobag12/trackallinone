@@ -22,14 +22,14 @@ export default function Breadcrumbs({ items = [] }) {
               className="flex items-center gap-2"
             >
               {index > 0 && (
-                <span className="text-[#A99B8C]" aria-hidden="true">
+                <span className="text-[#94A3B8]" aria-hidden="true">
                   /
                 </span>
               )}
 
               {isLast ? (
                 <span
-                  className="font-medium text-[#211D1A]"
+                  className="font-medium text-[#1E293B]"
                   aria-current="page"
                 >
                   {item.label}
@@ -37,7 +37,7 @@ export default function Breadcrumbs({ items = [] }) {
               ) : (
                 <Link
                   href={item.href}
-                  className="text-[#8A1717] transition-colors hover:text-[#5F1010] hover:underline"
+                  className="text-[#1D4ED8] transition-colors hover:text-[#1E40AF] hover:underline"
                 >
                   {item.label}
                 </Link>
