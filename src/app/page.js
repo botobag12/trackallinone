@@ -8,12 +8,50 @@ import { SELECTABLE_CARRIERS } from "universal-parcel-scraper";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 // How many couriers tracking covers. The scraper package lists
-// 785 selectable carriers; a few are disabled in the site's
-// Supabase courier_settings table. The site owner confirms 780
-// are enabled — that is the fallback below if the live count
-// cannot be fetched, so the tile shows the owner's figure
-// rather than disappearing.
-const TRACKING_COURIER_COUNT_FALLBACK = 780;
+// 785 selectable carriers and none is currently disabled in the
+// site's Supabase courier_settings table, so the live count is
+// 785. That is also the fallback below if the live count cannot
+// be fetched, so the tile shows the figure rather than
+// disappearing.
+const TRACKING_COURIER_COUNT_FALLBACK = 785;
+
+// Website courier IDs mapped to native scraper IDs — the same map
+// as src/app/api/courier/route.js and src/app/api/track/route.js.
+// The settings table is keyed by website ID, so catalog (scraper)
+// IDs are translated through the reverse map before lookup.
+const CARRIER_MAP = {
+  tcs: "tcs-pakistan",
+  leopards: "leopards-courier",
+  blueex: "blueex",
+  mp: "m-and-p",
+  "pakistan-post": "pakistan-post",
+  trax: "slgtrax",
+
+  usps: "usps",
+  fedex: "fedex",
+  ups: "ups",
+
+  dhl: "dhl",
+  aramex: "aramex",
+  "sf-express": "sf-express",
+
+  "royal-mail": "royal-mail",
+  evri: "evri",
+  dpd: "dpd-uk",
+  "canada-post": "canada-post",
+  "australia-post": "australia-post",
+  "japan-post": "japan-post",
+  "india-post": "india-post",
+  "poste-italiane": "poste-italiane",
+  correos: "correos-spain",
+};
+
+const REVERSE_CARRIER_MAP = Object.fromEntries(
+  Object.entries(CARRIER_MAP).map(([websiteId, scraperId]) => [
+    scraperId,
+    websiteId,
+  ])
+);
 
 // Keep the homepage statistics fresh: counts are re-fetched
 // at most once a minute (they change as scheduled posts go live).
@@ -41,8 +79,7 @@ export default async function HomePage() {
   // Sanity docs that are live right now (publishedAt <= now()).
   // If a count cannot be fetched, it stays null (guides,
   // articles) and the homepage omits that statistic instead of
-  // guessing; the courier count falls back to 780, the owner's
-  // confirmed figure.
+  // guessing; the courier count falls back to 785.
   const stats = {
     couriers: TRACKING_COURIER_COUNT_FALLBACK,
     guides: null,
@@ -52,7 +89,7 @@ export default async function HomePage() {
   try {
     // Bounded so a slow Supabase never holds up the homepage
     // render (or the build-time prerender) for long; on failure
-    // the 780 fallback below stands.
+    // the 785 fallback below stands.
     const { data: settings } = await supabaseAdmin
       .from("courier_settings")
       .select("courier_id, enabled")
@@ -62,12 +99,18 @@ export default async function HomePage() {
       const settingsMap = new Map(
         settings.map((item) => [item.courier_id, item.enabled])
       );
-      stats.couriers = SELECTABLE_CARRIERS.filter(
-        (carrier) => settingsMap.get(carrier.id) !== false
-      ).length;
+      // Settings are keyed by website courier ID (e.g. tcs), while
+      // the catalog uses scraper IDs (e.g. tcs-pakistan), so
+      // translate before looking up — the same pattern as
+      // /api/courier. A carrier without a setting is enabled by
+      // default.
+      stats.couriers = SELECTABLE_CARRIERS.filter((carrier) => {
+        const websiteId = REVERSE_CARRIER_MAP[carrier.id];
+        return !(websiteId && settingsMap.get(websiteId) === false);
+      }).length;
     }
   } catch {
-    // Keep the fallback 780.
+    // Keep the fallback 785.
   }
 
   try {

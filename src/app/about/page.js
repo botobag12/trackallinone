@@ -276,7 +276,7 @@ const developmentPlans = [
     number: "02",
     title: "Broader Tracking Coverage",
     description:
-      "Our directory includes around 780 courier and postal-service listings. An important development priority is to improve tracking coverage across this directory, progressively expanding the number of carriers for which useful tracking results can be retrieved.",
+      "Our directory includes around 785 courier and postal-service listings. An important development priority is to improve tracking coverage across this directory, progressively expanding the number of carriers for which useful tracking results can be retrieved.",
   },
   {
     number: "03",

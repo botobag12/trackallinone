@@ -6,6 +6,44 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+// Website courier IDs mapped to native scraper IDs — the same map
+// as src/app/api/courier/route.js and src/app/api/track/route.js.
+// The settings table is keyed by website ID, so catalog (scraper)
+// IDs are translated through the reverse map before lookup.
+const CARRIER_MAP = {
+  tcs: "tcs-pakistan",
+  leopards: "leopards-courier",
+  blueex: "blueex",
+  mp: "m-and-p",
+  "pakistan-post": "pakistan-post",
+  trax: "slgtrax",
+
+  usps: "usps",
+  fedex: "fedex",
+  ups: "ups",
+
+  dhl: "dhl",
+  aramex: "aramex",
+  "sf-express": "sf-express",
+
+  "royal-mail": "royal-mail",
+  evri: "evri",
+  dpd: "dpd-uk",
+  "canada-post": "canada-post",
+  "australia-post": "australia-post",
+  "japan-post": "japan-post",
+  "india-post": "india-post",
+  "poste-italiane": "poste-italiane",
+  correos: "correos-spain",
+};
+
+const REVERSE_CARRIER_MAP = Object.fromEntries(
+  Object.entries(CARRIER_MAP).map(([websiteId, scraperId]) => [
+    scraperId,
+    websiteId,
+  ])
+);
+
 export async function GET(request) {
   try {
     const { searchParams } = new URL(request.url);
@@ -39,10 +77,16 @@ export async function GET(request) {
 
     // Search only enabled couriers.
     // Couriers without a database setting are enabled by default.
+    // Settings are keyed by website courier ID (e.g. tcs), while
+    // the catalog uses scraper IDs (e.g. tcs-pakistan), so
+    // translate before looking up — the same pattern as
+    // /api/courier.
     const carriers = SELECTABLE_CARRIERS
       .filter((carrier) => {
-        const isEnabled =
-          settingsMap.get(carrier.id) !== false;
+        const websiteId = REVERSE_CARRIER_MAP[carrier.id];
+        const isEnabled = !(
+          websiteId && settingsMap.get(websiteId) === false
+        );
 
         if (!isEnabled) {
           return false;
