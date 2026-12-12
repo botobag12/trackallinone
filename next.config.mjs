@@ -5,11 +5,10 @@ const nextConfig = {
 
   // Permanent redirects for URLs that earned Search Console
   // impressions/clicks but now 404 (checked live 2026-12-12).
-  // Each points at the closest live equivalent. The Amazon and
-  // generic status-meaning clusters have no true equivalent yet —
-  // they redirect to the tracking homepage / guides index for now
-  // and are flagged for content recreation; remove those entries
-  // when real pages exist.
+  // Each points at the closest live equivalent. The Amazon cluster,
+  // generic how-to and status-meaning guides were recreated as real
+  // pages at their original URLs on 2026-12-12, so their stopgap
+  // redirects were removed.
   async redirects() {
     const permanent = (source, destination) => ({
       source,
@@ -18,25 +17,7 @@ const nextConfig = {
     });
 
     return [
-      // Amazon cluster — no Amazon courier/guide page exists yet.
-      permanent("/couriers/amazon", "/"),
-      permanent("/guides/how-to-track-an-amazon-package", "/"),
-      permanent("/guides/amazon-tracking-id-explained", "/"),
-
-      // Generic guides with a close live equivalent.
-      permanent(
-        "/guides/how-to-track-a-package",
-        "/guides/usps/how-to-track-a-package-in-the-usa"
-      ),
       permanent("/couriers/yodel", "/guides/countries/united-kingdom"),
-
-      // Status-meaning cluster — no generic equivalent yet.
-      permanent("/guides/what-does-in-transit-mean", "/guides"),
-      permanent("/guides/what-does-out-for-delivery-mean", "/guides"),
-      permanent(
-        "/guides/what-does-awaiting-delivery-scan-mean",
-        "/guides"
-      ),
 
       // USPS posts.
       permanent(

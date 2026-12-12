@@ -9,6 +9,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbList, faqPage } from "@/lib/structured-data";
 import ArticleTableOfContents from "./[slug]/ArticleTableOfContents";
+import ArticleView from "@/components/ArticleView";
 import ReadingProgress from "@/components/ReadingProgress";
 import { stripTitleSuffix } from "@/lib/metadata";
 
@@ -263,14 +264,93 @@ function SectionHeading({ eyebrow, title, description }) {
   );
 }
 
+/* General guide posts (courierId "general") live directly under
+   /guides/<slug> — e.g. /guides/how-to-track-a-package and the
+   status-meaning guides. This route's segment is a courier ID for
+   courier hubs; when it is not a courier, fall through to a
+   general post with that slug. */
+const GENERAL_POST_QUERY = `*[
+  _type == "post" &&
+  courierId == "general" &&
+  slug.current == $slug &&
+  defined(publishedAt) &&
+  publishedAt <= now()
+][0] {
+  _id,
+  title,
+  "slug": slug.current,
+  courierId,
+  excerpt,
+  mainImage {
+    asset->{ url },
+    alt
+  },
+  publishedAt,
+  updatedAt,
+  seoTitle,
+  seoDescription,
+  faqs[] { _key, question, answer },
+  body[]{
+    ...,
+    _type == "image" => {
+      ...,
+      "asset": asset->{
+        url
+      }
+    }
+  },
+  author->{ name },
+  categories[]->{ title, "slug": slug.current }
+}`;
+
+async function getGeneralPost(slug) {
+  return client.fetch(GENERAL_POST_QUERY, { slug });
+}
+
 export async function generateMetadata({ params }) {
   const { courier: courierId } = await params;
   const courier = couriers.find((item) => item.id === courierId);
 
   if (!courier) {
+    const article = await getGeneralPost(courierId);
+
+    if (!article) {
+      return {
+        title: "Guide Not Found",
+        robots: { index: false, follow: true },
+      };
+    }
+
+    const canonical =
+      `https://www.trackallinone.com/guides/${article.slug}`;
+    const title = stripTitleSuffix(
+      article.seoTitle || `${article.title} | TrackAllInOne`
+    );
+    const description =
+      article.seoDescription ||
+      article.excerpt ||
+      "Read this tracking guide on TrackAllInOne.";
+
     return {
-      title: "Guide Not Found",
-      robots: { index: false, follow: true },
+      title,
+      description,
+      alternates: { canonical },
+      openGraph: {
+        title,
+        description,
+        url: canonical,
+        type: "article",
+        publishedTime: article.publishedAt,
+        modifiedTime: article.updatedAt || article.publishedAt,
+        ...(article.mainImage?.asset?.url && {
+          images: [
+            {
+              url: article.mainImage.asset.url,
+              alt: article.mainImage.alt || article.title,
+            },
+          ],
+        }),
+      },
     };
   }
 
@@ -308,7 +388,34 @@ export default async function CourierGuidePage({ params }) {
   const { courier: courierId } = await params;
   const courier = couriers.find((item) => item.id === courierId);
 
-  if (!courier) notFound();
+  if (!courier) {
+    const article = await getGeneralPost(courierId);
+
+    if (!article) notFound();
+
+    return (
+      <ArticleView
+        article={article}
+        path={`/guides/${article.slug}`}
+        eyebrow="TRACKING GUIDE"
+        breadcrumbs={[
+          { label: "Guides", href: "/guides" },
+          { label: article.title },
+        ]}
+        schemaBreadcrumbs={[
+          { name: "Guides", path: "/guides" },
+          { name: article.title, path: `/guides/${article.slug}` },
+        ]}
+        sidebar={{
+          heading: "More tracking help",
+          text: "Explore courier tracking guides, status meanings and delivery help for 785 supported couriers.",
+          buttonHref: "/guides",
+          buttonLabel: "Browse tracking guides →",
+        }}
+        ratingSlug={`general/${article.slug}`}
+      />
+    );
+  }
 
   const [guide, articles] = await Promise.all([
     getCourierGuide(courierId),

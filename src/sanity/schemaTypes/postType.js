@@ -53,6 +53,7 @@ export const postType = defineType({
           { title: 'Correos', value: 'correos' },
           { title: 'GLS', value: 'gls' },
           { title: 'DPD Europe & UK', value: 'dpd' },
+          { title: 'General (not courier-specific)', value: 'general' },
         ],
       },
       validation: (Rule) => Rule.required(),
@@ -133,6 +134,35 @@ export const postType = defineType({
       title: 'Article Content',
       type: 'blockContent',
       validation: (Rule) => Rule.required(),
+    }),
+
+    defineField({
+      name: 'faqs',
+      title: 'Frequently Asked Questions',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'question',
+              title: 'Question',
+              type: 'string',
+              validation: (Rule) => Rule.required(),
+            }),
+            defineField({
+              name: 'answer',
+              title: 'Answer',
+              type: 'text',
+              rows: 4,
+              validation: (Rule) => Rule.required(),
+            }),
+          ],
+          preview: {
+            select: { title: 'question' },
+          },
+        }),
+      ],
     }),
   ],
 

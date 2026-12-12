@@ -16,6 +16,9 @@ export default async function sitemap() {
     "/privacy",
     "/terms",
     "/guides",
+    // Dedicated Amazon tracking page (not one of the 22 featured
+    // couriers, so it is not in the couriers list above).
+    "/couriers/amazon",
   ];
 
   // Static and code-driven pages have no reliable per-page modified date,
@@ -98,7 +101,11 @@ export default async function sitemap() {
   }));
 
   const articleUrls = articles.map((article) => ({
-    url: `${baseUrl}/guides/${article.courierId}/${article.slug}`,
+    // General posts (courierId "general") live at /guides/<slug>.
+    url:
+      article.courierId === "general"
+        ? `${baseUrl}/guides/${article.slug}`
+        : `${baseUrl}/guides/${article.courierId}/${article.slug}`,
     ...(article.lastModified
       ? { lastModified: new Date(article.lastModified) }
       : {}),

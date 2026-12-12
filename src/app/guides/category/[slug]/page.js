@@ -172,9 +172,12 @@ export default async function CategoryPage({ params }) {
               const courier = couriers.find(
                 (item) => item.id === article.courierId
               );
-              const courierName = courier?.name || "Courier Guide";
+              const courierName = courier?.name || "Tracking Guide";
+              // General posts live at /guides/<slug>.
               const articleUrl =
-                `/guides/${article.courierId}/${article.slug}`;
+                article.courierId === "general"
+                  ? `/guides/${article.slug}`
+                  : `/guides/${article.courierId}/${article.slug}`;
 
               return (
                 <article className={styles.articleCard} key={article._id}>
