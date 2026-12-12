@@ -18,19 +18,18 @@ export default async function sitemap() {
     "/guides",
   ];
 
+  // Static and code-driven pages have no reliable per-page modified date,
+  // so omit lastModified rather than stamping every build/regeneration time.
   const staticUrls = staticPages.map((path) => ({
     url: `${baseUrl}${path}`,
-    lastModified: new Date(),
   }));
 
   const courierUrls = couriers.map((courier) => ({
     url: `${baseUrl}/couriers/${courier.id}`,
-    lastModified: new Date(),
   }));
 
   const guideHubUrls = couriers.map((courier) => ({
     url: `${baseUrl}/guides/${courier.id}`,
-    lastModified: new Date(),
   }));
 
   // Fetch published articles from Sanity.
@@ -50,7 +49,11 @@ export default async function sitemap() {
         courierId,
         "lastModified": _updatedAt
       }`,
-      { now: new Date().toISOString() }
+      { now: new Date().toISOString() },
+      // Match the country/category pages: without an explicit fetch
+      // revalidation window, the Sanity response can stay cached from
+      // build time even though the route itself revalidates hourly.
+      { next: { revalidate: 3600 } }
     );
   } catch (error) {
     console.error("Could not fetch Sanity articles for sitemap:", error);
@@ -60,7 +63,6 @@ export default async function sitemap() {
   const categoryUrls = ["tracking-guides", "technical-support"].map(
     (slug) => ({
       url: `${baseUrl}/guides/category/${slug}`,
-      lastModified: new Date(),
     })
   );
 
@@ -81,7 +83,8 @@ export default async function sitemap() {
         "slug": slug.current,
         "lastModified": _updatedAt
       }`,
-      { now: new Date().toISOString() }
+      { now: new Date().toISOString() },
+      { next: { revalidate: 3600 } }
     );
   } catch (error) {
     console.error("Could not fetch Sanity country guides for sitemap:", error);
@@ -89,12 +92,16 @@ export default async function sitemap() {
 
   const countryGuideUrls = countryGuides.map((guide) => ({
     url: `${baseUrl}/guides/countries/${guide.slug}`,
-    lastModified: new Date(guide.lastModified || new Date()),
+    ...(guide.lastModified
+      ? { lastModified: new Date(guide.lastModified) }
+      : {}),
   }));
 
   const articleUrls = articles.map((article) => ({
     url: `${baseUrl}/guides/${article.courierId}/${article.slug}`,
-    lastModified: new Date(article.lastModified || new Date()),
+    ...(article.lastModified
+      ? { lastModified: new Date(article.lastModified) }
+      : {}),
   }));
 
   return [
