@@ -1,6 +1,7 @@
 
 import couriers from "@/data/couriers";
 import { client } from "@/sanity/lib/client";
+import { articlePath } from "@/lib/article-url";
 
 // Refresh the sitemap at least once per hour.
 export const revalidate = 3600;
@@ -101,11 +102,7 @@ export default async function sitemap() {
   }));
 
   const articleUrls = articles.map((article) => ({
-    // General posts (courierId "general") live at /guides/<slug>.
-    url:
-      article.courierId === "general"
-        ? `${baseUrl}/guides/${article.slug}`
-        : `${baseUrl}/guides/${article.courierId}/${article.slug}`,
+    url: `${baseUrl}${articlePath(article)}`,
     ...(article.lastModified
       ? { lastModified: new Date(article.lastModified) }
       : {}),

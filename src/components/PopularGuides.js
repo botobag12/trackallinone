@@ -2,6 +2,7 @@ import Link from "next/link";
 import { client } from "@/sanity/lib/client";
 import couriers from "@/data/couriers";
 import Reveal from "@/components/Reveal";
+import { articlePath } from "@/lib/article-url";
 import styles from "@/app/guides/guides.module.css";
 
 /**
@@ -93,7 +94,7 @@ export default async function PopularGuides() {
         {ordered.map((article, index) => {
           const courier = couriers.find((item) => item.id === article.courierId);
           const courierName = courier?.name || "Courier Guide";
-          const articleUrl = `/guides/${article.courierId}/${article.slug}`;
+          const articleUrl = articlePath(article);
 
           return (
             <Reveal

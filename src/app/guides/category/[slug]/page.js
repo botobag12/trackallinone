@@ -7,6 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { breadcrumbList } from "@/lib/structured-data";
 import styles from "@/app/guides/guides.module.css";
 import { stripTitleSuffix } from "@/lib/metadata";
+import { articlePath } from "@/lib/article-url";
 
 export const revalidate = 60;
 export const dynamicParams = true;
@@ -173,11 +174,7 @@ export default async function CategoryPage({ params }) {
                 (item) => item.id === article.courierId
               );
               const courierName = courier?.name || "Tracking Guide";
-              // General posts live at /guides/<slug>.
-              const articleUrl =
-                article.courierId === "general"
-                  ? `/guides/${article.slug}`
-                  : `/guides/${article.courierId}/${article.slug}`;
+              const articleUrl = articlePath(article);
 
               return (
                 <article className={styles.articleCard} key={article._id}>
