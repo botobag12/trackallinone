@@ -2,44 +2,13 @@
 import { SELECTABLE_CARRIERS } from "universal-parcel-scraper";
 
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { REVERSE_CARRIER_MAP } from "@/lib/tracking/carrier-map";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-// Website courier IDs mapped to native scraper IDs.
-const CARRIER_MAP = {
-  tcs: "tcs-pakistan",
-  leopards: "leopards-courier",
-  blueex: "blueex",
-  mp: "m-and-p",
-  "pakistan-post": "pakistan-post",
-  trax: "slgtrax",
-
-  usps: "usps",
-  fedex: "fedex",
-  ups: "ups",
-
-  dhl: "dhl",
-  aramex: "aramex",
-  "sf-express": "sf-express",
-
-  "royal-mail": "royal-mail",
-  evri: "evri",
-  dpd: "dpd-uk",
-  "canada-post": "canada-post",
-  "australia-post": "australia-post",
-  "japan-post": "japan-post",
-  "india-post": "india-post",
-  "poste-italiane": "poste-italiane",
-  correos: "correos-spain",
-};
-
-const REVERSE_CARRIER_MAP = Object.fromEntries(
-  Object.entries(CARRIER_MAP).map(([websiteId, scraperId]) => [
-    scraperId,
-    websiteId,
-  ])
-);
+// Catalog IDs are translated to website courier IDs through the
+// shared reverse map (src/lib/tracking/carrier-map.js).
 
 export async function GET(request) {
   try {

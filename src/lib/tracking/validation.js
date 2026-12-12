@@ -26,7 +26,8 @@ export function validateTrackingNumber(value) {
 
 export function validateCarrierFields(
   carrier,
-  carrierFields = {}
+  carrierFields = {},
+  options = {}
 ) {
   if (!carrier) {
     return { valid: true };
@@ -36,8 +37,25 @@ export function validateCarrierFields(
     carrier.capabilities?.tracking?.requirements || [];
 
   for (const requirement of requirements) {
+    // Featured-courier selections resolve to a catalog variant
+    // server-side (e.g. GLS -> gls-de) and the tracking bar has no
+    // extra-field inputs for featured picks, so a missing required
+    // field must not hard-fail the lookup: the adapter/provider
+    // chain still runs and may answer without it. Catalog picks
+    // keep strict validation. A field that IS supplied is always
+    // validated below.
     if (requirement.required === false) {
       continue;
+    }
+
+    if (options.optionalRequirements === true) {
+      const supplied =
+        typeof carrierFields[requirement.field] === "string" &&
+        carrierFields[requirement.field].trim();
+
+      if (!supplied) {
+        continue;
+      }
     }
 
     const fieldName = requirement.field;

@@ -5,48 +5,24 @@ import {
 import { createHmac, randomUUID } from "node:crypto";
 import { SELECTABLE_CARRIERS } from "universal-parcel-scraper";
 
-import { trackShipment } from "@/lib/tracking/scraper";
+import {
+  trackShipment,
+  detectShipmentCarrier,
+  recognizeShipmentCarrier,
+} from "@/lib/tracking/scraper";
+import {
+  CARRIER_MAP,
+  REVERSE_CARRIER_MAP,
+  DPD_CARRIER_IDS,
+  GLS_CARRIER_IDS,
+  getWebsiteCarrierId,
+  isFeaturedCarrierId,
+  resolveDhlCarrierId,
+} from "@/lib/tracking/carrier-map";
 import { normalizeTrackingResult } from "@/lib/tracking/normalize";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 
 export const runtime = "nodejs";
-
-// Website courier IDs mapped to exact scraper catalog IDs.
-const CARRIER_MAP = {
-  tcs: "tcs-pakistan",
-  leopards: "leopards-courier",
-  blueex: "blueex",
-  mp: "m-and-p",
-  "pakistan-post": "pakistan-post",
-  trax: "slgtrax",
-
-  usps: "usps",
-  fedex: "fedex",
-  ups: "ups",
-
-  dhl: "dhl",
-  aramex: "aramex",
-  "sf-express": "sf-express",
-
-  "royal-mail": "royal-mail",
-  evri: "evri",
-  "canada-post": "canada-post",
-  "australia-post": "australia-post",
-  "japan-post": "japan-post",
-  "india-post": "india-post",
-  "poste-italiane": "poste-italiane",
-  correos: "correos-spain",
-
-  dpd: "dpd-uk",
-};
-
-// Reverse mapping for detected scraper carrier IDs.
-const REVERSE_CARRIER_MAP = Object.fromEntries(
-  Object.entries(CARRIER_MAP).map(([websiteId, scraperId]) => [
-    scraperId,
-    websiteId,
-  ])
-);
 
 function hasUsefulTrackingData(result) {
   if (!result || result.success !== true) {
@@ -120,11 +96,6 @@ function mapErrorCategory(kind) {
   return categories[kind] || "provider_error";
 }
 
-function getWebsiteCarrierId(scraperCarrierId) {
-  if (!scraperCarrierId) return null;
-
-  return REVERSE_CARRIER_MAP[scraperCarrierId] || null;
-}
 function getAnalyticsCourierId(carrierValue, fallbackCourierId) {
   // Only accept a recognized courier, never a provider name.
   return (
@@ -152,6 +123,89 @@ function getDetectedCarrierId(carrierValue) {
   return match
     ? getWebsiteCarrierId(match.id)
     : null;
+}
+
+/**
+ * Resolve a featured courier family (DPD, DHL, GLS) to the catalog
+ * variant that matches the tracking number, instead of forcing one
+ * country/division adapter for every number:
+ * - DHL by number format (Express waybill vs Paket vs eCommerce).
+ * - DPD by offline detection preference, then a capped online
+ *   recognition round filtered to DPD variants, falling back to
+ *   DPD UK (the previous behaviour) when nothing identifies the
+ *   country. Catalog "dpd" is DPD Switzerland, so detection
+ *   candidates alone would misroute to Switzerland.
+ * - GLS by detection when it names a variant, else gls-de, whose
+ *   group recipient service covers the GLS network. There is no
+ *   generic "gls" catalog entry, so featured GLS previously
+ *   returned "carrier not supported".
+ * Other featured couriers keep their CARRIER_MAP default. Catalog
+ * selections (e.g. dpd-de picked from search) never reach here:
+ * they are already exact variants.
+ */
+async function resolveFeaturedCarrierId(websiteCarrierId, trackingNumber) {
+  const fallback = CARRIER_MAP[websiteCarrierId];
+
+  if (!["dpd", "dhl", "gls"].includes(websiteCarrierId)) {
+    return fallback;
+  }
+
+  let detection = null;
+
+  try {
+    detection = detectShipmentCarrier(trackingNumber);
+  } catch {
+    detection = null;
+  }
+
+  if (websiteCarrierId === "dhl") {
+    return resolveDhlCarrierId(trackingNumber, detection);
+  }
+
+  const familyIds =
+    websiteCarrierId === "dpd" ? DPD_CARRIER_IDS : GLS_CARRIER_IDS;
+
+  const preferred = (detection?.preferred || []).find((id) =>
+    familyIds.includes(id)
+  );
+
+  if (preferred) {
+    return preferred;
+  }
+
+  if (detection?.carrier && familyIds.includes(detection.carrier)) {
+    return detection.carrier;
+  }
+
+  const candidates = (detection?.candidates || []).filter((id) =>
+    familyIds.includes(id)
+  );
+
+  if (websiteCarrierId === "dpd" && candidates.length > 0) {
+    try {
+      // Capped well below the library's 10s recognition default so
+      // variant resolution cannot eat the lookup budget.
+      const recognition = await recognizeShipmentCarrier(trackingNumber, {
+        budgetMs: 5000,
+      });
+
+      if (recognition?.carrier && familyIds.includes(recognition.carrier)) {
+        return recognition.carrier;
+      }
+
+      const choice = (recognition?.choices || []).find((id) =>
+        familyIds.includes(id)
+      );
+
+      if (choice) {
+        return choice;
+      }
+    } catch {
+      // Recognition is best-effort; fall through to the default.
+    }
+  }
+
+  return fallback;
 }
 
 // Store analytics without interrupting the tracking operation.
@@ -262,29 +316,56 @@ courier_id: getAnalyticsCourierId(
       });
     }
 
-    // Save a fallback failure record if the package threw
-    // an exception without providing telemetry.
-    if (
-      fallbackError &&
-      attemptRows.length === 0
-    ) {
-      const kind = getFailureKind(fallbackError);
+    // Save fallback failure records if the package threw an
+    // exception without providing telemetry. Some adapters throw
+    // before the recorder sees any step, which previously made
+    // those attempts invisible in the admin (e.g. 29 USPS requests
+    // showing only 3 attempts). The thrown error still carries a
+    // per-source attempts list, so record one row per source.
+    if (fallbackError && attemptRows.length === 0) {
+      const errorAttempts = Array.isArray(fallbackError.attempts)
+        ? fallbackError.attempts
+        : [];
 
-      attemptRows.push({
-        request_id: requestId,
-        attempt_type: attemptType,
-attempt_stage: "scraper_error",
-        courier_id: getAnalyticsCourierId(
-  fallbackError?.attempts?.at(-1)?.carrier,
-  finalCourierId || detectedCarrierId || requestedCarrierId
-),
-        success: false,
-        response_time_ms: Math.round(responseTime || 0),
-        failure_reason: kind,
-        provider_name: null,
-        error_category: mapErrorCategory(kind),
-        error_name: fallbackError.name || "Error",
-      });
+      if (errorAttempts.length > 0) {
+        for (const attempt of errorAttempts) {
+          const kind = attempt.kind || getFailureKind(fallbackError);
+
+          attemptRows.push({
+            request_id: requestId,
+            attempt_type: attemptType,
+            attempt_stage: "scraper_error",
+            courier_id: getAnalyticsCourierId(
+              attempt.carrier,
+              finalCourierId || detectedCarrierId || requestedCarrierId
+            ),
+            success: false,
+            response_time_ms: Math.round(attempt.durationMs || 0),
+            failure_reason: kind,
+            provider_name: attempt.source || attempt.step || null,
+            error_category: mapErrorCategory(kind),
+            error_name: fallbackError.name || "Error",
+          });
+        }
+      } else {
+        const kind = getFailureKind(fallbackError);
+
+        attemptRows.push({
+          request_id: requestId,
+          attempt_type: attemptType,
+          attempt_stage: "scraper_error",
+          courier_id: getAnalyticsCourierId(
+            fallbackError?.attempts?.at(-1)?.carrier,
+            finalCourierId || detectedCarrierId || requestedCarrierId
+          ),
+          success: false,
+          response_time_ms: Math.round(responseTime || 0),
+          failure_reason: kind,
+          provider_name: null,
+          error_category: mapErrorCategory(kind),
+          error_name: fallbackError.name || "Error",
+        });
+      }
     }
 
     if (attemptRows.length > 0) {
@@ -367,11 +448,17 @@ const carrierId =
 let selectedCarrier = null;
 let scraperCarrierId = null;
 let websiteCarrierId = null;
+let featuredSelection = false;
 
 if (carrierId) {
-  // Accept native scraper IDs.
-  // Also retain compatibility with older website IDs.
-  scraperCarrierId = CARRIER_MAP[carrierId] || carrierId;
+  // Featured website courier IDs (e.g. "dpd") resolve to the
+  // catalog variant matching the number; catalog IDs picked from
+  // search (e.g. "dpd-de") pass through unchanged.
+  featuredSelection = isFeaturedCarrierId(carrierId);
+
+  scraperCarrierId = featuredSelection
+    ? await resolveFeaturedCarrierId(carrierId, trackingNumber)
+    : carrierId;
 
   selectedCarrier = SELECTABLE_CARRIERS.find(
     (item) =>
@@ -390,8 +477,11 @@ if (carrierId) {
   }
 
   // Convert to a website ID only when this carrier
-  // belongs to our featured courier list.
-  websiteCarrierId = getWebsiteCarrierId(scraperCarrierId);
+  // belongs to our featured courier list (including family
+  // variants such as dpd-de or dhl-express).
+  websiteCarrierId = featuredSelection
+    ? carrierId
+    : getWebsiteCarrierId(scraperCarrierId);
 
   // Only featured couriers have website admin settings.
   if (websiteCarrierId) {
@@ -440,7 +530,12 @@ const carrierFields =
 
 const carrierValidation = validateCarrierFields(
   selectedCarrier,
-  carrierFields
+  carrierFields,
+  // Featured picks resolve to a catalog variant server-side and
+  // the tracking bar collects no extra fields for them, so a
+  // variant's required field (e.g. GLS postcode) must not
+  // hard-fail the lookup. Catalog picks stay strict.
+  { optionalRequirements: featuredSelection }
 );
 
 if (!carrierValidation.valid) {
@@ -499,8 +594,11 @@ if (!carrierValidation.valid) {
         trackingResponse.carrier
       );
 
+      // Attribute the request to the featured courier when the
+      // lookup ran against one of its variants, matching how
+      // attempt rows are attributed, so admin panels reconcile.
       const finalCourierId =
-        carrierId || detectedCarrierId;
+        websiteCarrierId || carrierId || detectedCarrierId;
 
       const finalProvider =
         trackingResponse.source ||
@@ -615,7 +713,8 @@ if (!carrierValidation.valid) {
         trackingNumber,
         requestedCarrierId: carrierId || null,
         detectedCarrierId,
-        finalCourierId: carrierId || detectedCarrierId,
+        finalCourierId:
+          websiteCarrierId || carrierId || detectedCarrierId,
         finalProvider: telemetry.lookups.at(-1)?.finalStep || null,
         attemptType,
         success: false,

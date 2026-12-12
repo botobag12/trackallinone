@@ -1,12 +1,21 @@
 
 import { createTracker } from "universal-parcel-scraper/node";
 
-const providers = [
-  "ParcelsApp",
+// Universal providers asked after the direct carrier adapter.
+// ParcelsApp and 17TRACK were removed on 2026-12-12 (owner-approved
+// Stage A fix): ParcelsApp's protocol returned no history in 71/71
+// production attempts while burning up to 45s of the lookup budget
+// before Ship24 was asked, and 17TRACK is browser-service-only in
+// this library, so without a TRAWL service every attempt failed
+// instantly (0/68). Ship24 is the working aggregator; UPU covers
+// checksum-valid S10 postal numbers. Historical analytics rows that
+// name the removed providers remain readable in the admin.
+export const TRACKING_PROVIDERS = [
   "Ship24",
-  "17TRACK",
   "UPU",
 ];
+
+const providers = TRACKING_PROVIDERS;
 
 // Cache the asynchronous Chromium extraction for warm Vercel instances.
 let vercelChromiumPathPromise;
@@ -105,12 +114,13 @@ export function detectShipmentCarrier(input) {
 }
 
 /**
- * Find possible carrier matches.
+ * Find possible carrier matches. `context` may carry a budgetMs
+ * cap for the recognition round (library default is 10s).
  */
-export async function recognizeShipmentCarrier(input) {
+export async function recognizeShipmentCarrier(input, context = {}) {
   if (typeof input !== "string" || !input.trim()) {
     throw new Error("Tracking input is required.");
   }
 
-  return tracker.recognize(input.trim());
+  return tracker.recognize(input.trim(), context);
 }

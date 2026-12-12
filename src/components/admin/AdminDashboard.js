@@ -729,6 +729,29 @@ export default function AdminDashboard({
 
   // Tracking requests section
   function renderRequests() {
+    const requests = analytics?.requests || [];
+
+    const filteredRequests = requests.filter((request) => {
+      const searchText = search.trim().toLowerCase();
+
+      if (!searchText) return true;
+
+      return [
+        request.id,
+        request.courierName,
+        request.courierId,
+        request.method,
+        request.trackingNumberMasked,
+        request.finalProvider,
+        request.success ? "success successful" : "failed failure",
+        request.failureReason,
+      ]
+        .filter(Boolean)
+        .some((value) =>
+          String(value).toLowerCase().includes(searchText)
+        );
+    });
+
     return (
       <div className="space-y-6">
         <SectionHeading
@@ -736,13 +759,22 @@ export default function AdminDashboard({
           description="Review and search logical tracking requests received by your platform."
         />
 
+        {analyticsError && (
+          <div
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700"
+          >
+            {analyticsError}
+          </div>
+        )}
+
         <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <div className="flex flex-col gap-3 sm:flex-row">
             <input
               type="search"
               value={search}
               onChange={(event) => setSearch(event.target.value)}
-              placeholder="Search requests..."
+              placeholder="Search courier, tracking number, status..."
               className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-[#8B0000]"
             />
 
@@ -759,28 +791,81 @@ export default function AdminDashboard({
           </div>
 
           <div className="mt-5 overflow-x-auto">
-            <table className="w-full min-w-[700px] text-left text-sm">
-              <thead className="bg-gray-50 text-xs uppercase text-gray-500">
-                <tr>
-                  <th className="px-4 py-4">Request ID</th>
-                  <th className="px-4 py-4">Date</th>
-                  <th className="px-4 py-4">Method</th>
-                  <th className="px-4 py-4">Courier</th>
-                  <th className="px-4 py-4">Result</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td colSpan="5">
-                    <EmptyState
-                      title="No requests available"
-                      description="Request records will be loaded from Supabase here."
-                    />
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+            {analyticsLoading ? (
+              <div className="p-10 text-center text-sm text-gray-500">
+                Loading tracking requests...
+              </div>
+            ) : filteredRequests.length === 0 ? (
+              <EmptyState
+                title={
+                  requests.length
+                    ? "No matching requests"
+                    : "No requests available"
+                }
+                description={
+                  requests.length
+                    ? "Try another search term."
+                    : "Tracking requests will appear here when they are recorded."
+                }
+              />
+            ) : (
+              <table className="w-full min-w-[900px] text-left text-sm">
+                <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+                  <tr>
+                    <th className="px-4 py-4">Date</th>
+                    <th className="px-4 py-4">Tracking Number</th>
+                    <th className="px-4 py-4">Method</th>
+                    <th className="px-4 py-4">Courier</th>
+                    <th className="px-4 py-4">Result</th>
+                    <th className="px-4 py-4">Duration</th>
+                    <th className="px-4 py-4">Failure Reason</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100">
+                  {filteredRequests.map((request) => (
+                    <tr key={request.id} className="hover:bg-gray-50">
+                      <td className="whitespace-nowrap px-4 py-4 text-gray-600">
+                        {formatDate(request.createdAt)}
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-4 font-mono text-xs text-gray-700">
+                        {request.trackingNumberMasked || "—"}
+                      </td>
+                      <td className="px-4 py-4 capitalize text-gray-600">
+                        {request.method || "—"}
+                      </td>
+                      <td className="px-4 py-4 font-semibold text-gray-800">
+                        {request.courierName}
+                      </td>
+                      <td className="px-4 py-4">
+                        <span
+                          className={`inline-flex rounded-full px-3 py-1 text-xs font-semibold ${
+                            request.success
+                              ? "bg-green-50 text-green-700"
+                              : "bg-red-50 text-red-700"
+                          }`}
+                        >
+                          {request.success ? "Successful" : "Failed"}
+                        </span>
+                      </td>
+                      <td className="whitespace-nowrap px-4 py-4 text-gray-600">
+                        {formatResponseTime(request.durationMs)}
+                      </td>
+                      <td className="max-w-xs px-4 py-4 text-gray-600">
+                        {request.failureReason || "—"}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
           </div>
+
+          {!analyticsLoading && filteredRequests.length > 0 && (
+            <p className="mt-4 text-xs text-gray-500">
+              Showing {filteredRequests.length} of {requests.length}{" "}
+              most recent requests in the selected period.
+            </p>
+          )}
         </div>
       </div>
     );

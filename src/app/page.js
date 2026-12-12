@@ -6,6 +6,7 @@ import PopularGuides from "@/components/PopularGuides";
 import { client } from "@/sanity/lib/client";
 import { SELECTABLE_CARRIERS } from "universal-parcel-scraper";
 import { supabaseAdmin } from "@/lib/supabase/admin";
+import { REVERSE_CARRIER_MAP } from "@/lib/tracking/carrier-map";
 
 // How many couriers tracking covers. The scraper package lists
 // 785 selectable carriers and none is currently disabled in the
@@ -15,43 +16,9 @@ import { supabaseAdmin } from "@/lib/supabase/admin";
 // disappearing.
 const TRACKING_COURIER_COUNT_FALLBACK = 785;
 
-// Website courier IDs mapped to native scraper IDs — the same map
-// as src/app/api/courier/route.js and src/app/api/track/route.js.
-// The settings table is keyed by website ID, so catalog (scraper)
-// IDs are translated through the reverse map before lookup.
-const CARRIER_MAP = {
-  tcs: "tcs-pakistan",
-  leopards: "leopards-courier",
-  blueex: "blueex",
-  mp: "m-and-p",
-  "pakistan-post": "pakistan-post",
-  trax: "slgtrax",
-
-  usps: "usps",
-  fedex: "fedex",
-  ups: "ups",
-
-  dhl: "dhl",
-  aramex: "aramex",
-  "sf-express": "sf-express",
-
-  "royal-mail": "royal-mail",
-  evri: "evri",
-  dpd: "dpd-uk",
-  "canada-post": "canada-post",
-  "australia-post": "australia-post",
-  "japan-post": "japan-post",
-  "india-post": "india-post",
-  "poste-italiane": "poste-italiane",
-  correos: "correos-spain",
-};
-
-const REVERSE_CARRIER_MAP = Object.fromEntries(
-  Object.entries(CARRIER_MAP).map(([websiteId, scraperId]) => [
-    scraperId,
-    websiteId,
-  ])
-);
+// The settings table is keyed by website courier ID, so catalog
+// IDs are translated through the shared reverse map before lookup
+// (src/lib/tracking/carrier-map.js).
 
 // Keep the homepage statistics fresh: counts are re-fetched
 // at most once a minute (they change as scheduled posts go live).

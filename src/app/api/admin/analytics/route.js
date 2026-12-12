@@ -1,8 +1,16 @@
 
 import { SELECTABLE_CARRIERS } from "universal-parcel-scraper";
 
+import couriers from "@/data/couriers";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { getAdminUser } from "@/lib/supabase/admin-auth";
+import {
+  CARRIER_MAP,
+  REVERSE_CARRIER_MAP,
+  DPD_CARRIER_IDS,
+  DHL_CARRIER_IDS,
+  GLS_CARRIER_IDS,
+} from "@/lib/tracking/carrier-map";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -48,6 +56,43 @@ function calculateAverage(values) {
   );
 }
 
+// Request rows store featured website IDs (e.g. "tcs", "dpd") while
+// the dashboard filter lists catalog IDs (e.g. "tcs-pakistan",
+// "dpd-de"), and historical attempt rows may carry either form.
+// Expand a filter value to every ID that represents the same
+// courier so panels reconcile instead of silently matching nothing.
+function expandCourierFilterIds(courierId) {
+  if (!courierId) return [];
+
+  const ids = new Set([courierId]);
+
+  if (CARRIER_MAP[courierId]) {
+    ids.add(CARRIER_MAP[courierId]);
+  }
+
+  if (REVERSE_CARRIER_MAP[courierId]) {
+    ids.add(REVERSE_CARRIER_MAP[courierId]);
+  }
+
+  const families = {
+    dpd: DPD_CARRIER_IDS,
+    dhl: DHL_CARRIER_IDS,
+    gls: GLS_CARRIER_IDS,
+  };
+
+  for (const variantId of families[courierId] || []) {
+    ids.add(variantId);
+  }
+
+  const featuredId = REVERSE_CARRIER_MAP[courierId];
+
+  for (const variantId of families[featuredId] || []) {
+    ids.add(variantId);
+  }
+
+  return Array.from(ids);
+}
+
 export async function GET(request) {
   try {
     // 1. Verify administrator access.
@@ -88,18 +133,20 @@ export async function GET(request) {
       Date.now() - days * 24 * 60 * 60 * 1000
     ).toISOString();
 
+    const courierFilterIds = expandCourierFilterIds(courierId);
+
     // 3. Load tracking requests.
     const requests = await fetchAllRows(() => {
       let query = supabaseAdmin
         .from("tracking_requests")
         .select(
-          "id, created_at, final_success, final_method, final_courier_id, total_duration_ms, failure_reason"
+          "id, created_at, final_success, final_method, final_courier_id, total_duration_ms, failure_reason, tracking_number_masked, requested_carrier_id, detected_carrier_id, final_provider"
         )
         .gte("created_at", startDate)
         .order("created_at", { ascending: false });
 
-      if (courierId) {
-        query = query.eq("final_courier_id", courierId);
+      if (courierFilterIds.length > 0) {
+        query = query.in("final_courier_id", courierFilterIds);
       }
 
       return query;
@@ -115,8 +162,8 @@ export async function GET(request) {
         .gte("attempted_at", startDate)
         .order("attempted_at", { ascending: false });
 
-      if (courierId) {
-        query = query.eq("courier_id", courierId);
+      if (courierFilterIds.length > 0) {
+        query = query.in("courier_id", courierFilterIds);
       }
 
       return query;
@@ -252,6 +299,14 @@ const carrierNames = new Map(
   ])
 );
 
+// Attempt rows are attributed to featured website IDs (e.g. "tcs",
+// "dpd"), which are not catalog IDs, so add featured names too.
+// Historical rows naming removed providers (ParcelsApp, 17TRACK)
+// keep displaying under their stored ID.
+for (const courier of couriers) {
+  carrierNames.set(courier.id, courier.name);
+}
+
 const courierMap = new Map();
 
 for (const attempt of uniqueAttempts) {
@@ -359,10 +414,38 @@ const failureReasons = Array.from(reasonMap.entries())
         failedAttempts,
         averageResponseTime,
       },
-    availableCouriers: SELECTABLE_CARRIERS.map((carrier) => ({
-  id: carrier.id,
-  name: carrier.name,
-})),
+    // Latest logical requests for the Tracking Requests section,
+    // which previously rendered a hard-coded empty state.
+    requests: requests.slice(0, 100).map((item) => ({
+      id: item.id,
+      createdAt: item.created_at,
+      success: item.final_success,
+      method: item.final_method,
+      courierId: item.final_courier_id,
+      courierName:
+        carrierNames.get(item.final_courier_id) ||
+        item.final_courier_id ||
+        "Automatic detection",
+      requestedCarrierId: item.requested_carrier_id,
+      detectedCarrierId: item.detected_carrier_id,
+      finalProvider: item.final_provider,
+      trackingNumberMasked: item.tracking_number_masked,
+      durationMs: item.total_duration_ms,
+      failureReason: item.failure_reason,
+    })),
+    availableCouriers: [
+      ...couriers.map((courier) => ({
+        id: courier.id,
+        name: courier.name,
+      })),
+      ...SELECTABLE_CARRIERS.filter(
+        (carrier) =>
+          !couriers.some((courier) => courier.id === carrier.id)
+      ).map((carrier) => ({
+        id: carrier.id,
+        name: carrier.name,
+      })),
+    ],
 dailyTrend,
 couriers,
 failureReasons,
