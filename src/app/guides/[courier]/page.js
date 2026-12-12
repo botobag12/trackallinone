@@ -6,6 +6,8 @@ import { client } from "@/sanity/lib/client";
 import couriers from "@/data/couriers";
 import styles from "../guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbList, faqPage } from "@/lib/structured-data";
 import ArticleTableOfContents from "./[slug]/ArticleTableOfContents";
 import ReadingProgress from "@/components/ReadingProgress";
 import { stripTitleSuffix } from "@/lib/metadata";
@@ -397,6 +399,16 @@ export default async function CourierGuidePage({ params }) {
   return (
     <main className={styles.page}>
       <ReadingProgress />
+      <JsonLd
+        data={[
+          breadcrumbList([
+            { name: "Guides", path: "/guides" },
+            { name: courier.name, path: `/guides/${courier.id}` },
+          ]),
+          faqPage(guide?.faqs),
+        ]}
+      />
+
       <Breadcrumbs
         items={[
           { label: "Guides", href: "/guides" },

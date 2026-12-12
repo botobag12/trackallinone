@@ -8,6 +8,8 @@ import ArticleTableOfContents from "./ArticleTableOfContents";
 import ArticleRating from "@/components/ArticleRating";
 import ReadingProgress from "@/components/ReadingProgress";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import { article as articleSchema, breadcrumbList } from "@/lib/structured-data";
 import { stripTitleSuffix } from "@/lib/metadata";
 const ARTICLE_QUERY = `*[
   _type == "post" &&
@@ -250,6 +252,27 @@ export default async function ArticlePage({ params }) {
   return (
     <main className={styles.articlePage}>
       <ReadingProgress />
+      <JsonLd
+        data={[
+          breadcrumbList([
+            { name: "Guides", path: "/guides" },
+            { name: courier.name, path: `/guides/${courier.id}` },
+            {
+              name: article.title,
+              path: `/guides/${courier.id}/${article.slug}`,
+            },
+          ]),
+          articleSchema({
+            headline: article.title,
+            description: article.seoDescription || article.excerpt,
+            path: `/guides/${courier.id}/${article.slug}`,
+            imageUrl,
+            datePublished: article.publishedAt,
+            dateModified: article.updatedAt || article.publishedAt,
+          }),
+        ]}
+      />
+
       <Breadcrumbs
   items={[
     { label: "Guides", href: "/guides" },

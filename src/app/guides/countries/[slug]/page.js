@@ -6,6 +6,8 @@ import { client } from "@/sanity/lib/client";
 import { countries, getCountryBySlug } from "@/data/countries";
 import couriers from "@/data/couriers";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbList } from "@/lib/structured-data";
 import styles from "./country-page.module.css";
 import { stripTitleSuffix } from "@/lib/metadata";
 
@@ -407,6 +409,14 @@ export default async function CountryGuidePage({ params }) {
   return (
     <div className={styles.countryPage}>
       <div className={styles.countryContainer}>
+        <JsonLd
+          data={breadcrumbList([
+            { name: "Guides", path: "/guides" },
+            { name: "Countries", path: "/guides" },
+            { name: countryName, path: `/guides/countries/${slug}` },
+          ])}
+        />
+
         <Breadcrumbs
           items={[
             { label: "Guides", href: "/guides" },

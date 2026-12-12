@@ -8,6 +8,8 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import styles from "../../guides/guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbList, faqPage } from "@/lib/structured-data";
 import { stripTitleSuffix } from "@/lib/metadata";
 
 // ==========================================
@@ -497,6 +499,16 @@ export default async function CourierPage({ params }) {
   return (
     <main className="min-h-screen bg-[#F8FAFC] text-[#0F172A]">
       <Header />
+
+      <JsonLd
+        data={[
+          breadcrumbList([
+            { name: "Couriers", path: "/couriers" },
+            { name: courier.name, path: `/couriers/${courier.id}` },
+          ]),
+          faqPage(faqs),
+        ]}
+      />
 
       <Breadcrumbs
         items={[

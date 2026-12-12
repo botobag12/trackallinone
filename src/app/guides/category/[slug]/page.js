@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { client } from "@/sanity/lib/client";
 import couriers from "@/data/couriers";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbList } from "@/lib/structured-data";
 import styles from "@/app/guides/guides.module.css";
 import { stripTitleSuffix } from "@/lib/metadata";
 
@@ -126,6 +128,16 @@ export default async function CategoryPage({ params }) {
 
   return (
     <main>
+      <JsonLd
+        data={breadcrumbList([
+          { name: "Guides", path: "/guides" },
+          {
+            name: category.title,
+            path: `/guides/category/${category.slug}`,
+          },
+        ])}
+      />
+
       <Breadcrumbs
         items={[
           { label: "Guides", href: "/guides" },
