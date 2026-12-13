@@ -3,8 +3,10 @@ import couriers from "@/data/couriers";
 import { client } from "@/sanity/lib/client";
 import { articlePath } from "@/lib/article-url";
 
-// Refresh the sitemap at least once per hour.
-export const revalidate = 3600;
+// Regenerate on each request: route-level hourly ISR was not firing
+// reliably in production (sitemap lagged published guides by hours).
+// The Sanity fetches below stay cached for an hour, so this is cheap.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap() {
   const baseUrl = "https://www.trackallinone.com";
@@ -46,14 +48,14 @@ export default async function sitemap() {
         !(_id in path("drafts.**")) &&
         defined(slug.current) &&
         defined(courierId) &&
-        defined(publishedAt) &&
-        publishedAt <= $now
+        defined(publishedAt)
       ] {
         "slug": slug.current,
         courierId,
+        publishedAt,
         "lastModified": _updatedAt
       }`,
-      { now: new Date().toISOString() },
+      {},
       // Match the country/category pages: without an explicit fetch
       // revalidation window, the Sanity response can stay cached from
       // build time even though the route itself revalidates hourly.
@@ -81,18 +83,27 @@ export default async function sitemap() {
         _type == "countryGuide" &&
         !(_id in path("drafts.**")) &&
         defined(slug.current) &&
-        defined(publishedAt) &&
-        publishedAt <= $now
+        defined(publishedAt)
       ] {
         "slug": slug.current,
+        publishedAt,
         "lastModified": _updatedAt
       }`,
-      { now: new Date().toISOString() },
+      {},
       { next: { revalidate: 3600 } }
     );
   } catch (error) {
     console.error("Could not fetch Sanity country guides for sitemap:", error);
   }
+
+  // Only guides/articles whose publish slot has passed belong in the
+  // sitemap. Filtered here (not in GROQ) so the cached Sanity fetch
+  // is not keyed on a changing $now value.
+  const now = Date.now();
+  const due = (item) =>
+    item.publishedAt && new Date(item.publishedAt).getTime() <= now;
+  countryGuides = countryGuides.filter(due);
+  articles = articles.filter(due);
 
   const countryGuideUrls = countryGuides.map((guide) => ({
     url: `${baseUrl}/guides/countries/${guide.slug}`,
