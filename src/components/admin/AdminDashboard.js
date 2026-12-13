@@ -54,6 +54,38 @@ function formatResponseTime(milliseconds) {
   return `${milliseconds.toLocaleString()} ms`;
 }
 
+// Stored failure reasons use two vocabularies for the same events:
+// raw scraper kinds (indeterminate, transport, ...) on attempt rows
+// and mapped categories (provider_error, network_error, ...) on
+// request rows. Display one plain-English label for both; unmapped
+// values pass through unchanged. Display only — data is untouched.
+const FAILURE_REASON_LABELS = {
+  indeterminate: "Provider could not determine shipment",
+  provider_error: "Provider could not determine shipment",
+  transport: "Network error reaching tracking provider",
+  network_error: "Network error reaching tracking provider",
+  not_found: "Shipment not found",
+  invalid_input: "Invalid tracking number",
+  invalid_number: "Invalid tracking number",
+  challenge: "Courier site bot check blocked lookup",
+  rate_limited: "Rate limited by provider",
+  timeout: "Lookup timed out",
+  budget: "Lookup timed out",
+  unsupported: "Courier needs extra input",
+  input_required: "Courier needs extra input",
+  maintenance: "Provider maintenance",
+  schema: "Provider returned an unexpected response",
+  error: "Provider returned an unexpected response",
+  "Unknown failure": "Provider returned an unexpected response",
+  "Automatic tracking was unsuccessful. Please try selecting the courier manually.":
+    "Automatic detection unsuccessful",
+};
+
+function formatFailureReason(reason) {
+  if (!reason) return reason;
+  return FAILURE_REASON_LABELS[reason] || reason;
+}
+
 export default function AdminDashboard({
   adminEmail = "Administrator",
 }) {
@@ -666,7 +698,7 @@ export default function AdminDashboard({
                         {index + 1}
                       </span>
                       <span className="truncate text-sm text-gray-700">
-                        {failure.reason}
+                        {formatFailureReason(failure.reason)}
                       </span>
                     </div>
                     <span className="shrink-0 text-sm font-bold text-gray-900">
@@ -745,6 +777,7 @@ export default function AdminDashboard({
         request.finalProvider,
         request.success ? "success successful" : "failed failure",
         request.failureReason,
+        formatFailureReason(request.failureReason),
       ]
         .filter(Boolean)
         .some((value) =>
@@ -851,7 +884,7 @@ export default function AdminDashboard({
                         {formatResponseTime(request.durationMs)}
                       </td>
                       <td className="max-w-xs px-4 py-4 text-gray-600">
-                        {request.failureReason || "—"}
+                        {formatFailureReason(request.failureReason) || "—"}
                       </td>
                     </tr>
                   ))}
@@ -1061,7 +1094,7 @@ export default function AdminDashboard({
               Most Common Failure
             </p>
             <p className="mt-2 text-lg font-bold text-gray-900">
-              {mostCommonFailure.reason}
+              {formatFailureReason(mostCommonFailure.reason)}
             </p>
             <p className="mt-1 text-sm text-gray-600">
               {mostCommonFailure.count.toLocaleString()} occurrences
@@ -1105,7 +1138,7 @@ export default function AdminDashboard({
                           {index + 1}
                         </span>
                         <span className="text-sm font-medium text-gray-800">
-                          {item.reason}
+                          {formatFailureReason(item.reason)}
                         </span>
                       </div>
 
@@ -1149,6 +1182,7 @@ export default function AdminDashboard({
         activity.attemptType,
         activity.success ? "success successful" : "failed failure",
         activity.failureReason,
+        formatFailureReason(activity.failureReason),
         activity.requestId,
       ]
         .filter(Boolean)
@@ -1257,7 +1291,7 @@ export default function AdminDashboard({
                         {formatResponseTime(activity.responseTime)}
                       </td>
                       <td className="max-w-xs px-4 py-4 text-gray-600">
-                        {activity.failureReason || "—"}
+                        {formatFailureReason(activity.failureReason) || "—"}
                       </td>
                     </tr>
                   ))}
