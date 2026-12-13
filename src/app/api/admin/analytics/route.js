@@ -1,7 +1,7 @@
 
 import { SELECTABLE_CARRIERS } from "universal-parcel-scraper";
 
-import couriers from "@/data/couriers";
+import featuredCouriers from "@/data/couriers";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { getAdminUser } from "@/lib/supabase/admin-auth";
 import {
@@ -303,7 +303,7 @@ const carrierNames = new Map(
 // "dpd"), which are not catalog IDs, so add featured names too.
 // Historical rows naming removed providers (ParcelsApp, 17TRACK)
 // keep displaying under their stored ID.
-for (const courier of couriers) {
+for (const courier of featuredCouriers) {
   carrierNames.set(courier.id, courier.name);
 }
 
@@ -434,13 +434,13 @@ const failureReasons = Array.from(reasonMap.entries())
       failureReason: item.failure_reason,
     })),
     availableCouriers: [
-      ...couriers.map((courier) => ({
+      ...featuredCouriers.map((courier) => ({
         id: courier.id,
         name: courier.name,
       })),
       ...SELECTABLE_CARRIERS.filter(
         (carrier) =>
-          !couriers.some((courier) => courier.id === carrier.id)
+          !featuredCouriers.some((courier) => courier.id === carrier.id)
       ).map((carrier) => ({
         id: carrier.id,
         name: carrier.name,
