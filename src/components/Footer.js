@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { client } from "@/sanity/lib/client";
-import { getCountryBySlug } from "@/data/countries";
 
 const footerLinks = [
   { href: "/", label: "Home" },
@@ -16,70 +14,20 @@ const categoryLinks = [
 ];
 
 /**
- * Countries related to the site's couriers — the distinct `country`
- * values in src/data/couriers.js, mapped to country-guide slugs in
- * src/data/countries.js. "International" (DHL, Aramex) and "Europe"
- * (GLS) are not countries and have no country page, so they are
- * excluded; "China / International" maps to China and
- * "Europe / United Kingdom" maps to the United Kingdom.
+ * Major country guides shown in the footer. The full list of all
+ * country guides lives in the Country Guide Directory on /guides,
+ * which keeps every country internally linked without a lengthy
+ * footer list.
  */
-const COURIER_COUNTRIES = [
-  { name: "Australia", slug: "australia" },
-  { name: "Canada", slug: "canada" },
-  { name: "China", slug: "china" },
-  { name: "India", slug: "india" },
-  { name: "Italy", slug: "italy" },
-  { name: "Japan", slug: "japan" },
+const MAJOR_COUNTRIES = [
   { name: "Pakistan", slug: "pakistan" },
-  { name: "Spain", slug: "spain" },
-  { name: "United Kingdom", slug: "united-kingdom" },
   { name: "United States", slug: "usa" },
+  { name: "United Kingdom", slug: "united-kingdom" },
+  { name: "United Arab Emirates", slug: "united-arab-emirates" },
+  { name: "India", slug: "india" },
+  { name: "Canada", slug: "canada" },
+  { name: "Australia", slug: "australia" },
 ];
-
-const PUBLISHED_COUNTRY_GUIDES_QUERY = `*[
-  _type == "countryGuide" &&
-  defined(publishedAt) &&
-  publishedAt <= now()
-] {
-  "slug": slug.current
-}`;
-
-/**
- * Footer country list = courier-related countries UNION the country
- * guides actually published in Sanity, deduplicated by slug and
- * sorted alphabetically. Every related country is linked now, and a
- * country guide published later appears automatically without
- * another footer change. If the Sanity fetch fails, the
- * courier-related list alone is used.
- */
-async function getFooterCountries() {
-  const bySlug = new Map(
-    COURIER_COUNTRIES.map((country) => [country.slug, country])
-  );
-
-  try {
-    const published = await client.fetch(
-      PUBLISHED_COUNTRY_GUIDES_QUERY,
-      {},
-      { next: { revalidate: 60 } }
-    );
-
-    for (const doc of published ?? []) {
-      if (!doc?.slug || bySlug.has(doc.slug)) continue;
-      const country = getCountryBySlug(doc.slug);
-      bySlug.set(doc.slug, {
-        name: country?.name ?? doc.slug,
-        slug: doc.slug,
-      });
-    }
-  } catch {
-    // Fall back to the courier-related list alone.
-  }
-
-  return [...bySlug.values()].sort((a, b) =>
-    a.name.localeCompare(b.name)
-  );
-}
 
 const contactLinks = [
   {
@@ -160,8 +108,8 @@ function FooterColumn({ title, children }) {
   );
 }
 
-export default async function Footer() {
-  const countries = await getFooterCountries();
+export default function Footer() {
+  const countries = MAJOR_COUNTRIES;
 
   return (
     <footer className="border-t-2 border-[#CBD5E1] bg-[#F8FAFC] px-5 pb-7 pt-14 text-[#1E293B] sm:px-8">
@@ -270,7 +218,7 @@ export default async function Footer() {
                 href="/guides#country-directory"
                 className="w-fit text-sm font-bold text-[#1D4ED8] transition hover:translate-x-1 hover:text-[#1E40AF]"
               >
-                Browse all countries →
+                Country Guide Directory →
               </Link>
             </FooterColumn>
           )}
