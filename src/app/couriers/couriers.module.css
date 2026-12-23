@@ -357,7 +357,7 @@
 ========================= */
 
 .directorySection {
-  padding: 72px 0 75px;
+  padding: 34px 0 64px;
   border-bottom: 1px solid #E2E8F0;
   background:
     #ffffff;
@@ -369,7 +369,7 @@
   align-items: end;
   justify-content: space-between;
   gap: 25px;
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 
 .directoryHeading h2 {
@@ -887,7 +887,11 @@
     font-size: 8px;
   }
 
-  .directorySection,
+  .directorySection {
+    padding-top: 28px;
+    padding-bottom: 52px;
+  }
+
   .informationSection,
   .profileSection {
     padding-top: 65px;

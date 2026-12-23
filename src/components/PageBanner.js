@@ -26,7 +26,7 @@ export default function PageBanner({
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0F172A]/95 via-[#1E40AF]/85 to-[#0F172A]/55"
       />
-      <div className="mx-auto flex min-h-[230px] w-full max-w-6xl flex-col justify-center px-5 py-10 sm:min-h-[260px] sm:px-8">
+      <div className="mx-auto flex min-h-[190px] w-full max-w-6xl flex-col justify-center px-5 py-7 sm:min-h-[215px] sm:px-8">
         {eyebrow && (
           <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FCD34D]">
             {eyebrow}
@@ -41,7 +41,7 @@ export default function PageBanner({
           </p>
         )}
         {children && (
-          <div className="mt-6 flex flex-wrap items-center gap-3">
+          <div className="mt-5 flex w-full flex-wrap items-center gap-3">
             {children}
           </div>
         )}

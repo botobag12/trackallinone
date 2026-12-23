@@ -172,7 +172,7 @@ export default function CouriersPage() {
       <PageBanner
         eyebrow="Your global courier directory"
         title="Discover the companies behind your deliveries"
-        description="Explore courier and postal companies from around the world: history, headquarters, delivery networks, services and tracking guidance in dedicated company profiles."
+        description={`Explore courier and postal companies from around the world: history, headquarters, delivery networks, services and tracking guidance. Tracking covers ${TRACKING_COURIER_COUNT} couriers and postal services, with complete guides, company profiles and support information for ${DETAILED_COURIER_PROFILE_COUNT} couriers. TrackAllInOne is independent and not affiliated with or endorsed by the couriers named here.`}
       >
         <Link href="#courier-search" className={bannerPrimaryLinkClassName}>
           Find a courier <span aria-hidden="true">→</span>
@@ -184,19 +184,6 @@ export default function CouriersPage() {
           Track a shipment
         </Link>
       </PageBanner>
-
-      {/* COVERAGE DISCLAIMER: tracking catalogue is wider than
-          the detailed editorial coverage, stated plainly. */}
-      <section className={styles.coverageNote} aria-label="Coverage note">
-        <p>
-          <strong>Please note:</strong> TrackAllInOne provides tracking
-          for {TRACKING_COURIER_COUNT} couriers and postal services, but
-          complete guides, company profiles and support information for{" "}
-          {DETAILED_COURIER_PROFILE_COUNT} couriers. TrackAllInOne is
-          independent and is not affiliated with or endorsed by the
-          couriers named on this site.
-        </p>
-      </section>
 
       {/* MOVING DIRECTORY */}
       <section

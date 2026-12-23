@@ -9,7 +9,6 @@ import TrackingTimeline from "@/components/TrackingTimeline";
 import Reveal from "@/components/Reveal";
 import CourierSelect from "@/components/CourierSelect";
 import PageBanner, {
-  bannerPrimaryLinkClassName,
   bannerSecondaryLinkClassName,
 } from "@/components/PageBanner";
 import couriers from "@/data/couriers";
@@ -711,147 +710,116 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
     <main className="min-h-screen overflow-hidden bg-[#F8FAFC] text-[#1E293B]">
       <Header />
 
+      {/* MERGED BANNER + HERO: one compact section carries the
+          heading, coverage logic and the tracking bar itself, so
+          nothing repeats below and the tracker is not pushed down. */}
       <PageBanner
-        titleAs="p"
         eyebrow="Independent courier tracking"
-        title="Track parcels worldwide, understand every status"
-        description="Tracking for 785 couriers and postal services, with complete guides and support information for 22 couriers."
+        title="Your parcels. Your updates."
+        description="Track shipments from supported courier and postal services around the world. Tracking covers 785 couriers and postal services, with complete guides and support information for 22 couriers."
       >
-        <a href="#tracking" className={bannerPrimaryLinkClassName}>
-          Track a parcel <span aria-hidden="true">→</span>
-        </a>
-        <Link href="/couriers" className={bannerSecondaryLinkClassName}>
-          Courier directory
-        </Link>
-        <Link href="/guides" className={bannerSecondaryLinkClassName}>
-          Tracking guides
-        </Link>
+      {/* UNIFIED TRACKING BAR — one bar, one action:
+          [tracking number] [courier dropdown] [Track].
+          Full container width on desktop, stacked on mobile. */}
+      <Reveal delay={240}>
+        <div
+          id="tracking"
+          className="w-full scroll-mt-28"
+        >
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              if (!loading) {
+                handleTrack(selectedCourier?.id || null);
+              }
+            }}
+            className="flex flex-col gap-3 rounded-[20px] border border-[#E2E8F0] bg-white p-2.5 shadow-[0_24px_80px_rgba(15,23,42,0.12)] sm:p-3 lg:flex-row lg:items-stretch lg:gap-0 lg:divide-x lg:divide-[#E2E8F0]"
+          >
+            {/* TRACKING NUMBER */}
+            <div className="min-w-0 flex-1">
+              <label
+                htmlFor="tracking-number"
+                className="sr-only"
+              >
+                Tracking number
+              </label>
+              <input
+                id="tracking-number"
+                type="text"
+                value={trackingNumber}
+                onChange={(event) =>
+                  handleTrackingNumberChange(event.target.value)
+                }
+                placeholder="Enter your tracking number"
+                autoComplete="off"
+                maxLength={100}
+                className="w-full min-w-0 rounded-xl border border-[#E2E8F0] bg-white px-4 py-4 text-base text-[#1E293B] outline-none transition placeholder:text-[#94A3B8] hover:border-[#93C5FD] focus:border-[#1D4ED8] focus:ring-4 focus:ring-[#1D4ED8]/10 lg:rounded-none lg:border-0 lg:py-3 lg:hover:border-transparent lg:focus:bg-[#F8FAFC] lg:focus:ring-0"
+              />
+            </div>
+
+            {/* COURIER DROPDOWN */}
+            <div className="shrink-0 lg:w-72 lg:px-1">
+              <CourierSelect
+                value={selectedCourier}
+                onChange={(courier) => {
+                  setSelectedCourier(courier);
+                  setError("");
+                  setErrorTitle("");
+                  setNeedsCarrierSelection(false);
+                }}
+                open={courierMenuOpen}
+                onOpenChange={setCourierMenuOpen}
+                highlight={
+                  needsCarrierSelection && !trackingResult
+                }
+              />
+            </div>
+
+            {/* TRACK BUTTON */}
+            <div className="shrink-0 lg:pl-3">
+              <button
+                type="submit"
+                disabled={loading}
+                className="flex h-full w-full items-center justify-center gap-3 rounded-xl bg-[#1D4ED8] px-8 py-4 text-base font-extrabold text-white shadow-lg shadow-[#1D4ED8]/15 transition duration-200 hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-60 lg:w-auto lg:py-3"
+              >
+                {loading ? (
+                  <>
+                    <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
+                    Checking…
+                  </>
+                ) : (
+                  <>
+                    Track
+                    <span aria-hidden="true">→</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </form>
+
+          {/* HELPER LINE */}
+          <p className="mt-3 text-sm text-[#E2E8F0]">
+            Don&apos;t know your courier? Leave it on
+            Automatic — we&apos;ll detect it for you.
+          </p>
+        </div>
+      </Reveal>
+
+        <div className="flex flex-wrap gap-3">
+          <Link href="/couriers" className={bannerSecondaryLinkClassName}>
+            Courier directory
+          </Link>
+          <Link href="/guides" className={bannerSecondaryLinkClassName}>
+            Tracking guides
+          </Link>
+        </div>
       </PageBanner>
 
-      {/* HERO SECTION — single centred column with one
-          prominent full-width tracking bar. */}
-      <section className="relative isolate overflow-hidden px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-16">
-        <div className="pointer-events-none absolute -right-40 -top-32 -z-10 h-[500px] w-[500px] rounded-full bg-[#1D4ED8]/[0.06] blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-40 -left-40 -z-10 h-[450px] w-[450px] rounded-full bg-[#D97706]/[0.08] blur-3xl" />
-
+      {/* Results, statistics and process follow directly — no second
+          hero heading or repeated introduction. */}
+      <section className="relative isolate overflow-hidden px-4 pb-14 pt-6 sm:px-6 sm:pb-20 sm:pt-8">
         <div className="mx-auto max-w-6xl">
-          <div className="text-center">
-            <Reveal delay={0}>
-              <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-extrabold uppercase tracking-[0.12em] text-[#1D4ED8] shadow-sm">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1D4ED8] opacity-30" />
-                  <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#1D4ED8]" />
-                </span>
-                Your shipment tracking destination
-              </div>
-            </Reveal>
-
-            <Reveal delay={80}>
-              <h1 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-tight text-[#1E293B] sm:text-5xl md:text-6xl">
-                Your parcels.
-                <br />
-                <span className="text-[#1D4ED8]">
-                  Your updates.
-                </span>
-              </h1>
-            </Reveal>
-
-            <Reveal delay={160}>
-              <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-[#475569] sm:text-lg">
-                Track shipments from supported courier and postal
-                services around the world. Enter your tracking number
-                and let TrackAllInOne help you find the latest
-                available shipment information.
-              </p>
-            </Reveal>
-
-            {/* UNIFIED TRACKING BAR — one bar, one action:
-                [tracking number] [courier dropdown] [Track].
-                Full container width on desktop, stacked on mobile. */}
-            <Reveal delay={240}>
-              <div
-                id="tracking"
-                className="mx-auto mt-10 w-full scroll-mt-28"
-              >
-                <form
-                  onSubmit={(event) => {
-                    event.preventDefault();
-                    if (!loading) {
-                      handleTrack(selectedCourier?.id || null);
-                    }
-                  }}
-                  className="flex flex-col gap-3 rounded-[20px] border border-[#E2E8F0] bg-white p-2.5 shadow-[0_24px_80px_rgba(15,23,42,0.12)] sm:p-3 lg:flex-row lg:items-stretch lg:gap-0 lg:divide-x lg:divide-[#E2E8F0]"
-                >
-                  {/* TRACKING NUMBER */}
-                  <div className="min-w-0 flex-1">
-                    <label
-                      htmlFor="tracking-number"
-                      className="sr-only"
-                    >
-                      Tracking number
-                    </label>
-                    <input
-                      id="tracking-number"
-                      type="text"
-                      value={trackingNumber}
-                      onChange={(event) =>
-                        handleTrackingNumberChange(event.target.value)
-                      }
-                      placeholder="Enter your tracking number"
-                      autoComplete="off"
-                      maxLength={100}
-                      className="w-full min-w-0 rounded-xl border border-[#E2E8F0] bg-white px-4 py-4 text-base text-[#1E293B] outline-none transition placeholder:text-[#94A3B8] hover:border-[#93C5FD] focus:border-[#1D4ED8] focus:ring-4 focus:ring-[#1D4ED8]/10 lg:rounded-none lg:border-0 lg:py-3 lg:hover:border-transparent lg:focus:bg-[#F8FAFC] lg:focus:ring-0"
-                    />
-                  </div>
-
-                  {/* COURIER DROPDOWN */}
-                  <div className="shrink-0 lg:w-72 lg:px-1">
-                    <CourierSelect
-                      value={selectedCourier}
-                      onChange={(courier) => {
-                        setSelectedCourier(courier);
-                        setError("");
-                        setErrorTitle("");
-                        setNeedsCarrierSelection(false);
-                      }}
-                      open={courierMenuOpen}
-                      onOpenChange={setCourierMenuOpen}
-                      highlight={
-                        needsCarrierSelection && !trackingResult
-                      }
-                    />
-                  </div>
-
-                  {/* TRACK BUTTON */}
-                  <div className="shrink-0 lg:pl-3">
-                    <button
-                      type="submit"
-                      disabled={loading}
-                      className="flex h-full w-full items-center justify-center gap-3 rounded-xl bg-[#1D4ED8] px-8 py-4 text-base font-extrabold text-white shadow-lg shadow-[#1D4ED8]/15 transition duration-200 hover:bg-[#1E40AF] disabled:cursor-not-allowed disabled:opacity-60 lg:w-auto lg:py-3"
-                    >
-                      {loading ? (
-                        <>
-                          <span className="h-5 w-5 animate-spin rounded-full border-2 border-white/40 border-t-white" />
-                          Checking…
-                        </>
-                      ) : (
-                        <>
-                          Track
-                          <span aria-hidden="true">→</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </form>
-
-                {/* HELPER LINE */}
-                <p className="mt-4 text-sm text-[#64748B]">
-                  Don&apos;t know your courier? Leave it on
-                  Automatic — we&apos;ll detect it for you.
-                </p>
-              </div>
-            </Reveal>
-
+          <div>
             {/* ERROR MESSAGE */}
             {error && (
               <div
@@ -973,7 +941,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                 data sources (courier list + published Sanity docs),
                 passed in as props from page.js. A count that could
                 not be fetched is omitted instead of guessed. */}
-            <div className="mx-auto mt-12 grid max-w-2xl grid-cols-3 gap-3 text-left">
+            <div className="mx-auto mt-6 grid max-w-2xl grid-cols-3 gap-3 text-left">
               <Reveal className="min-w-0" delay={320}>
                 <div className="h-full rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-sm">
                   <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1D4ED8]">

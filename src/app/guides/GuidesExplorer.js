@@ -154,6 +154,9 @@ const filteredCountries = useMemo(() => {
         <a href="#country-directory" className={bannerSecondaryLinkClassName}>
           Country guides
         </a>
+        <a href="#guide-topics" className={bannerSecondaryLinkClassName}>
+          Topics
+        </a>
         <Link href="/couriers" className={bannerSecondaryLinkClassName}>
           Courier directory
         </Link>
@@ -161,13 +164,6 @@ const filteredCountries = useMemo(() => {
           Track a parcel
         </Link>
       </PageBanner>
-
-      <nav className={styles.guideJumpNav} aria-label="Jump to guide sections">
-        <a href="#courier-directory">🚚 Courier Guides</a>
-        <a href="#country-directory">🌍 Country Guides</a>
-        <a href="#guide-topics">🧭 Topics</a>
-        <Link href="/">📦 Track a Parcel</Link>
-      </nav>
 
       {/* THREE-COLUMN DIRECTORY LAYOUT */}
       <div className={styles.landingLayout}>
