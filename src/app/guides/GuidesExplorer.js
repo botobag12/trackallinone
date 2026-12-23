@@ -8,6 +8,10 @@ import couriers from "../../data/couriers";
 import { countries } from "@/data/countries";
 import styles from "./guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import PageBanner, {
+  bannerPrimaryLinkClassName,
+  bannerSecondaryLinkClassName,
+} from "@/components/PageBanner";
 
 function FlagIcon() {
   return (
@@ -138,90 +142,25 @@ const filteredCountries = useMemo(() => {
     <div className={`${styles.page} ${styles.guidesLanding}`}>
       <Breadcrumbs items={[{ label: "Guides", href: "/guides" }]} />
 
-      {/* HERO SECTION */}
-      <header className={styles.guidesHero}>
-        <div className={styles.guidesHeroMain}>
-          <span className={styles.landingEyebrow}>
-            TRACKALLINONE RESOURCE CENTRE
-          </span>
-
-          <h1>
-            Everything you need to know about courier services.
-          </h1>
-
-          <p>
-            Explore practical courier information, shipment tracking
-            instructions, delivery statuses, common problems, shipping
-            information, and business integration guides.
-          </p>
-
-          <button
-            type="button"
-            className={styles.heroBrowseButton}
-            onClick={() => {
-              document.getElementById("courier-directory")?.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              });
-            }}
-          >
-            Find your courier <span aria-hidden="true">↓</span>
-          </button>
-        </div>
-
-        <div className={styles.guidesHeroPanel}>
-          <span className={styles.heroPanelEyebrow}>
-            INSIDE OUR GUIDES
-          </span>
-
-          <h2>Explore useful courier information</h2>
-
-          <div className={styles.heroFeatureList}>
-            <div>
-              <span>01</span>
-              <p>Shipment tracking instructions</p>
-            </div>
-            <div>
-              <span>02</span>
-              <p>Tracking statuses and delivery stages</p>
-            </div>
-            <div>
-              <span>03</span>
-              <p>Common problems and solutions</p>
-            </div>
-            <div>
-              <span>04</span>
-              <p>Shipping information and integrations</p>
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.heroBottom}>
-          <div>
-            <span className={styles.heroBottomIcon}>⌕</span>
-            <div>
-              <strong>Find a courier</strong>
-              <small>Browse courier profiles</small>
-            </div>
-          </div>
-
-          <div>
-            <span className={styles.heroBottomIcon}>▤</span>
-            <div>
-              <strong>Learn and understand</strong>
-              <small>Explore detailed guides</small>
-            </div>
-          </div>
-
-          <div>
-            <span className={styles.heroBottomIcon}>↗</span>
-            <div>
-              <strong>Track a shipment</strong>
-              <small>Check available tracking updates</small>
-            </div>
-          </div>
-        </div>
-      </header>
+      {/* NARROW BANNER */}
+      <PageBanner
+        eyebrow="TrackAllInOne resource centre"
+        title="Everything you need to know about courier services"
+        description="Practical tracking instructions, delivery statuses, common problems, shipping information and country courier guides."
+      >
+        <a href="#courier-directory" className={bannerPrimaryLinkClassName}>
+          Courier guides <span aria-hidden="true">↓</span>
+        </a>
+        <a href="#country-directory" className={bannerSecondaryLinkClassName}>
+          Country guides
+        </a>
+        <Link href="/couriers" className={bannerSecondaryLinkClassName}>
+          Courier directory
+        </Link>
+        <Link href="/#tracking" className={bannerSecondaryLinkClassName}>
+          Track a parcel
+        </Link>
+      </PageBanner>
 
       <nav className={styles.guideJumpNav} aria-label="Jump to guide sections">
         <a href="#courier-directory">🚚 Courier Guides</a>
@@ -350,7 +289,7 @@ const filteredCountries = useMemo(() => {
 
     <p>
       Browse 195 published country guides, 22 detailed courier
-      profiles, and tracking help for a 785-courier catalogue.
+      profiles. Tracking covers 785 couriers and postal services, with complete guides and support information for 22 couriers.
     </p>
   </div>
 

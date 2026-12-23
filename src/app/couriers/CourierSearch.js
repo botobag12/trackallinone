@@ -30,7 +30,7 @@ export default function CourierSearch({ couriers }) {
   const hasQuery = query.trim().length > 0;
 
   return (
-    <div className={styles.searchContainer}>
+    <div className={styles.searchContainer} id="courier-search">
       <div className={styles.searchBox}>
         <span className={styles.searchIcon} aria-hidden="true">
           ⌕

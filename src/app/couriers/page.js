@@ -6,6 +6,14 @@ import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CourierMarquee from "./CourierMarquee";
 import CourierSearch from "./CourierSearch";
+import PageBanner, {
+  bannerPrimaryLinkClassName,
+  bannerSecondaryLinkClassName,
+} from "@/components/PageBanner";
+import {
+  TRACKING_COURIER_COUNT,
+  DETAILED_COURIER_PROFILE_COUNT,
+} from "@/lib/site-stats";
 import styles from "./couriers.module.css";
 
 
@@ -160,98 +168,34 @@ export default function CouriersPage() {
 
       <Breadcrumbs items={[{ label: "Couriers" }]} />
 
-      {/* HERO */}
-      <section className={styles.hero}>
-        <div className={styles.heroGlow} />
+      {/* NARROW BANNER */}
+      <PageBanner
+        eyebrow="Your global courier directory"
+        title="Discover the companies behind your deliveries"
+        description="Explore courier and postal companies from around the world: history, headquarters, delivery networks, services and tracking guidance in dedicated company profiles."
+      >
+        <Link href="#courier-search" className={bannerPrimaryLinkClassName}>
+          Find a courier <span aria-hidden="true">→</span>
+        </Link>
+        <Link href="/guides" className={bannerSecondaryLinkClassName}>
+          Tracking guides
+        </Link>
+        <Link href="/#tracking" className={bannerSecondaryLinkClassName}>
+          Track a shipment
+        </Link>
+      </PageBanner>
 
-        <div className={styles.heroInner}>
-          <div className={styles.heroContent}>
-            <span className={styles.heroEyebrow}>
-              <span className={styles.eyebrowDot} />
-              YOUR GLOBAL COURIER DIRECTORY
-            </span>
-
-            <h1>
-              Discover the
-              <span> Companies Behind Your Deliveries.</span>
-            </h1>
-
-            <p className={styles.heroDescription}>
-              Explore courier and postal companies from around the world.
-              Learn about their history, headquarters, delivery networks,
-              services and more through dedicated company profiles.
-            </p>
-
-            <div className={styles.heroActions}>
-              <Link href="#courier-directory" className={styles.primaryButton}>
-                Explore courier directory
-                <span aria-hidden="true">→</span>
-              </Link>
-
-              <Link href="/" className={styles.secondaryButton}>
-                Track a shipment
-              </Link>
-            </div>
-
-            <div className={styles.heroStats}>
-              <div>
-                <strong>{couriers.length}+</strong>
-                <span>Detailed courier profiles</span>
-              </div>
-
-              <div className={styles.statDivider} />
-
-              <div>
-                <strong>Global</strong>
-                <span>Courier coverage</span>
-              </div>
-
-              <div className={styles.statDivider} />
-
-              <div>
-                <strong>Detailed</strong>
-                <span>Company profiles</span>
-              </div>
-            </div>
-          </div>
-
-          <div className={styles.heroVisual} aria-hidden="true">
-            <div className={styles.visualCircle}>
-              <div className={styles.visualCircleInner}>
-                <span className={styles.globeIcon}>◎</span>
-                <span className={styles.globeCaption}>GLOBAL LOGISTICS</span>
-              </div>
-            </div>
-
-            <div className={`${styles.visualCard} ${styles.visualCardTop}`}>
-              <span className={styles.visualIcon}><BuildingIcon /></span>
-              <span>
-                <strong>Company profiles</strong>
-                <small>Background & history</small>
-              </span>
-            </div>
-
-            <div className={`${styles.visualCard} ${styles.visualCardBottom}`}>
-              <span className={styles.visualIcon}><GlobeIcon /></span>
-              <span>
-                <strong>Global coverage</strong>
-                <small>Locations & networks</small>
-              </span>
-            </div>
-
-            <div className={styles.visualAccent}>
-              <span>EXPLORE</span>
-              <strong>01 — 06</strong>
-            </div>
-          </div>
-        </div>
-
-        <div className={styles.heroBottomLine}>
-          <span>COMPANY INFORMATION</span>
-          <span>DELIVERY NETWORKS</span>
-          <span>COURIER SERVICES</span>
-          <span>TRACKING GUIDANCE</span>
-        </div>
+      {/* COVERAGE DISCLAIMER: tracking catalogue is wider than
+          the detailed editorial coverage, stated plainly. */}
+      <section className={styles.coverageNote} aria-label="Coverage note">
+        <p>
+          <strong>Please note:</strong> TrackAllInOne provides tracking
+          for {TRACKING_COURIER_COUNT} couriers and postal services, but
+          complete guides, company profiles and support information for{" "}
+          {DETAILED_COURIER_PROFILE_COUNT} couriers. TrackAllInOne is
+          independent and is not affiliated with or endorsed by the
+          couriers named on this site.
+        </p>
       </section>
 
       {/* MOVING DIRECTORY */}
@@ -273,9 +217,9 @@ export default function CouriersPage() {
               </p>
             </div>
 
-            <span className={styles.directoryLabel}>
-              BROWSE COMPANIES <span>↗</span>
-            </span>
+            <Link href="#courier-search" className={styles.directoryLabel}>
+              SEARCH COMPANIES <span>↗</span>
+            </Link>
           </div>
         </div>
 
@@ -310,7 +254,7 @@ export default function CouriersPage() {
 
           <div className={styles.topicGrid}>
             {profileTopics.map((topic) => (
-              <article className={styles.topicCard} key={topic.number}>
+              <Link href="#courier-search" className={styles.topicCard} key={topic.number} aria-label={`${topic.title}: find a courier`}>
                 <div className={styles.topicTop}>
                   <span className={styles.topicIcon}>
                     {topic.icon}
@@ -326,10 +270,10 @@ export default function CouriersPage() {
                 <p>{topic.description}</p>
 
                 <div className={styles.topicBottom}>
-                  <span>EXPLORE IN COMPANY PROFILES</span>
+                  <span>FIND A COURIER TO EXPLORE</span>
                   <span aria-hidden="true">↗</span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         </div>
@@ -382,13 +326,13 @@ export default function CouriersPage() {
                 "Shipment tracking information",
                 "Customer support and FAQs",
               ].map((item, index) => (
-                <div className={styles.panelItem} key={item}>
+                <Link href="#courier-search" className={styles.panelItem} key={item}>
                   <span className={styles.panelCheck}>✓</span>
                   <span>{item}</span>
                   <span className={styles.panelNumber}>
                     0{index + 1}
                   </span>
-                </div>
+                </Link>
               ))}
             </div>
           </div>

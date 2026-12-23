@@ -230,8 +230,11 @@ export default function Footer() {
             </h2>
 
             <p className="mt-5 text-sm leading-7 text-[#475569]">
-              An independent shipment tracking platform. Courier names,
-              logos and tracking services belong to their respective owners.
+              An independent shipment tracking platform. We provide
+              tracking for 785 couriers and postal services, with
+              complete guides and support information for 22 couriers.
+              Courier names, logos and tracking services belong to
+              their respective owners.
             </p>
 
             <div className="mt-5 flex flex-col gap-3">

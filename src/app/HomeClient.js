@@ -8,6 +8,10 @@ import Link from "next/link";
 import TrackingTimeline from "@/components/TrackingTimeline";
 import Reveal from "@/components/Reveal";
 import CourierSelect from "@/components/CourierSelect";
+import PageBanner, {
+  bannerPrimaryLinkClassName,
+  bannerSecondaryLinkClassName,
+} from "@/components/PageBanner";
 import couriers from "@/data/couriers";
 import {
   IconAlert,
@@ -706,6 +710,23 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
   return (
     <main className="min-h-screen overflow-hidden bg-[#F8FAFC] text-[#1E293B]">
       <Header />
+
+      <PageBanner
+        titleAs="p"
+        eyebrow="Independent courier tracking"
+        title="Track parcels worldwide, understand every status"
+        description="Tracking for 785 couriers and postal services, with complete guides and support information for 22 couriers."
+      >
+        <a href="#tracking" className={bannerPrimaryLinkClassName}>
+          Track a parcel <span aria-hidden="true">→</span>
+        </a>
+        <Link href="/couriers" className={bannerSecondaryLinkClassName}>
+          Courier directory
+        </Link>
+        <Link href="/guides" className={bannerSecondaryLinkClassName}>
+          Tracking guides
+        </Link>
+      </PageBanner>
 
       {/* HERO SECTION — single centred column with one
           prominent full-width tracking bar. */}
