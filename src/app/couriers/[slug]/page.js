@@ -716,8 +716,8 @@ export default async function CourierPage({ params }) {
                   Regional Office Distribution
                 </h3>
 
-                <div className="overflow-x-auto">
-                  <table className="w-full border-collapse text-left text-sm">
+                <div className="max-w-full overflow-x-clip">
+                  <table className="w-full table-fixed border-collapse text-left text-sm [overflow-wrap:anywhere]">
                     <thead>
                       <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC]">
                         <th className="p-3">Country</th>

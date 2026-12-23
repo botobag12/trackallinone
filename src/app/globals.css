@@ -86,20 +86,28 @@
 }
 
 html {
+  width: 100%;
+  max-width: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
-  /* Stop sideways page movement on phones without disabling
-     pinch zoom. `clip` (unlike `hidden`) keeps sticky working. */
+  /* The page is exactly device-width: vertical scrolling only.
+     `clip` (unlike `hidden`) keeps sticky working, and pinch
+     zoom stays available for accessibility. */
   overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
+  width: 100%;
   min-height: 100vh;
   max-width: 100%;
   overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: pan-y pinch-zoom;
 
   background: var(--background);
   color: var(--text-primary);
@@ -251,13 +259,18 @@ img,
 video,
 iframe,
 embed,
-object {
+object,
+svg,
+canvas,
+table {
   max-width: 100%;
 }
 
 pre {
   max-width: 100%;
-  overflow-x: auto;
+  overflow-x: clip;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 hr {
