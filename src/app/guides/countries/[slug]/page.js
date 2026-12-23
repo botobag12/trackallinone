@@ -399,7 +399,10 @@ export default async function CountryGuidePage({ params }) {
 
   const guide = await getCountryGuide(slug);
   const countryName = guide?.countryName || country.name;
-  const flagUrl = country.flagUrl;
+  // Restore the previous per-country visual: each guide uses its own
+  // existing flag, at banner resolution, rather than one shared photo.
+  const bannerFlagUrl =
+    `https://flagcdn.com/w640/${country.code.toLowerCase()}.png`;
 
   const linkedBody = guide?.body
     ? addCourierLinks(guide.body)
@@ -435,14 +438,11 @@ export default async function CountryGuidePage({ params }) {
               eyebrow="Country courier guide"
               title={`Courier Services in ${countryName}`}
               description={guide.introduction || undefined}
-              image="/images/banners/couriers-banner.webp"
-              imageAlt={`Courier delivery network for ${countryName}`}
-            >
-              <span className="inline-flex items-center gap-3 rounded-xl border border-[#CBD5E1] bg-white/90 px-4 py-2 text-sm font-extrabold text-[#1E3A8A]">
-                <img src={flagUrl} alt={`${countryName} flag`} width="40" height="28" className="rounded" />
-                {countryName}
-              </span>
-            </PageBanner>
+              image={bannerFlagUrl}
+              imageAlt={`${countryName} flag`}
+              imagePosition="right center"
+              imageTreatment="flag"
+            />
 
             <div className={styles.articleMeta}>
               <span>

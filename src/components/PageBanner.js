@@ -3,6 +3,9 @@
  * width, the right side stays sharp, and the text side is lightened
  * and softened so blue hero text remains clearly readable on mobile
  * and desktop. Each page supplies a different contextual image.
+ * Country guides use their existing unique flag instead of a shared
+ * photograph: the flag fills the banner as a soft ambient backdrop,
+ * with the sharp flag kept visible on the right.
  */
 export default function PageBanner({
   eyebrow,
@@ -11,18 +14,38 @@ export default function PageBanner({
   image = "/images/banners/home-banner.webp",
   imageAlt = "",
   imagePosition = "center",
+  imageTreatment = "photo",
   children,
   titleAs: TitleTag = "h1",
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-white text-[#0F172A]">
-      <img
-        src={image}
-        alt={imageAlt}
-        style={{ objectPosition: imagePosition }}
-        className="absolute inset-0 -z-20 h-full w-full object-cover"
-        loading="eager"
-      />
+      {imageTreatment === "flag" ? (
+        <>
+          <img
+            src={image}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 -z-20 h-full w-full scale-110 object-cover opacity-35 blur-md"
+            loading="eager"
+          />
+          <img
+            src={image}
+            alt={imageAlt}
+            style={{ objectPosition: imagePosition }}
+            className="absolute inset-0 -z-20 h-full w-full object-contain drop-shadow-[0_10px_24px_rgba(15,23,42,0.18)]"
+            loading="eager"
+          />
+        </>
+      ) : (
+        <img
+          src={image}
+          alt={imageAlt}
+          style={{ objectPosition: imagePosition }}
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          loading="eager"
+        />
+      )}
       {/* Soft blurred/light panel over the text side only. */}
       <div
         aria-hidden="true"
