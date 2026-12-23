@@ -11,7 +11,7 @@ import CourierSelect from "@/components/CourierSelect";
 import PageBanner, {
   bannerSecondaryLinkClassName,
 } from "@/components/PageBanner";
-import couriers from "@/data/couriers";
+import { resolveHelpCourier } from "@/lib/tracking/help-courier";
 import {
   IconAlert,
   IconBook,
@@ -523,6 +523,10 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
   const [errorTitle, setErrorTitle] = useState("");
 
   const [trackingResult, setTrackingResult] = useState(null);
+  // Detailed courier for the official-help box, captured with
+  // the successful result so changing the dropdown afterwards
+  // cannot remove or swap it.
+  const [resultHelpCourier, setResultHelpCourier] = useState(null);
   const [analyticsRequestId, setAnalyticsRequestId] = useState(null);
 
   // Manual courier selection — the dropdown in the tracking bar.
@@ -552,12 +556,6 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
   const displayedCourier = trackingResult
     ? getCourierName(trackingResult)
     : "";
-
-  // Recommendation details only for a manually selected detailed
-  // courier. Automatic/catalogue-only results show no extra details.
-  const selectedDetailedCourier = selectedCourier
-    ? couriers.find((courier) => courier.id === selectedCourier.id)
-    : null;
 
   /* -----------------------------------------------------
      PDF DOWNLOAD
@@ -600,6 +598,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
       setErrorTitle("Tracking number needed");
       setError("Please enter your tracking number to get started.");
       setTrackingResult(null);
+    setResultHelpCourier(null);
       return;
     }
 
@@ -616,6 +615,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
     setError("");
     setErrorTitle("");
     setTrackingResult(null);
+    setResultHelpCourier(null);
     setLoading(true);
 
     try {
@@ -669,6 +669,9 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
       // Successful tracking response. The courier selection is
       // kept so the bar still shows which courier was used.
       setTrackingResult(result);
+      setResultHelpCourier(
+        resolveHelpCourier({ selectedCourier, trackingResult: result })
+      );
       setAnalyticsRequestId(null);
       setNeedsCarrierSelection(false);
     } catch (trackingError) {
@@ -694,6 +697,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
     setError("");
     setErrorTitle("");
     setTrackingResult(null);
+    setResultHelpCourier(null);
 
     setNeedsCarrierSelection(false);
 
@@ -876,14 +880,15 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                 <div className="p-5 sm:p-6">
                   <TrackingTimeline result={trackingResult} />
 
-                  {selectedDetailedCourier && (
+                  {resultHelpCourier && (
                     <aside className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-5">
                       <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1D4ED8]">Recommended next step</p>
-                      <h3 className="mt-2 font-extrabold text-[#1E293B]">Need help with this {selectedDetailedCourier.name} shipment?</h3>
-                      <p className="mt-2 text-sm leading-6 text-[#64748B]">Read our {selectedDetailedCourier.name} tracking guide for status meanings and delivery problems, or contact {selectedDetailedCourier.name} through its official website with your tracking number.</p>
+                      <h3 className="mt-2 font-extrabold text-[#1E293B]">Need help with this {resultHelpCourier.name} shipment?</h3>
+                      <p className="mt-2 text-sm leading-6 text-[#64748B]">TrackAllInOne is independent and cannot change your delivery. This is your official courier: read our {resultHelpCourier.name} tracking guide for status meanings and delivery problems, or contact {resultHelpCourier.name} through its official website with your tracking number.</p>
                       <div className="mt-4 flex flex-wrap gap-3">
-                        <Link href={`/guides/${selectedDetailedCourier.id}`} className="rounded-xl bg-[#1D4ED8] px-5 py-3 text-sm font-extrabold text-white">Read {selectedDetailedCourier.name} Guide →</Link>
-                        <a href={selectedDetailedCourier.contactUrl || selectedDetailedCourier.officialUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-extrabold text-[#1D4ED8]">Official {selectedDetailedCourier.name} Contact ↗</a>
+                        <Link href={`/guides/${resultHelpCourier.id}`} className="rounded-xl bg-[#1D4ED8] px-5 py-3 text-sm font-extrabold text-white">Read {resultHelpCourier.name} Guide →</Link>
+                        <Link href={`/couriers/${resultHelpCourier.id}`} className="rounded-xl border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-extrabold text-[#1D4ED8]">{resultHelpCourier.name} Profile</Link>
+                        <a href={resultHelpCourier.contactUrl || resultHelpCourier.officialUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-extrabold text-[#1D4ED8]">Official {resultHelpCourier.name} Contact ↗</a>
                       </div>
                     </aside>
                   )}
@@ -922,6 +927,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                     type="button"
                     onClick={() => {
                       setTrackingResult(null);
+    setResultHelpCourier(null);
                       setError("");
                       setErrorTitle("");
                       setAnalyticsRequestId(null);
