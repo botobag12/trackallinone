@@ -295,7 +295,7 @@ const developmentPlans = [
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen overflow-hidden bg-[#F8FAFC] text-[#1E293B]">
+    <main className="min-h-screen overflow-x-clip bg-[#F8FAFC] text-[#1E293B]">
       <Header />
 
       <PageBanner

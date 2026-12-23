@@ -55,13 +55,13 @@ export default function PageBanner({
         aria-hidden="true"
         className="absolute inset-0 -z-10 bg-gradient-to-r from-white/35 via-transparent to-transparent"
       />
-      <div className="mx-auto flex min-h-[210px] w-full max-w-6xl flex-col justify-center px-5 py-8 sm:min-h-[240px] sm:px-8">
+      <div className="mx-auto flex min-h-[210px] w-full min-w-0 max-w-6xl flex-col justify-center px-5 py-8 sm:min-h-[240px] sm:px-8">
         {eyebrow && (
           <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#1D4ED8]">
             {eyebrow}
           </p>
         )}
-        <TitleTag className="mt-3 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-[#1E3A8A] sm:text-4xl md:text-[44px]">
+        <TitleTag className="mt-3 max-w-2xl break-words text-3xl font-extrabold leading-tight tracking-tight text-[#1E3A8A] sm:text-4xl md:text-[44px]">
           {title}
         </TitleTag>
         {description && (
@@ -80,7 +80,7 @@ export default function PageBanner({
 }
 
 export const bannerPrimaryLinkClassName =
-  "inline-flex items-center gap-2 rounded-xl bg-[#1D4ED8] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#1D4ED8]/20 transition hover:-translate-y-0.5 hover:bg-[#1E40AF]";
+  "inline-flex max-w-full items-center justify-center gap-2 rounded-xl text-center bg-[#1D4ED8] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#1D4ED8]/20 transition hover:-translate-y-0.5 hover:bg-[#1E40AF]";
 
 export const bannerSecondaryLinkClassName =
-  "inline-flex items-center gap-2 rounded-xl border border-[#93C5FD] bg-white/90 px-5 py-3 text-sm font-extrabold text-[#1D4ED8] transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:bg-white";
+  "inline-flex max-w-full items-center justify-center gap-2 rounded-xl text-center border border-[#93C5FD] bg-white/90 px-5 py-3 text-sm font-extrabold text-[#1D4ED8] transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:bg-white";

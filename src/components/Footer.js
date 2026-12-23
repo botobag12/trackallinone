@@ -96,7 +96,7 @@ const navLinkClassName =
 
 function FooterColumn({ title, children }) {
   return (
-    <div>
+    <div className="min-w-0">
       <h2 className="text-sm font-bold uppercase tracking-[0.16em] text-[#1E293B]">
         {title}
       </h2>
@@ -114,7 +114,7 @@ export default function Footer() {
   return (
     <footer className="border-t-2 border-[#CBD5E1] bg-[#F8FAFC] px-5 pb-7 pt-14 text-[#1E293B] sm:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-2 gap-10 border-b border-[#E2E8F0] pb-10 md:grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr]">
+        <div className="grid grid-cols-2 gap-6 sm:gap-10 border-b border-[#E2E8F0] pb-10 md:grid-cols-[1.5fr_1fr_1fr_1fr_1.2fr]">
           {/* Brand */}
           <div className="col-span-2 max-w-sm md:col-span-1">
             <Link

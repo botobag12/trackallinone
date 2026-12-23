@@ -41,7 +41,7 @@ export default function Header() {
             <img
               src="/TRACK.png"
               alt="TrackAllInOne"
-              className="h-9 w-auto object-contain sm:h-10"
+              className="h-9 w-auto max-w-[58vw] object-contain sm:h-10"
             />
           </Link>
 

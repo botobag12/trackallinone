@@ -711,7 +711,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
 
   
   return (
-    <main className="min-h-screen overflow-hidden bg-[#F8FAFC] text-[#1E293B]">
+    <main className="min-h-screen overflow-x-clip bg-[#F8FAFC] text-[#1E293B]">
       <Header />
 
       {/* MERGED BANNER + HERO: one compact section carries the

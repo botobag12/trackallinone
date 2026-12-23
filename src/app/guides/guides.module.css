@@ -3962,3 +3962,19 @@
 .guideJumpNav a:hover,.guideJumpNav a:focus-visible{transform:translateY(-2px);box-shadow:0 12px 28px rgba(29,78,216,.32)}
 #courier-directory,#country-directory,#guide-topics{scroll-margin-top:92px}
 @media(max-width:640px){.guideJumpNav{top:8px;margin:10px 12px;padding:8px}.guideJumpNav a{padding:11px 14px;font-size:13px}}
+
+/* Mobile zoom / horizontal-overflow guard: the three-column
+   directory previously ran edge to edge with no container, so
+   cards touched (and could pass) the phone viewport edges. */
+.landingLayout {
+  box-sizing: border-box;
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding: 28px 20px 0;
+}
+.landingLayout > * { min-width: 0; }
+@media (max-width: 600px) {
+  .landingLayout { padding: 20px 16px 0; }
+  .topicGrid { grid-template-columns: minmax(0, 1fr); }
+  .landingCallout { flex-direction: column; align-items: stretch; }
+}
