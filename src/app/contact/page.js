@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import PageBanner from "@/components/PageBanner";
 
 export const metadata = {
   title: "Contact Us | Get in Touch",
@@ -89,27 +90,16 @@ export default function ContactPage() {
     <main className="min-h-screen bg-[#F8FAFC] text-[#1E293B]">
       <Header />
 
-      {/* HERO */}
-      <section className="px-4 pb-16 pt-16 text-center sm:px-6 sm:pb-20 sm:pt-24">
-        <div className="mx-auto max-w-4xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#1D4ED8]">
-            <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
-            Get In Touch
-          </div>
-
-          <h1 className="mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
-            Contact <span className="text-[#1D4ED8]">TrackAllInOne</span>
-          </h1>
-
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-8 text-[#64748B] sm:text-lg">
-            Have a question, suggestion, or feedback? We'd be happy
-            to hear from you. Choose your preferred way to get in touch.
-          </p>
-        </div>
-      </section>
+      <PageBanner
+        eyebrow="Get in touch"
+        title="Contact TrackAllInOne"
+        description="Have a question, suggestion, or feedback? Choose your preferred way to get in touch below."
+        image="/images/banners/support-banner.webp"
+        imageAlt="Customer support specialist ready to help"
+      />
 
       {/* CONTACT DETAILS */}
-      <section className="px-4 pb-20 sm:px-6">
+      <section className="px-4 pb-20 pt-10 sm:px-6">
         <div className="mx-auto max-w-6xl">
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {contactDetails.map((item) => (

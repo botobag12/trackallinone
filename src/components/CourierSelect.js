@@ -52,8 +52,8 @@ const AUTOMATIC_OPTION = {
  * Keyboard: ArrowDown/ArrowUp/Enter/Space opens from the button;
  * ArrowUp/ArrowDown moves the active option, Enter selects it,
  * Escape closes. Click-outside closes. The panel is absolutely
- * positioned inside the tracking bar, which sits well inside the
- * hero section, so it is not clipped by the hero's overflow-hidden.
+ * positioned inside the tracking bar below the banner, with a high
+ * stacking order so following page sections cannot cover it.
  *
  * Props:
  * - value: null (Automatic) or { id, name, country }.
@@ -290,7 +290,7 @@ export default function CourierSelect({
     : undefined;
 
   return (
-    <div ref={rootRef} className="relative min-w-0">
+    <div ref={rootRef} className="relative z-[80] min-w-0">
       <button
         ref={buttonRef}
         type="button"
@@ -326,7 +326,7 @@ export default function CourierSelect({
       </button>
 
       {open && (
-        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-50 overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_24px_60px_rgba(15,23,42,0.18)]">
+        <div className="absolute left-0 right-0 top-[calc(100%+8px)] z-[100] overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-[0_24px_60px_rgba(15,23,42,0.18)]">
           <div className="border-b border-[#F1F5F9] p-2">
             <div className="flex items-center gap-2 rounded-xl border border-[#CBD5E1] bg-white px-3 focus-within:border-[#1D4ED8] focus-within:ring-4 focus-within:ring-[#1D4ED8]/10">
               {catalogLoading ? (

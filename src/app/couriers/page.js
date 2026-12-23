@@ -172,6 +172,8 @@ export default function CouriersPage() {
       <PageBanner
         eyebrow="Your global courier directory"
         title="Discover the companies behind your deliveries"
+        image="/images/banners/couriers-banner.webp"
+        imageAlt="Courier sorting hub and delivery vans"
         description={`Explore courier and postal companies from around the world: history, headquarters, delivery networks, services and tracking guidance. Tracking covers ${TRACKING_COURIER_COUNT} couriers and postal services, with complete guides, company profiles and support information for ${DETAILED_COURIER_PROFILE_COUNT} couriers. TrackAllInOne is independent and not affiliated with or endorsed by the couriers named here.`}
       >
         <Link href="#courier-search" className={bannerPrimaryLinkClassName}>

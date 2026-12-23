@@ -146,6 +146,8 @@ const filteredCountries = useMemo(() => {
       <PageBanner
         eyebrow="TrackAllInOne resource centre"
         title="Everything you need to know about courier services"
+        image="/images/banners/guides-banner.webp"
+        imageAlt="Checking parcel delivery progress beside a map"
         description="Practical tracking instructions, delivery statuses, common problems, shipping information and country courier guides."
       >
         <a href="#courier-directory" className={bannerPrimaryLinkClassName}>

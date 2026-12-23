@@ -1,42 +1,48 @@
 /**
- * Narrow page banner, Menu Atlas style: one shared format on
- * every page, only the wording (and optionally the image)
- * changes. Dark scrim keeps the cream heading readable on
- * mobile and desktop; height stays narrow so content and
- * jump links are never pushed far down the page.
+ * Approved realistic page banner: the photograph spans the full
+ * width, the right side stays sharp, and the text side is lightened
+ * and softened so blue hero text remains clearly readable on mobile
+ * and desktop. Each page supplies a different contextual image.
  */
 export default function PageBanner({
   eyebrow,
   title,
   description,
-  image = "/images/courier-directory-banner.webp",
+  image = "/images/banners/home-banner.webp",
   imageAlt = "",
+  imagePosition = "center",
   children,
   titleAs: TitleTag = "h1",
 }) {
   return (
-    <section className="relative isolate overflow-hidden bg-[#0F172A] text-white">
+    <section className="relative isolate overflow-hidden bg-white text-[#0F172A]">
       <img
         src={image}
         alt={imageAlt}
-        className="absolute inset-0 -z-10 h-full w-full object-cover"
+        style={{ objectPosition: imagePosition }}
+        className="absolute inset-0 -z-20 h-full w-full object-cover"
         loading="eager"
+      />
+      {/* Soft blurred/light panel over the text side only. */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-y-0 left-0 -z-10 w-[88%] bg-gradient-to-r from-white/95 via-white/85 to-white/0 backdrop-blur-[2px] sm:w-[72%]"
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-gradient-to-r from-[#0F172A]/95 via-[#1E40AF]/85 to-[#0F172A]/55"
+        className="absolute inset-0 -z-10 bg-gradient-to-r from-white/35 via-transparent to-transparent"
       />
-      <div className="mx-auto flex min-h-[190px] w-full max-w-6xl flex-col justify-center px-5 py-7 sm:min-h-[215px] sm:px-8">
+      <div className="mx-auto flex min-h-[210px] w-full max-w-6xl flex-col justify-center px-5 py-8 sm:min-h-[240px] sm:px-8">
         {eyebrow && (
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#FCD34D]">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#1D4ED8]">
             {eyebrow}
           </p>
         )}
-        <TitleTag className="mt-3 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight text-[#FFF7ED] sm:text-4xl md:text-[44px]">
+        <TitleTag className="mt-3 max-w-2xl text-3xl font-extrabold leading-tight tracking-tight text-[#1E3A8A] sm:text-4xl md:text-[44px]">
           {title}
         </TitleTag>
         {description && (
-          <p className="mt-3 max-w-2xl text-sm leading-7 text-[#E2E8F0] sm:text-base">
+          <p className="mt-3 max-w-xl text-sm font-medium leading-7 text-[#334155] sm:text-base">
             {description}
           </p>
         )}
@@ -51,7 +57,7 @@ export default function PageBanner({
 }
 
 export const bannerPrimaryLinkClassName =
-  "inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-extrabold text-[#1E40AF] transition hover:-translate-y-0.5 hover:bg-[#EFF6FF]";
+  "inline-flex items-center gap-2 rounded-xl bg-[#1D4ED8] px-5 py-3 text-sm font-extrabold text-white shadow-lg shadow-[#1D4ED8]/20 transition hover:-translate-y-0.5 hover:bg-[#1E40AF]";
 
 export const bannerSecondaryLinkClassName =
-  "inline-flex items-center gap-2 rounded-xl border border-white/40 px-5 py-3 text-sm font-extrabold text-white transition hover:-translate-y-0.5 hover:border-white hover:bg-white/10";
+  "inline-flex items-center gap-2 rounded-xl border border-[#93C5FD] bg-white/90 px-5 py-3 text-sm font-extrabold text-[#1D4ED8] transition hover:-translate-y-0.5 hover:border-[#1D4ED8] hover:bg-white";

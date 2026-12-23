@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import PageBanner, { bannerPrimaryLinkClassName, bannerSecondaryLinkClassName } from "@/components/PageBanner";
 import { TRACKING_COURIER_COUNT, DETAILED_COURIER_PROFILE_COUNT, COUNTRY_GUIDE_COUNT } from "@/lib/site-stats";
 
 const courierCount = TRACKING_COURIER_COUNT;
@@ -297,120 +298,22 @@ export default function AboutPage() {
     <main className="min-h-screen overflow-hidden bg-[#F8FAFC] text-[#1E293B]">
       <Header />
 
-      {/* HERO */}
-      <section className="relative px-4 pb-20 pt-16 sm:px-6 sm:pb-24 sm:pt-24">
-        <div className="absolute -right-32 top-0 h-80 w-80 rounded-full bg-[#FFFBEB]/50 blur-3xl" />
-        <div className="absolute -left-32 bottom-0 h-72 w-72 rounded-full bg-[#E2E8F0]/60 blur-3xl" />
-
-        <div className="relative mx-auto grid max-w-6xl items-center gap-14 lg:grid-cols-2">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#1D4ED8]">
-              <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
-              About TrackAllInOne
-            </div>
-
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.12] tracking-tight sm:text-5xl lg:text-6xl">
-              Bringing courier information and shipment tracking
-              <span className="text-[#1D4ED8]"> together.</span>
-            </h1>
-
-            <p className="mt-6 max-w-xl text-base leading-8 text-[#64748B] sm:text-lg">
-              TrackAllInOne is an independent shipment tracking and
-              courier information platform. We bring tracking tools,
-              courier company profiles, and practical delivery
-              resources together to help people better understand
-              their shipments and the companies delivering them.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Link
-                href="/"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1D4ED8] px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-[#1D4ED8]/15 transition hover:-translate-y-0.5 hover:bg-[#1E40AF]"
-              >
-                Track a Shipment →
-              </Link>
-
-              <Link
-                href="/couriers"
-                className="inline-flex items-center justify-center rounded-xl border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-bold text-[#1D4ED8] transition hover:border-[#1D4ED8]"
-              >
-                Explore Couriers
-              </Link>
-            </div>
-          </div>
-
-          {/* HERO VISUAL */}
-          <div className="relative mx-auto w-full max-w-lg">
-            <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-[#FFFBEB] blur-3xl" />
-            <div className="absolute -bottom-8 -left-8 h-40 w-40 rounded-full bg-[#E2E8F0] blur-3xl" />
-
-            <div className="relative rounded-[30px] border border-[#E2E8F0] bg-white p-6 shadow-[0_25px_70px_rgba(15,23,42,0.10)] sm:p-8">
-              <div className="flex items-center justify-between gap-4">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#94A3B8]">
-                    About TrackAllInOne
-                  </p>
-                  <h2 className="mt-2 text-xl font-extrabold">
-                    One place for delivery information
-                  </h2>
-                </div>
-
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#EFF6FF] text-[#1D4ED8]">
-                  <PackageIcon size={24} />
-                </div>
-              </div>
-
-              <div className="mt-7 rounded-2xl bg-[#F8FAFC] p-5">
-                <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[#1D4ED8]">
-                    <SearchIcon size={20} />
-                  </div>
-                  <div>
-                    <p className="text-sm font-bold">Shipment tracking</p>
-                    <p className="mt-1 text-xs text-[#64748B]">
-                      Check available delivery updates
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-5 flex h-12 items-center rounded-xl border border-[#E2E8F0] bg-white px-4 text-sm text-[#94A3B8]">
-                  Enter tracking number...
-                </div>
-
-                <div className="mt-3 rounded-xl bg-[#1D4ED8] py-3 text-center text-sm font-bold text-white">
-                  Track Shipment →
-                </div>
-              </div>
-
-              <div className="mt-6 grid grid-cols-2 gap-3">
-                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                  <span className="text-[#1D4ED8]"><GlobeIcon size={20} /></span>
-                  <p className="mt-3 text-2xl font-extrabold tabular-nums">
-                    {courierCount.toLocaleString()}
-                  </p>
-                  <p className="mt-1 text-xs leading-5 text-[#64748B]">
-                    Couriers in tracking catalogue
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4">
-                  <span className="text-[#1D4ED8]"><BookOpenIcon size={20} /></span>
-                  <p className="mt-3 text-lg font-extrabold">
-                    Resources
-                  </p>
-                  <p className="mt-1 text-xs leading-5 text-[#64748B]">
-                    Profiles and tracking guides
-                  </p>
-                </div>
-              </div>
-
-              <p className="mt-5 text-xs leading-6 text-[#64748B]">
-                Directory listings represent courier information
-                availability, not guaranteed live tracking support
-                for every carrier.
-              </p>
-            </div>
-          </div>
+      <PageBanner
+        eyebrow="About TrackAllInOne"
+        title="Bringing courier information and shipment tracking together."
+        description="TrackAllInOne is an independent shipment tracking and courier information platform, bringing tracking tools, courier company profiles and practical delivery resources together."
+        image="/images/banners/support-banner.webp"
+        imageAlt="TrackAllInOne support specialist helping a customer"
+        imagePosition="center right"
+      >
+        <Link href="/#tracking" className={bannerPrimaryLinkClassName}>Track a Shipment →</Link>
+        <Link href="/couriers" className={bannerSecondaryLinkClassName}>Explore Couriers</Link>
+      </PageBanner>
+      <section className="px-4 py-8 sm:px-6">
+        <div className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-3">
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5"><p className="text-2xl font-extrabold text-[#1D4ED8]">{courierCount.toLocaleString()}</p><p className="mt-1 text-sm text-[#64748B]">Couriers in tracking catalogue</p></div>
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5"><p className="text-2xl font-extrabold text-[#1D4ED8]">{DETAILED_COURIER_PROFILE_COUNT}</p><p className="mt-1 text-sm text-[#64748B]">Detailed courier profiles and guides</p></div>
+          <div className="rounded-2xl border border-[#E2E8F0] bg-white p-5"><p className="text-2xl font-extrabold text-[#1D4ED8]">{COUNTRY_GUIDE_COUNT}</p><p className="mt-1 text-sm text-[#64748B]">Published country guides</p></div>
         </div>
       </section>
 

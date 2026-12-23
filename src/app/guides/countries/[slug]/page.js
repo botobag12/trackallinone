@@ -6,6 +6,7 @@ import { client } from "@/sanity/lib/client";
 import { countries, getCountryBySlug } from "@/data/countries";
 import couriers from "@/data/couriers";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import PageBanner from "@/components/PageBanner";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbList } from "@/lib/structured-data";
 import styles from "./country-page.module.css";
@@ -430,29 +431,18 @@ export default async function CountryGuidePage({ params }) {
 
         {guide ? (
           <>
-            <header className={styles.countryHero}>
-              <div className={styles.countryHeroFlag}>
-                <img
-                  src={flagUrl}
-                  alt={`${countryName} flag`}
-                  width="64"
-                  height="44"
-                  className={styles.countryHeroFlagImage}
-                />
-              </div>
-
-              <div className={styles.countryHeroText}>
-                <span className={styles.eyebrow}>
-                  COUNTRY COURIER GUIDE
-                </span>
-
-                <h1>Courier Services in {countryName}</h1>
-
-                {guide.introduction && (
-                  <p>{guide.introduction}</p>
-                )}
-              </div>
-            </header>
+            <PageBanner
+              eyebrow="Country courier guide"
+              title={`Courier Services in ${countryName}`}
+              description={guide.introduction || undefined}
+              image="/images/banners/couriers-banner.webp"
+              imageAlt={`Courier delivery network for ${countryName}`}
+            >
+              <span className="inline-flex items-center gap-3 rounded-xl border border-[#CBD5E1] bg-white/90 px-4 py-2 text-sm font-extrabold text-[#1E3A8A]">
+                <img src={flagUrl} alt={`${countryName} flag`} width="40" height="28" className="rounded" />
+                {countryName}
+              </span>
+            </PageBanner>
 
             <div className={styles.articleMeta}>
               <span>

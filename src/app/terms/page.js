@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import PageBanner from "@/components/PageBanner";
 import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
 
 const courierCount = TRACKING_COURIER_COUNT;
@@ -32,31 +33,17 @@ export default function TermsPage() {
     <main className="min-h-screen bg-[#F8FAFC] text-[#1E293B]">
       <Header />
 
-      {/* HERO */}
-      <section className="relative overflow-hidden px-4 py-16 text-center sm:px-6 sm:py-20">
-        <div className="absolute -left-24 top-0 h-64 w-64 rounded-full bg-[#FFFBEB]/40 blur-3xl" />
-        <div className="absolute -right-24 bottom-0 h-64 w-64 rounded-full bg-[#E2E8F0]/50 blur-3xl" />
-
-        <div className="relative mx-auto max-w-4xl">
-          <p className="font-semibold uppercase tracking-[0.2em] text-[#1D4ED8]">
-            Legal &amp; Guidelines
-          </p>
-
-          <h1 className="mt-4 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Terms &amp; Conditions
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#64748B]">
-            Please review these terms before using TrackAllInOne.
-            They explain our tracking services, courier directory,
-            information resources, service limitations, and your
-            responsibilities when using our website.
-          </p>
-        </div>
-      </section>
+      <PageBanner
+        eyebrow="Legal and guidelines"
+        title="Terms & Conditions"
+        description="Please review these terms before using TrackAllInOne. They explain our tracking services, courier directory, information resources, service limitations, and your responsibilities."
+        image="/images/banners/couriers-banner.webp"
+        imageAlt="Courier network and delivery vans"
+        imagePosition="center right"
+      />
 
       {/* TERMS CONTENT */}
-      <section className="px-4 pb-20 sm:px-6">
+      <section className="px-4 pb-20 pt-10 sm:px-6">
         <div className="mx-auto max-w-4xl">
           <article className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8 md:p-12">
             <div className="flex flex-wrap items-center justify-between gap-3">

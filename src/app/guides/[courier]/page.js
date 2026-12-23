@@ -6,6 +6,7 @@ import { client } from "@/sanity/lib/client";
 import couriers from "@/data/couriers";
 import styles from "../guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import PageBanner, { bannerPrimaryLinkClassName, bannerSecondaryLinkClassName } from "@/components/PageBanner";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbList, faqPage } from "@/lib/structured-data";
 import ArticleTableOfContents from "./[slug]/ArticleTableOfContents";
@@ -525,51 +526,16 @@ export default async function CourierGuidePage({ params }) {
         ]}
       />
 
-      {/* HERO */}
-      <section className={styles.guideHero}>
-        <div className={styles.guideHeroContent}>
-          <span className={styles.guideEyebrow}>
-            COURIER TRACKING GUIDE
-          </span>
-
-          <h1>
-            {guide?.pageTitle ||
-              `${courier.name} Tracking Guide`}
-          </h1>
-
-          <p>
-            {guide?.heroDescription ||
-              `Find helpful information about ${courier.name} shipment tracking, delivery updates, and common tracking questions.`}
-          </p>
-
-          <div className={styles.guideHeroActions}>
-            <Link href="/" className={styles.guidePrimaryButton}>
-              Track a Shipment <span aria-hidden="true">→</span>
-            </Link>
-
-            <a
-              href="#how-to-track"
-              className={styles.guideSecondaryButton}
-            >
-              How tracking works
-            </a>
-          </div>
-        </div>
-
-        <div className={styles.guideHeroVisual} aria-hidden="true">
-          <div className={styles.guideHeroIcon}><PackageIcon /></div>
-          <div className={styles.guideHeroVisualLabel}>
-            <span className={styles.guideLiveDot} />
-            Shipment tracking guide
-          </div>
-          <div className={styles.guideHeroVisualLine} />
-          <div className={styles.guideHeroVisualSteps}>
-            <span>Booked</span>
-            <span>In transit</span>
-            <span>Delivered</span>
-          </div>
-        </div>
-      </section>
+      <PageBanner
+        eyebrow="Courier tracking guide"
+        title={guide?.pageTitle || `${courier.name} Tracking Guide`}
+        description={guide?.heroDescription || `Find helpful information about ${courier.name} shipment tracking, delivery updates, and common tracking questions.`}
+        image="/images/banners/guides-banner.webp"
+        imageAlt="Checking parcel delivery progress beside a map"
+      >
+        <Link href="/#tracking" className={bannerPrimaryLinkClassName}>Track a Shipment →</Link>
+        <a href="#how-to-track" className={bannerSecondaryLinkClassName}>How tracking works</a>
+      </PageBanner>
 
       {/* INTRODUCTION */}
       {guide?.introduction && (

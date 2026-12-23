@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { client } from "@/sanity/lib/client";
 import couriers from "@/data/couriers";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import PageBanner, { bannerSecondaryLinkClassName } from "@/components/PageBanner";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbList } from "@/lib/structured-data";
 import styles from "@/app/guides/guides.module.css";
@@ -149,6 +150,15 @@ export default async function CategoryPage({ params }) {
         ]}
       />
 
+      <PageBanner
+        eyebrow="Guide category"
+        title={category.title}
+        description={description}
+        image="/images/banners/guides-banner.webp"
+        imageAlt="Parcel tracking guides and delivery map"
+      >
+        <Link href="/guides" className={bannerSecondaryLinkClassName}>All guides</Link>
+      </PageBanner>
       <div className={styles.content}>
         <div className={styles.sectionHeading}>
           <div>

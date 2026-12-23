@@ -2,6 +2,7 @@
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
+import PageBanner from "@/components/PageBanner";
 import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
 
 const courierCount = TRACKING_COURIER_COUNT;
@@ -246,43 +247,17 @@ export default function PrivacyPage() {
     <main className="min-h-screen bg-[#F8FAFC] text-[#1E293B]">
       <Header />
 
-      {/* HERO */}
-      <section className="relative overflow-hidden px-4 py-16 text-center sm:px-6 sm:py-20">
-        <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#FFFBEB]/60 blur-3xl" />
-        <div className="absolute -bottom-24 -left-20 h-64 w-64 rounded-full bg-[#E2E8F0]/60 blur-3xl" />
-
-        <div className="relative mx-auto max-w-4xl">
-          <p className="inline-flex items-center gap-2 rounded-full border border-[#CBD5E1] bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">
-            <span className="h-2 w-2 rounded-full bg-[#1D4ED8]" />
-            Legal & Privacy
-          </p>
-
-          <h1 className="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl">
-            Privacy Policy
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-2xl leading-8 text-[#64748B]">
-            Learn how TrackAllInOne processes information when
-            you use our shipment tracking tools, explore courier
-            profiles, read educational resources, or contact us.
-          </p>
-
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <span className="rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#64748B]">
-              Shipment tracking
-            </span>
-            <span className="rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#64748B]">
-              Courier directory
-            </span>
-            <span className="rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#64748B]">
-              Website analytics
-            </span>
-          </div>
-        </div>
-      </section>
+      <PageBanner
+        eyebrow="Legal and privacy"
+        title="Privacy Policy"
+        description="Learn how TrackAllInOne processes information when you use our shipment tracking tools, explore courier profiles, read educational resources, or contact us."
+        image="/images/banners/guides-banner.webp"
+        imageAlt="Checking parcel information privately on a phone"
+        imagePosition="center right"
+      />
 
       {/* POLICY CONTENT */}
-      <section className="px-4 pb-20 sm:px-6">
+      <section className="px-4 pb-20 pt-10 sm:px-6">
         <div className="mx-auto max-w-4xl">
           <article className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8 md:p-12">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-6">

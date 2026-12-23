@@ -721,7 +721,22 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
         eyebrow="Independent courier tracking"
         title="Your parcels. Your updates."
         description="Track shipments from supported courier and postal services around the world. Tracking covers 785 couriers and postal services, with complete guides and support information for 22 couriers."
+        image="/images/banners/home-banner.webp"
+        imageAlt="Courier handing a parcel to a customer"
       >
+        <Link href="/couriers" className={bannerSecondaryLinkClassName}>
+          Courier directory
+        </Link>
+        <Link href="/guides" className={bannerSecondaryLinkClassName}>
+          Tracking guides
+        </Link>
+      </PageBanner>
+
+      {/* Tracking sits below the banner, never overlaying it. Its
+          stacking context stays above the following 785/statistics
+          section so the courier dropdown is never hidden. */}
+      <section className="relative z-[60] px-5 pt-6 sm:px-8">
+        <div className="mx-auto w-full max-w-6xl">
       {/* UNIFIED TRACKING BAR — one bar, one action:
           [tracking number] [courier dropdown] [Track].
           Full container width on desktop, stacked on mobile. */}
@@ -737,7 +752,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                 handleTrack(selectedCourier?.id || null);
               }
             }}
-            className="flex flex-col gap-3 rounded-[20px] border border-[#E2E8F0] bg-white p-2.5 shadow-[0_24px_80px_rgba(15,23,42,0.12)] sm:p-3 lg:flex-row lg:items-stretch lg:gap-0 lg:divide-x lg:divide-[#E2E8F0]"
+            className="relative z-[70] flex flex-col gap-3 rounded-[20px] border border-[#E2E8F0] bg-white p-2.5 shadow-[0_24px_80px_rgba(15,23,42,0.12)] sm:p-3 lg:flex-row lg:items-stretch lg:gap-0 lg:divide-x lg:divide-[#E2E8F0]"
           >
             {/* TRACKING NUMBER */}
             <div className="min-w-0 flex-1">
@@ -802,26 +817,19 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
           </form>
 
           {/* HELPER LINE */}
-          <p className="mt-3 text-sm text-[#E2E8F0]">
+          <p className="mt-3 text-sm text-[#475569]">
             Don&apos;t know your courier? Leave it on
             Automatic — we&apos;ll detect it for you.
           </p>
         </div>
       </Reveal>
 
-        <div className="flex flex-wrap gap-3">
-          <Link href="/couriers" className={bannerSecondaryLinkClassName}>
-            Courier directory
-          </Link>
-          <Link href="/guides" className={bannerSecondaryLinkClassName}>
-            Tracking guides
-          </Link>
         </div>
-      </PageBanner>
+      </section>
 
       {/* Results, statistics and process follow directly — no second
           hero heading or repeated introduction. */}
-      <section className="relative isolate overflow-hidden px-4 pb-14 pt-6 sm:px-6 sm:pb-20 sm:pt-8">
+      <section className="relative isolate z-0 overflow-hidden px-4 pb-14 pt-6 sm:px-6 sm:pb-20 sm:pt-8">
         <div className="mx-auto max-w-6xl">
           <div>
             {/* ERROR MESSAGE */}
