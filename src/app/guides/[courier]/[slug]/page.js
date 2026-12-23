@@ -4,6 +4,8 @@ import couriers from "../../../../data/couriers";
 import ArticleView from "@/components/ArticleView";
 import { stripTitleSuffix } from "@/lib/metadata";
 
+export const revalidate = 86400;
+
 const ARTICLE_QUERY = `*[
   _type == "post" &&
   courierId == $courierId &&
@@ -39,7 +41,7 @@ const ARTICLE_QUERY = `*[
 }`;
 
 async function getArticle(courierId, slug) {
-  return client.fetch(ARTICLE_QUERY, { courierId, slug });
+  return client.fetch(ARTICLE_QUERY, { courierId, slug }, { next: { revalidate: 86400 } });
 }
 
 export async function generateMetadata({ params }) {

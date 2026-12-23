@@ -8,6 +8,7 @@ import Link from "next/link";
 import TrackingTimeline from "@/components/TrackingTimeline";
 import Reveal from "@/components/Reveal";
 import CourierSelect from "@/components/CourierSelect";
+import couriers from "@/data/couriers";
 import {
   IconAlert,
   IconBook,
@@ -549,6 +550,12 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
     ? getCourierName(trackingResult)
     : "";
 
+  // Recommendation details only for a manually selected detailed
+  // courier. Automatic/catalogue-only results show no extra details.
+  const selectedDetailedCourier = selectedCourier
+    ? couriers.find((courier) => courier.id === selectedCourier.id)
+    : null;
+
   /* -----------------------------------------------------
      PDF DOWNLOAD
   ----------------------------------------------------- */
@@ -879,6 +886,18 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
 
                 <div className="p-5 sm:p-6">
                   <TrackingTimeline result={trackingResult} />
+
+                  {selectedDetailedCourier && (
+                    <aside className="mt-6 rounded-2xl border border-blue-100 bg-blue-50 p-5">
+                      <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1D4ED8]">Recommended next step</p>
+                      <h3 className="mt-2 font-extrabold text-[#1E293B]">Need help with this {selectedDetailedCourier.name} shipment?</h3>
+                      <p className="mt-2 text-sm leading-6 text-[#64748B]">Read our {selectedDetailedCourier.name} tracking guide for status meanings and delivery problems, or contact {selectedDetailedCourier.name} through its official website with your tracking number.</p>
+                      <div className="mt-4 flex flex-wrap gap-3">
+                        <Link href={`/guides/${selectedDetailedCourier.id}`} className="rounded-xl bg-[#1D4ED8] px-5 py-3 text-sm font-extrabold text-white">Read {selectedDetailedCourier.name} Guide →</Link>
+                        <a href={selectedDetailedCourier.contactUrl || selectedDetailedCourier.officialUrl} target="_blank" rel="noopener noreferrer" className="rounded-xl border border-[#CBD5E1] bg-white px-5 py-3 text-sm font-extrabold text-[#1D4ED8]">Official {selectedDetailedCourier.name} Contact ↗</a>
+                      </div>
+                    </aside>
+                  )}
 
                   {/* PDF REPORT */}
                   <button

@@ -54,7 +54,7 @@ export default async function PopularGuides() {
     articles = await client.fetch(
       POPULAR_ARTICLES_QUERY,
       { slugs: POPULAR_SLUGS.map((item) => item.slug) },
-      { next: { revalidate: 60 } }
+      { next: { revalidate: 86400 } }
     );
   } catch {
     return null;

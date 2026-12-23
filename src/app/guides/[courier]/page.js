@@ -13,6 +13,8 @@ import ArticleView from "@/components/ArticleView";
 import ReadingProgress from "@/components/ReadingProgress";
 import { stripTitleSuffix } from "@/lib/metadata";
 
+export const revalidate = 86400;
+
 const COURIER_GUIDE_QUERY = `*[
   _type == "courierGuide" &&
   courierId == $courierId &&
@@ -102,11 +104,11 @@ const ARTICLES_QUERY = `*[
 }`;
 
 async function getCourierGuide(courierId) {
-  return client.fetch(COURIER_GUIDE_QUERY, { courierId });
+  return client.fetch(COURIER_GUIDE_QUERY, { courierId }, { next: { revalidate: 86400 } });
 }
 
 async function getCourierArticles(courierId) {
-  return client.fetch(ARTICLES_QUERY, { courierId });
+  return client.fetch(ARTICLES_QUERY, { courierId }, { next: { revalidate: 86400 } });
 }
 
 function formatDate(date) {
@@ -304,7 +306,7 @@ const GENERAL_POST_QUERY = `*[
 }`;
 
 async function getGeneralPost(slug) {
-  return client.fetch(GENERAL_POST_QUERY, { slug });
+  return client.fetch(GENERAL_POST_QUERY, { slug }, { next: { revalidate: 86400 } });
 }
 
 export async function generateMetadata({ params }) {

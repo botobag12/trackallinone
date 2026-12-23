@@ -223,6 +223,13 @@ const filteredCountries = useMemo(() => {
         </div>
       </header>
 
+      <nav className={styles.guideJumpNav} aria-label="Jump to guide sections">
+        <a href="#courier-directory">🚚 Courier Guides</a>
+        <a href="#country-directory">🌍 Country Guides</a>
+        <a href="#guide-topics">🧭 Topics</a>
+        <Link href="/">📦 Track a Parcel</Link>
+      </nav>
+
       {/* THREE-COLUMN DIRECTORY LAYOUT */}
       <div className={styles.landingLayout}>
 
@@ -342,9 +349,8 @@ const filteredCountries = useMemo(() => {
     </p>
 
     <p>
-      We are developing these country resources progressively.
-      Some country pages are already being prepared for detailed
-      information, while others will be expanded over time.
+      Browse 195 published country guides, 22 detailed courier
+      profiles, and tracking help for a 785-courier catalogue.
     </p>
   </div>
 
@@ -353,7 +359,7 @@ const filteredCountries = useMemo(() => {
   </Link>
 </section>
 
-          <section className={styles.topicsIntro}>
+          <section className={styles.topicsIntro} id="guide-topics">
             <span className={styles.landingEyebrow}>
               EXPLORE OUR RESOURCES
             </span>

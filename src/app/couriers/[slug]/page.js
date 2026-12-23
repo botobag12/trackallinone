@@ -167,7 +167,7 @@ async function getCourierProfile(courierId) {
   return client.fetch(
     COURIER_PROFILE_QUERY,
     { courierId },
-    { next: { revalidate: 60 } }
+    { next: { revalidate: 86400 } }
   );
 }
 
@@ -175,7 +175,7 @@ async function getCourierArticles(courierId) {
   return client.fetch(
     ARTICLES_QUERY,
     { courierId },
-    { next: { revalidate: 60 } }
+    { next: { revalidate: 86400 } }
   );
 }
 

@@ -2,9 +2,9 @@
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import couriers from "@/data/couriers";
+import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
 
-const courierCount = couriers.length;
+const courierCount = TRACKING_COURIER_COUNT;
 
 export const metadata = {
   title: "Privacy Policy",
@@ -193,8 +193,10 @@ const policySections = [
     title: "10. Cookies, Analytics, and Advertising",
     paragraphs: [
       "Cookies and similar technologies may be used by TrackAllInOne or third-party services to support website functionality, security, analytics, and advertising where applicable.",
+      "Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to TrackAllInOne and other websites. Google's use of advertising cookies enables Google and its partners to serve ads based on visits to this site and/or other sites on the internet.",
+      "Users may opt out of personalised advertising by visiting Google Ads Settings (https://adssettings.google.com). Users may also opt out of some third-party vendors' use of cookies for personalised advertising at https://www.aboutads.info/choices/.",
+      "Where required in the EEA, United Kingdom and Switzerland, advertising cookies and personalised ads are subject to consent through a Google-certified consent management platform before those cookies are used.",
       "Operational tracking analytics are separate from browser cookie-based analytics. Our internal monitoring of tracking requests does not necessarily depend on cookies.",
-      "If analytics or advertising services are enabled, those services may use cookies, identifiers, or similar technologies according to their own configurations and policies.",
       "You can manage or restrict cookies through your browser settings where those controls are available. Disabling certain cookies may affect some website functionality.",
     ],
   },

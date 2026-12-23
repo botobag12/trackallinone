@@ -78,7 +78,8 @@ export function article({
       "@type": "WebPage",
       "@id": `${SITE_URL}${path}`,
     },
-    author: { "@id": ORGANIZATION_ID },
+    author: { "@type": "Organization", name: "TrackAllInOne Editorial Team", "@id": ORGANIZATION_ID },
+    reviewedBy: { "@type": "Person", name: "Rahat Hussain", url: `${SITE_URL}/about#editorial` },
     publisher: { "@id": ORGANIZATION_ID },
   };
 

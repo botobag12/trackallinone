@@ -2,9 +2,9 @@
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import couriers from "@/data/couriers";
+import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
 
-const courierCount = couriers.length;
+const courierCount = TRACKING_COURIER_COUNT;
 
 export const metadata = {
   title: "Terms & Conditions",

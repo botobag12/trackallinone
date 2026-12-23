@@ -215,9 +215,8 @@ export default function ArticleView({
           )}
 
           <div className={styles.articleMeta}>
-            {article.author?.name && (
-              <span>By {article.author.name}</span>
-            )}
+            <span>By TrackAllInOne Editorial Team</span>
+            <span>Reviewed by <Link href="/about#editorial">Rahat Hussain</Link></span>
 
             {article.publishedAt && (
               <span>Published {formatArticleDate(article.publishedAt)}</span>

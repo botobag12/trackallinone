@@ -34,7 +34,7 @@ export default async function LatestGuides() {
   const articles = await client.fetch(
     LATEST_ARTICLES_QUERY,
     {},
-    { next: { revalidate: 60 } }
+    { next: { revalidate: 86400 } }
   );
 
   if (!articles.length) return null;

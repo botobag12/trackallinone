@@ -11,7 +11,7 @@ import { breadcrumbList } from "@/lib/structured-data";
 import styles from "./country-page.module.css";
 import { stripTitleSuffix } from "@/lib/metadata";
 
-export const revalidate = 60;
+export const revalidate = 86400;
 export const dynamicParams = true;
 
 const COUNTRY_GUIDE_QUERY = `*[
@@ -35,7 +35,7 @@ async function getCountryGuide(slug) {
   return client.fetch(
     COUNTRY_GUIDE_QUERY,
     { slug },
-    { next: { revalidate: 60 } }
+    { next: { revalidate: 86400 } }
   );
 }
 

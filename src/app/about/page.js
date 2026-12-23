@@ -2,9 +2,9 @@
 import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
-import couriers from "@/data/couriers";
+import { TRACKING_COURIER_COUNT, DETAILED_COURIER_PROFILE_COUNT, COUNTRY_GUIDE_COUNT } from "@/lib/site-stats";
 
-const courierCount = couriers.length;
+const courierCount = TRACKING_COURIER_COUNT;
 
 export const metadata = {
   title: "About Us | Global Courier Directory & Tracking",
@@ -276,7 +276,7 @@ const developmentPlans = [
     number: "02",
     title: "Broader Tracking Coverage",
     description:
-      "Our directory includes around 785 courier and postal-service listings. An important development priority is to improve tracking coverage across this directory, progressively expanding the number of carriers for which useful tracking results can be retrieved.",
+      "Our tracking catalogue covers 785 couriers and postal services, with 22 detailed courier profiles and 195 published country guides. An important development priority is to improve tracking coverage across this directory, progressively expanding the number of carriers for which useful tracking results can be retrieved.",
   },
   {
     number: "03",
@@ -389,7 +389,7 @@ export default function AboutPage() {
                     {courierCount.toLocaleString()}
                   </p>
                   <p className="mt-1 text-xs leading-5 text-[#64748B]">
-                    Courier and postal listings
+                    Couriers in tracking catalogue
                   </p>
                 </div>
 
@@ -617,9 +617,7 @@ export default function AboutPage() {
       </p>
 
       <p className="mt-4 leading-8 text-[#64748B]">
-        Our country directory includes 195 country entries. Detailed
-        information is being developed and published progressively,
-        so the availability of information varies by country.
+        Our country directory includes 195 published country guides. Coverage and detail vary by country, and guides are reviewed and expanded over time.
       </p>
 
       <Link
@@ -1000,6 +998,20 @@ export default function AboutPage() {
                 </p>
               </article>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* EDITORIAL OWNERSHIP */}
+      <section id="editorial" className="border-y border-[#E2E8F0] bg-white px-4 py-16 sm:px-6 sm:py-20">
+        <div className="mx-auto max-w-4xl">
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1D4ED8]">Editorial Ownership</p>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Owned and reviewed by Rahat Hussain.</h2>
+          <p className="mt-6 leading-8 text-[#64748B]">TrackAllInOne is owned and edited by Rahat Hussain. Guides are published by the TrackAllInOne Editorial Team and reviewed by Rahat Hussain for accuracy, clarity and independence. We use official courier sources where available, label uncertainty honestly, and correct confirmed errors. TrackAllInOne is independent and is not affiliated with or endorsed by the couriers named on this site.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link href="/guides#courier-directory" className="rounded-xl bg-[#1D4ED8] px-6 py-3.5 text-sm font-bold text-white">Courier Guides →</Link>
+            <Link href="/guides#country-directory" className="rounded-xl border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-bold text-[#1D4ED8]">Country Guides →</Link>
+            <Link href="/contact" className="rounded-xl border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-bold text-[#1D4ED8]">Contact the Editor →</Link>
           </div>
         </div>
       </section>

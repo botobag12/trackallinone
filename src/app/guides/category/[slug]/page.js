@@ -9,7 +9,7 @@ import styles from "@/app/guides/guides.module.css";
 import { stripTitleSuffix } from "@/lib/metadata";
 import { articlePath } from "@/lib/article-url";
 
-export const revalidate = 60;
+export const revalidate = 86400;
 export const dynamicParams = true;
 
 /**
@@ -60,7 +60,7 @@ async function getCategory(slug) {
   return client.fetch(
     CATEGORY_QUERY,
     { slug },
-    { next: { revalidate: 60 } }
+    { next: { revalidate: 86400 } }
   );
 }
 
@@ -68,7 +68,7 @@ async function getCategoryPosts(categoryId) {
   return client.fetch(
     CATEGORY_POSTS_QUERY,
     { categoryId },
-    { next: { revalidate: 60 } }
+    { next: { revalidate: 86400 } }
   );
 }
 
@@ -89,6 +89,7 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  const posts = await getCategoryPosts(category._id);
   const description =
     CATEGORY_DESCRIPTIONS[category.slug] ||
     `Articles in the ${category.title} category on TrackAllInOne.`;
@@ -99,6 +100,7 @@ export async function generateMetadata({ params }) {
     title: stripTitleSuffix(category.title),
     description,
     alternates: { canonical },
+    robots: { index: posts.length >= 3, follow: true },
     openGraph: {
       title: `${category.title} | TrackAllInOne`,
       description,
@@ -123,6 +125,7 @@ export default async function CategoryPage({ params }) {
   if (!category) notFound();
 
   const articles = await getCategoryPosts(category._id);
+  const posts = await getCategoryPosts(category._id);
   const description =
     CATEGORY_DESCRIPTIONS[category.slug] ||
     `Articles in the ${category.title} category.`;

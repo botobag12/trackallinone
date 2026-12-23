@@ -22,7 +22,7 @@ const TRACKING_COURIER_COUNT_FALLBACK = 785;
 
 // Keep the homepage statistics fresh: counts are re-fetched
 // at most once a minute (they change as scheduled posts go live).
-export const revalidate = 60;
+export const revalidate = 86400;
 
 const COUNTS_QUERY = `{
   "guides": count(*[
@@ -84,7 +84,7 @@ export default async function HomePage() {
     const counts = await client.fetch(
       COUNTS_QUERY,
       {},
-      { next: { revalidate: 60 } }
+      { next: { revalidate: 86400 } }
     );
 
     if (typeof counts?.guides === "number") stats.guides = counts.guides;

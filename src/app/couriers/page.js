@@ -196,7 +196,7 @@ export default function CouriersPage() {
             <div className={styles.heroStats}>
               <div>
                 <strong>{couriers.length}+</strong>
-                <span>Directory listings</span>
+                <span>Detailed courier profiles</span>
               </div>
 
               <div className={styles.statDivider} />

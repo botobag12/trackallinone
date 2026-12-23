@@ -6,7 +6,7 @@ import { articlePath } from "@/lib/article-url";
 // Regenerate on each request: route-level hourly ISR was not firing
 // reliably in production (sitemap lagged published guides by hours).
 // The Sanity fetches below stay cached for an hour, so this is cheap.
-export const dynamic = "force-dynamic";
+export const revalidate = 86400;
 
 export default async function sitemap() {
   const baseUrl = "https://www.trackallinone.com";
@@ -58,8 +58,8 @@ export default async function sitemap() {
       {},
       // Match the country/category pages: without an explicit fetch
       // revalidation window, the Sanity response can stay cached from
-      // build time even though the route itself revalidates hourly.
-      { next: { revalidate: 3600 } }
+      // build time even though the route itself revalidates daily.
+      { next: { revalidate: 86400 } }
     );
   } catch (error) {
     console.error("Could not fetch Sanity articles for sitemap:", error);
@@ -90,7 +90,7 @@ export default async function sitemap() {
         "lastModified": _updatedAt
       }`,
       {},
-      { next: { revalidate: 3600 } }
+      { next: { revalidate: 86400 } }
     );
   } catch (error) {
     console.error("Could not fetch Sanity country guides for sitemap:", error);
