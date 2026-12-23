@@ -530,8 +530,8 @@ export default async function CourierGuidePage({ params }) {
         eyebrow="Courier tracking guide"
         title={guide?.pageTitle || `${courier.name} Tracking Guide`}
         description={guide?.heroDescription || `Find helpful information about ${courier.name} shipment tracking, delivery updates, and common tracking questions.`}
-        image="/images/banners/guides-banner.webp"
-        imageAlt="Checking parcel delivery progress beside a map"
+        image={`/images/couriers/${courier.id}.webp`}
+        imageAlt={`${courier.name} courier delivery banner`}
       >
         <Link href="/#tracking" className={bannerPrimaryLinkClassName}>Track a Shipment →</Link>
         <a href="#how-to-track" className={bannerSecondaryLinkClassName}>How tracking works</a>

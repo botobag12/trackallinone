@@ -1,6 +1,5 @@
 
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import couriers from "@/data/couriers";
 import { client } from "@/sanity/lib/client";
@@ -8,6 +7,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import styles from "../../guides/guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import PageBanner, { bannerPrimaryLinkClassName, bannerSecondaryLinkClassName } from "@/components/PageBanner";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbList, faqPage } from "@/lib/structured-data";
 import { stripTitleSuffix } from "@/lib/metadata";
@@ -517,7 +517,31 @@ export default async function CourierPage({ params }) {
         ]}
       />
 
-      <section className="px-6 py-20">
+      {/* Existing per-courier image in the approved banner style:
+          full-width photograph, sharp right side, blurred/light
+          text side with blue hero text. No generic banner. */}
+      <PageBanner
+        eyebrow={courier.country}
+        title={`${courier.name} Tracking`}
+        description={
+          profile?.shortDescription ||
+          `Find information about ${courier.name} shipments and return to TrackAllInOne to submit a tracking request for supported shipments.`
+        }
+        image={`/images/couriers/${courier.id}.webp`}
+        imageAlt={`${courier.name} courier delivery banner`}
+      >
+        <Link href="/#tracking" className={bannerPrimaryLinkClassName}>
+          Track a Shipment →
+        </Link>
+        <Link
+          href={`/guides/${courier.id}`}
+          className={bannerSecondaryLinkClassName}
+        >
+          {courier.name} Guide
+        </Link>
+      </PageBanner>
+
+      <section className="px-6 py-10 md:py-14">
         <div className="mx-auto max-w-4xl">
           <Link
             href="/couriers"
@@ -527,35 +551,6 @@ export default async function CourierPage({ params }) {
           </Link>
 
           <div className="mt-8 rounded-2xl border border-[#E2E8F0] bg-white p-8 shadow-sm md:p-12">
-
-            {/* COURIER BANNER */}
-
-            <div className="mb-8 w-full overflow-hidden rounded-2xl">
-              <Image
-                src={`/images/couriers/${courier.id}.webp`}
-                alt={`${courier.name} courier delivery banner`}
-                width={1600}
-                height={900}
-                priority
-                sizes="(max-width: 768px) 100vw, 1200px"
-                className="h-auto w-full"
-              />
-            </div>
-
-            {/* BASIC INFORMATION */}
-
-            <p className="font-semibold uppercase tracking-[0.15em] text-[#1D4ED8]">
-              {courier.country}
-            </p>
-
-            <h1 className="mt-3 text-4xl font-bold md:text-5xl">
-              {courier.name} Tracking
-            </h1>
-
-            <p className="mt-5 text-lg leading-8 text-[#475569]">
-              {profile?.shortDescription ||
-                `Find information about ${courier.name} shipments and return to TrackAllInOne to submit a tracking request for supported shipments.`}
-            </p>
 
             {/* TRACKING PANEL */}
 
