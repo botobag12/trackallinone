@@ -3,6 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import PageBanner from "@/components/PageBanner";
+import { CONTACT_EMAIL } from "@/lib/site-stats";
 
 export const metadata = {
   title: "Contact Us | Get in Touch",
@@ -24,8 +25,8 @@ export const metadata = {
 const contactDetails = [
   {
     title: "Email",
-    value: "botobag47@gmail.com",
-    href: "mailto:botobag47@gmail.com",
+    value: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
     description: "Send us your questions and feedback.",
     color: "bg-[#EFF6FF] text-[#1D4ED8]",
     icon: (

@@ -1,6 +1,7 @@
 
 import "./globals.css";
 import Script from "next/script";
+import { CONTACT_EMAIL } from "@/lib/site-stats";
 
 export const viewport = {
   width: "device-width",
@@ -109,6 +110,13 @@ export default function RootLayout({ children }) {
         logo: {
           "@type": "ImageObject",
           url: "https://www.trackallinone.com/TRACK.png",
+        },
+        email: CONTACT_EMAIL,
+        contactPoint: {
+          "@type": "ContactPoint",
+          email: CONTACT_EMAIL,
+          contactType: "customer support",
+          url: "https://www.trackallinone.com/contact",
         },
       },
     ],

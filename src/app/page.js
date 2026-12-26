@@ -7,6 +7,7 @@ import { client } from "@/sanity/lib/client";
 import { SELECTABLE_CARRIERS } from "universal-parcel-scraper";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { REVERSE_CARRIER_MAP } from "@/lib/tracking/carrier-map";
+import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
 
 // How many couriers tracking covers. The scraper package lists
 // 785 selectable carriers and none is currently disabled in the
@@ -14,7 +15,7 @@ import { REVERSE_CARRIER_MAP } from "@/lib/tracking/carrier-map";
 // 785. That is also the fallback below if the live count cannot
 // be fetched, so the tile shows the figure rather than
 // disappearing.
-const TRACKING_COURIER_COUNT_FALLBACK = 785;
+const TRACKING_COURIER_COUNT_FALLBACK = TRACKING_COURIER_COUNT;
 
 // The settings table is keyed by website courier ID, so catalog
 // IDs are translated through the shared reverse map before lookup

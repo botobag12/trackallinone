@@ -277,7 +277,7 @@ const developmentPlans = [
     number: "02",
     title: "Broader Tracking Coverage",
     description:
-      "Our tracking catalogue covers 785 couriers and postal services, with 22 detailed courier profiles and 195 published country guides. An important development priority is to improve tracking coverage across this directory, progressively expanding the number of carriers for which useful tracking results can be retrieved.",
+      `Our tracking catalogue covers ${TRACKING_COURIER_COUNT} couriers and postal services, with ${DETAILED_COURIER_PROFILE_COUNT} detailed courier profiles and ${COUNTRY_GUIDE_COUNT} published country guides. An important development priority is to improve tracking coverage across this directory, progressively expanding the number of carriers for which useful tracking results can be retrieved.`,
   },
   {
     number: "03",
@@ -520,7 +520,7 @@ export default function AboutPage() {
       </p>
 
       <p className="mt-4 leading-8 text-[#64748B]">
-        Our country directory includes 195 published country guides. Coverage and detail vary by country, and guides are reviewed and expanded over time.
+        Our country directory includes {COUNTRY_GUIDE_COUNT} published country guides. Coverage and detail vary by country, and guides are reviewed and expanded over time.
       </p>
 
       <Link

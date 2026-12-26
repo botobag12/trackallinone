@@ -13,6 +13,10 @@ import PageBanner, {
 } from "@/components/PageBanner";
 import { resolveHelpCourier } from "@/lib/tracking/help-courier";
 import {
+  DETAILED_COURIER_PROFILE_COUNT,
+  TRACKING_COURIER_COUNT,
+} from "@/lib/site-stats";
+import {
   IconAlert,
   IconBook,
   IconDocument,
@@ -720,7 +724,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
       <PageBanner
         eyebrow="Independent courier tracking"
         title="Your parcels. Your updates."
-        description="Track shipments from supported courier and postal services around the world. Tracking covers 785 couriers and postal services, with complete guides and support information for 22 couriers."
+        description={`Track shipments from supported courier and postal services around the world. Tracking covers ${TRACKING_COURIER_COUNT} couriers and postal services, with complete guides and support information for ${DETAILED_COURIER_PROFILE_COUNT} couriers.`}
         image="/images/banners/home-banner.webp"
         imageAlt="Courier handing a parcel to a customer"
       >
@@ -733,7 +737,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
       </PageBanner>
 
       {/* Tracking sits below the banner, never overlaying it. Its
-          stacking context stays above the following 785/statistics
+          stacking context stays above the following statistics
           section so the courier dropdown is never hidden. */}
       <section className="relative z-[60] px-5 pt-6 sm:px-8">
         <div className="mx-auto w-full max-w-6xl">

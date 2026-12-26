@@ -1,4 +1,9 @@
 import Link from "next/link";
+import {
+  CONTACT_EMAIL,
+  DETAILED_COURIER_PROFILE_COUNT,
+  TRACKING_COURIER_COUNT,
+} from "@/lib/site-stats";
 
 const footerLinks = [
   { href: "/", label: "Home" },
@@ -71,7 +76,7 @@ const contactLinks = [
   },
   {
     label: "Email",
-    href: "mailto:botobag47@gmail.com",
+    href: `mailto:${CONTACT_EMAIL}`,
     color: "hover:text-[#D97706]",
     icon: (
       <svg
@@ -231,8 +236,9 @@ export default function Footer() {
 
             <p className="mt-5 text-sm leading-7 text-[#475569]">
               An independent shipment tracking platform. We provide
-              tracking for 785 couriers and postal services, with
-              complete guides and support information for 22 couriers.
+              tracking for {TRACKING_COURIER_COUNT} couriers and postal
+              services, with complete guides and support information for{" "}
+              {DETAILED_COURIER_PROFILE_COUNT} couriers.
               Courier names, logos and tracking services belong to
               their respective owners.
             </p>

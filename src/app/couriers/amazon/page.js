@@ -3,6 +3,7 @@ import styles from "../../guides/guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbList, faqPage } from "@/lib/structured-data";
+import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
 
 /* Dedicated Amazon tracking page. Amazon is not one of the 22
    featured couriers in src/data/couriers.js (adding it there would
@@ -144,7 +145,7 @@ export default function AmazonCourierPage() {
                 that happens, your order details show that carrier's
                 tracking number, and you can track it like any other
                 parcel — including here on TrackAllInOne, which supports
-                785 couriers from one tracking bar. Common carriers for
+                {TRACKING_COURIER_COUNT} couriers from one tracking bar. Common carriers for
                 Amazon orders include{" "}
                 <Link href="/couriers/usps" className={styles.articleLink}>
                   USPS

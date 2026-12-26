@@ -8,6 +8,11 @@ import couriers from "../../data/couriers";
 import { countries } from "@/data/countries";
 import styles from "./guides.module.css";
 import Breadcrumbs from "@/components/Breadcrumbs";
+import {
+  COUNTRY_GUIDE_COUNT,
+  DETAILED_COURIER_PROFILE_COUNT,
+  TRACKING_COURIER_COUNT,
+} from "@/lib/site-stats";
 import PageBanner, {
   bannerPrimaryLinkClassName,
   bannerSecondaryLinkClassName,
@@ -286,8 +291,11 @@ const filteredCountries = useMemo(() => {
     </p>
 
     <p>
-      Browse 195 published country guides, 22 detailed courier
-      profiles. Tracking covers 785 couriers and postal services, with complete guides and support information for 22 couriers.
+      Browse {COUNTRY_GUIDE_COUNT} published country guides,{" "}
+      {DETAILED_COURIER_PROFILE_COUNT} detailed courier profiles.
+      Tracking covers {TRACKING_COURIER_COUNT} couriers and postal
+      services, with complete guides and support information for{" "}
+      {DETAILED_COURIER_PROFILE_COUNT} couriers.
     </p>
   </div>
 

@@ -13,6 +13,7 @@ import ArticleTableOfContents from "./[slug]/ArticleTableOfContents";
 import ArticleView from "@/components/ArticleView";
 import ReadingProgress from "@/components/ReadingProgress";
 import { stripTitleSuffix } from "@/lib/metadata";
+import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
 
 export const revalidate = 86400;
 
@@ -411,7 +412,7 @@ export default async function CourierGuidePage({ params }) {
         ]}
         sidebar={{
           heading: "More tracking help",
-          text: "Explore courier tracking guides, status meanings and delivery help for 785 supported couriers.",
+          text: `Explore courier tracking guides, status meanings and delivery help for ${TRACKING_COURIER_COUNT} supported couriers.`,
           buttonHref: "/guides",
           buttonLabel: "Browse tracking guides →",
         }}
