@@ -1,5 +1,11 @@
 
 import GuidesExplorer from "./GuidesExplorer";
+import GuidesPillarSections from "./GuidesPillarSections";
+import { getGuidesSections } from "@/lib/pillar-guides";
+
+// Daily ISR: the pillar/general sections come from one cached
+// Sanity query, so visitors never trigger a fresh CMS request.
+export const revalidate = 86400;
 
 export const metadata = {
   title: "Courier Tracking Guides",
@@ -17,6 +23,13 @@ export const metadata = {
   },
 };
 
-export default function GuidesPage() {
-  return <GuidesExplorer />;
+export default async function GuidesPage() {
+  const { pillars, generalGuides } = await getGuidesSections();
+
+  return (
+    <>
+      <GuidesExplorer />
+      <GuidesPillarSections pillars={pillars} generalGuides={generalGuides} />
+    </>
+  );
 }

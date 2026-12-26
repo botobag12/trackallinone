@@ -2,6 +2,7 @@
 import couriers from "@/data/couriers";
 import { client } from "@/sanity/lib/client";
 import { articlePath } from "@/lib/article-url";
+import { isPillarIndexable, pillarPath } from "@/lib/pillar-categories";
 
 // Regenerate on each request: route-level hourly ISR was not firing
 // reliably in production (sitemap lagged published guides by hours).
@@ -96,6 +97,31 @@ export default async function sitemap() {
     console.error("Could not fetch Sanity country guides for sitemap:", error);
   }
 
+  // Published, indexable pillar guides only. Drafts, future-dated
+  // and noindex pillars are deliberately excluded.
+  let pillarGuides = [];
+
+  try {
+    pillarGuides = await client.fetch(
+      `*[
+        _type == "pillarGuide" &&
+        !(_id in path("drafts.**")) &&
+        defined(slug.current) &&
+        defined(publishedAt) &&
+        noIndex != true
+      ] {
+        "slug": slug.current,
+        publishedAt,
+        noIndex,
+        "lastModified": _updatedAt
+      }`,
+      {},
+      { next: { revalidate: 86400 } }
+    );
+  } catch (error) {
+    console.error("Could not fetch Sanity pillar guides for sitemap:", error);
+  }
+
   // Only guides/articles whose publish slot has passed belong in the
   // sitemap. Filtered here (not in GROQ) so the cached Sanity fetch
   // is not keyed on a changing $now value.
@@ -104,6 +130,7 @@ export default async function sitemap() {
     item.publishedAt && new Date(item.publishedAt).getTime() <= now;
   countryGuides = countryGuides.filter(due);
   articles = articles.filter(due);
+  pillarGuides = pillarGuides.filter((pillar) => isPillarIndexable(pillar, now));
 
   const countryGuideUrls = countryGuides.map((guide) => ({
     url: `${baseUrl}/guides/countries/${guide.slug}`,
@@ -119,6 +146,13 @@ export default async function sitemap() {
       : {}),
   }));
 
+  const pillarGuideUrls = pillarGuides.map((pillar) => ({
+    url: `${baseUrl}${pillarPath(pillar)}`,
+    ...(pillar.lastModified
+      ? { lastModified: new Date(pillar.lastModified) }
+      : {}),
+  }));
+
   return [
     ...staticUrls,
     ...courierUrls,
@@ -126,5 +160,6 @@ export default async function sitemap() {
     ...categoryUrls,
     ...countryGuideUrls,
     ...articleUrls,
+    ...pillarGuideUrls,
   ];
 }

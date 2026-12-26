@@ -102,8 +102,8 @@ const portableTextComponents = {
             loading="lazy"
           />
 
-          {value.alt && (
-            <figcaption>{value.alt}</figcaption>
+          {(value.caption || value.alt) && (
+            <figcaption>{value.caption || value.alt}</figcaption>
           )}
         </figure>
       );
@@ -234,6 +234,9 @@ export default function ArticleView({
               src={imageUrl}
               alt={article.mainImage?.alt || article.title}
             />
+            {article.mainImage?.caption && (
+              <figcaption>{article.mainImage.caption}</figcaption>
+            )}
           </figure>
         )}
 

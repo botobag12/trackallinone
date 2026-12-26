@@ -3977,3 +3977,252 @@
   .topicGrid { grid-template-columns: minmax(0, 1fr); }
   .landingCallout { flex-direction: column; align-items: stretch; }
 }
+
+/* =========================================
+   COURIER CATEGORY PILLARS + GENERAL GUIDES
+   Rendered after the existing Guides content,
+   before the footer. Generous spacing keeps
+   cards clearly separated (AdSense-safe).
+========================================= */
+
+.pillarSections {
+  background: #F8FAFC;
+  padding: 0 20px 76px;
+  font-family: "Roboto", Arial, sans-serif;
+  color: #1E293B;
+}
+
+.pillarSection {
+  box-sizing: border-box;
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding-top: 54px;
+}
+
+.pillarSectionHeading {
+  max-width: 760px;
+  margin-bottom: 24px;
+}
+
+.pillarSectionHeading h2 {
+  margin: 8px 0;
+  color: #1E293B;
+  font-size: clamp(22px, 2.5vw, 28px);
+  line-height: 1.3;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
+.pillarSectionHeading p {
+  margin: 0;
+  color: #64748B;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.pillarGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pillarCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 14px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+a.pillarCard:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+  transform: translateY(-2px);
+}
+
+.pillarCardImageWrap {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #EFF6FF;
+}
+
+.pillarCardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pillarCardPlaceholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(120deg, #0F172A, #1E40AF);
+}
+
+.pillarCardNumber {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.pillarCardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 9px;
+  padding: 17px;
+}
+
+.pillarCardMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.pillarCardTitle {
+  color: #1E293B;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.45;
+}
+
+.pillarCardText {
+  flex: 1;
+  color: #64748B;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.pillarCardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pillarCardTags span {
+  padding: 5px 8px;
+  color: #64748B;
+  background: #F8FAFC;
+  border: 1px solid #F1F5F9;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+.pillarCardLink {
+  color: #1E40AF;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.pillarCardPending {
+  color: #94A3B8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pillarEmpty {
+  margin: 0;
+  padding: 19px 21px;
+  color: #64748B;
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Pillar article related-links block */
+.pillarRelated {
+  box-sizing: border-box;
+  width: min(1240px, 100%);
+  margin-inline: auto;
+  padding: 0 20px 76px;
+  font-family: "Roboto", Arial, sans-serif;
+}
+
+.pillarRelatedGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pillarRelatedCard {
+  padding: 19px 21px;
+  background: #fff;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+}
+
+.pillarRelatedCard h2 {
+  margin: 0 0 12px;
+  color: #1E293B;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.pillarRelatedCard ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pillarRelatedCard li {
+  margin-bottom: 9px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pillarRelatedCard a {
+  color: #1E40AF;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pillarRelatedCard a:hover {
+  text-decoration: underline;
+}
+
+.pillarRelatedCard span {
+  color: #64748B;
+}
+
+@media (max-width: 1100px) {
+  .pillarGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 850px) {
+  .pillarRelatedGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .pillarSections {
+    padding: 0 16px 60px;
+  }
+
+  .pillarSection {
+    padding-top: 42px;
+  }
+
+  .pillarGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pillarRelated {
+    padding: 0 16px 60px;
+  }
+}

@@ -1,4 +1,5 @@
 import { defineArrayMember, defineField, defineType } from 'sanity'
+import { PILLAR_CATEGORIES } from '../../lib/pillar-categories'
 
 export const postType = defineType({
   name: 'post',
@@ -85,6 +86,11 @@ export const postType = defineType({
           title: 'Alternative Text',
           type: 'string',
         }),
+        defineField({
+          name: 'caption',
+          title: 'Caption',
+          type: 'string',
+        }),
       ],
     }),
 
@@ -98,6 +104,29 @@ export const postType = defineType({
           to: [{ type: 'category' }],
         }),
       ],
+    }),
+
+    // Optional pillar relationship: supporting articles link up to
+    // one category pillar. Existing posts without these fields are
+    // unaffected.
+    defineField({
+      name: 'pillarGuide',
+      title: 'Pillar Guide',
+      type: 'reference',
+      to: [{ type: 'pillarGuide' }],
+    }),
+
+    defineField({
+      name: 'pillarCategory',
+      title: 'Courier Category (Pillar)',
+      type: 'string',
+      options: {
+        layout: 'dropdown',
+        list: PILLAR_CATEGORIES.map((category) => ({
+          title: category.title,
+          value: category.value,
+        })),
+      },
     }),
 
     defineField({
