@@ -3,7 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import PageBanner, { bannerPrimaryLinkClassName, bannerSecondaryLinkClassName } from "@/components/PageBanner";
-import { TRACKING_COURIER_COUNT, DETAILED_COURIER_PROFILE_COUNT, COUNTRY_GUIDE_COUNT } from "@/lib/site-stats";
+import { TRACKING_COURIER_COUNT, DETAILED_COURIER_PROFILE_COUNT, COUNTRY_GUIDE_COUNT, CONTACT_EMAIL, COUNTS_DEFINITION, INDEPENDENCE_STATEMENT, TRACKING_OUTCOMES_DEFINITION } from "@/lib/site-stats";
 
 const courierCount = TRACKING_COURIER_COUNT;
 
@@ -277,7 +277,7 @@ const developmentPlans = [
     number: "02",
     title: "Broader Tracking Coverage",
     description:
-      `Our tracking catalogue covers ${TRACKING_COURIER_COUNT} couriers and postal services, with ${DETAILED_COURIER_PROFILE_COUNT} detailed courier profiles and ${COUNTRY_GUIDE_COUNT} published country guides. An important development priority is to improve tracking coverage across this directory, progressively expanding the number of carriers for which useful tracking results can be retrieved.`,
+      `${COUNTS_DEFINITION} ${TRACKING_OUTCOMES_DEFINITION} An important development priority is to improve result quality across the catalogue.`,
   },
   {
     number: "03",
@@ -434,11 +434,9 @@ export default function AboutPage() {
             </h2>
 
             <p className="mt-6 leading-8 text-[#64748B]">
-              Our courier directory brings together approximately{" "}
-              {courierCount.toLocaleString()} courier and postal-service
-              listings. It is designed to help visitors discover
-              delivery companies and access information about
-              their operations.
+              {COUNTS_DEFINITION} The catalogue and profiles help
+              visitors discover delivery companies and access
+              information about their operations.
             </p>
 
             <p className="mt-4 leading-8 text-[#64748B]">
@@ -449,9 +447,7 @@ export default function AboutPage() {
             </p>
 
             <p className="mt-4 leading-8 text-[#64748B]">
-              The directory is an information resource. A listing
-              does not automatically mean that the courier is
-              currently integrated with our live tracking system.
+              {TRACKING_OUTCOMES_DEFINITION}
             </p>
 
             <Link
@@ -910,7 +906,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-4xl">
           <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#1D4ED8]">Editorial Ownership</p>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Owned and reviewed by Rahat Hussain.</h2>
-          <p className="mt-6 leading-8 text-[#64748B]">TrackAllInOne is owned and edited by Rahat Hussain. Guides are published by the TrackAllInOne Editorial Team and reviewed by Rahat Hussain for accuracy, clarity and independence. We use official courier sources where available, label uncertainty honestly, and correct confirmed errors. TrackAllInOne is independent and is not affiliated with or endorsed by the couriers named on this site.</p>
+          <p className="mt-6 leading-8 text-[#64748B]">TrackAllInOne is owned and edited by Rahat Hussain. Guides are published by the TrackAllInOne Editorial Team and reviewed by Rahat Hussain for accuracy, clarity and independence. We use official courier sources where available, label uncertainty honestly, and correct confirmed errors. {INDEPENDENCE_STATEMENT} Corrections are welcome at <a href={`mailto:${CONTACT_EMAIL}`} className="font-semibold text-[#1D4ED8] hover:underline">{CONTACT_EMAIL}</a>.</p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href="/guides#courier-directory" className="rounded-xl bg-[#1D4ED8] px-6 py-3.5 text-sm font-bold text-white">Courier Guides →</Link>
             <Link href="/guides#country-directory" className="rounded-xl border border-[#CBD5E1] bg-white px-6 py-3.5 text-sm font-bold text-[#1D4ED8]">Country Guides →</Link>

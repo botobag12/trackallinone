@@ -27,7 +27,7 @@ const contactDetails = [
     title: "Email",
     value: CONTACT_EMAIL,
     href: `mailto:${CONTACT_EMAIL}`,
-    description: "Send us your questions and feedback.",
+    description: "For website questions, corrections and feedback.",
     color: "bg-[#EFF6FF] text-[#1D4ED8]",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" className="h-6 w-6" aria-hidden="true">
@@ -96,7 +96,7 @@ export default function ContactPage() {
         title="Contact TrackAllInOne"
         description="Have a question, suggestion, or feedback? Choose your preferred way to get in touch below."
         image="/images/banners/support-banner.webp"
-        imageAlt="Customer support specialist ready to help"
+        imageAlt="Person checking parcel information on a phone"
       />
 
       {/* CONTACT DETAILS */}
@@ -156,10 +156,17 @@ export default function ContactPage() {
 
             <div>
               <p className="leading-8 text-[#64748B]">
-                For general inquiries, website feedback, courier
-                information corrections, or suggestions, you can
-                contact Rahat Hussain using any of the contact
-                methods listed above.
+                For website feedback, courier information
+                corrections, or suggestions, email{" "}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-semibold text-[#1D4ED8] hover:underline"
+                >
+                  {CONTACT_EMAIL}
+                </a>{" "}
+                or use the contact methods listed above. Please do
+                not send payment details, passwords or identity
+                documents.
               </p>
             </div>
           </div>
@@ -177,8 +184,13 @@ export default function ContactPage() {
 
               <p className="mt-4 leading-8 text-[#E2E8F0]">
                 We welcome questions about our tracking tools,
-                courier directory, tracking guides, website
+                courier catalogue, tracking guides, website
                 functionality, and possible improvements.
+                TrackAllInOne is independent: we cannot locate
+                parcels, change deliveries or refund orders. For a
+                parcel problem, contact your courier or the seller
+                with your tracking number — they hold the
+                authoritative record.
               </p>
 
               <Link

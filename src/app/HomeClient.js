@@ -15,6 +15,7 @@ import { resolveHelpCourier } from "@/lib/tracking/help-courier";
 import {
   DETAILED_COURIER_PROFILE_COUNT,
   TRACKING_COURIER_COUNT,
+  TRACKING_OUTCOMES_DEFINITION,
 } from "@/lib/site-stats";
 import {
   IconAlert,
@@ -724,7 +725,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
       <PageBanner
         eyebrow="Independent courier tracking"
         title="Your parcels. Your updates."
-        description={`Track shipments from supported courier and postal services around the world. Tracking covers ${TRACKING_COURIER_COUNT} couriers and postal services, with complete guides and support information for ${DETAILED_COURIER_PROFILE_COUNT} couriers.`}
+        description={`Track shipments from courier and postal services around the world. ${TRACKING_COURIER_COUNT} couriers and postal services are searchable and selectable in the tracking catalogue, with detailed profiles and guides for ${DETAILED_COURIER_PROFILE_COUNT} couriers.`}
         image="/images/banners/home-banner.webp"
         imageAlt="Courier handing a parcel to a customer"
       >
@@ -969,7 +970,7 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                     {stats?.couriers ?? "—"}
                   </p>
                   <p className="mt-0.5 text-xs font-semibold text-[#64748B]">
-                    Supported couriers
+                    Couriers in tracking catalogue
                   </p>
                 </div>
               </Reveal>
@@ -1051,6 +1052,10 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
                 Find shipment information through a straightforward
                 process, whether you know your courier or need help
                 identifying it.
+              </p>
+
+              <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#64748B]">
+                {TRACKING_OUTCOMES_DEFINITION}
               </p>
             </div>
             </Reveal>

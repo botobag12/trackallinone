@@ -412,7 +412,7 @@ export default async function CourierGuidePage({ params }) {
         ]}
         sidebar={{
           heading: "More tracking help",
-          text: `Explore courier tracking guides, status meanings and delivery help for ${TRACKING_COURIER_COUNT} supported couriers.`,
+          text: `Explore courier tracking guides, status meanings and delivery help. ${TRACKING_COURIER_COUNT} couriers and postal services are searchable in the tracking catalogue.`,
           buttonHref: "/guides",
           buttonLabel: "Browse tracking guides →",
         }}

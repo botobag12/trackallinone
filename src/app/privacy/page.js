@@ -3,7 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import PageBanner from "@/components/PageBanner";
-import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
+import { CONTACT_EMAIL, COUNTS_DEFINITION, TRACKING_COURIER_COUNT, TRACKING_OUTCOMES_DEFINITION } from "@/lib/site-stats";
 
 const courierCount = TRACKING_COURIER_COUNT;
 
@@ -56,9 +56,10 @@ const policySections = [
         address and message content.
       </>,
       <>
-        <strong>Website usage information:</strong> Information that
-        may be processed by analytics or similar services, if enabled,
-        to understand website usage and performance.
+        <strong>Article feedback:</strong> If you rate an article,
+        the star rating and any optional comment you submit, together
+        with a randomly generated visitor identifier stored in your
+        browser&apos;s local storage (see section 10).
       </>,
     ],
     ending:
@@ -86,10 +87,9 @@ const policySections = [
     title: "5. Courier Directory and Company Profiles",
     paragraphs: [
       <>
-        TrackAllInOne maintains a directory containing approximately{" "}
-        {courierCount.toLocaleString()} courier and postal-service
-        listings. The directory is designed to help visitors discover
-        delivery companies and access relevant company information.
+        {COUNTS_DEFINITION} The catalogue is designed to help
+        visitors discover delivery companies, attempt tracking, and
+        access relevant company information.
       </>,
       "Individual courier profiles may contain information such as company background, founding history, headquarters, country of origin, operating regions, delivery coverage, office networks, services, logistics information, tracking facilities, and customer support details.",
       "These profiles are informational resources. The information may be collected, prepared, organized, and published to help visitors understand the courier companies listed on our website.",
@@ -135,19 +135,18 @@ const policySections = [
       "Maintaining, troubleshooting, and securing the website.",
       "Improving website functionality and user experience.",
       "Preparing and responding to questions, feedback, and contact messages.",
-      "Understanding website usage where analytics services are enabled.",
-      "Supporting advertising where advertising services are enabled.",
+      "Recording article ratings and feedback you choose to submit.",
       "Maintaining and improving courier information and educational resources.",
     ],
   },
   {
     title: "8. Future Tracking Integrations and Website Development",
     paragraphs: [
-      "TrackAllInOne is an evolving platform. We plan to progressively expand tracking coverage across our courier directory, improve the quality and presentation of available tracking results, and develop more courier-specific resources.",
+      "TrackAllInOne is an evolving platform. We plan to progressively improve tracking result quality across our courier catalogue, improve the presentation of available tracking results, and develop more courier-specific resources.",
       "Our future development priorities include additional courier tracking integrations, improved carrier identification, more informative shipment results, and dedicated guides for individual courier companies.",
       "Courier-specific guides are intended to explain topics such as finding tracking numbers, using courier tracking services, understanding shipment statuses, and finding relevant customer support information.",
       "Operational performance information may help us identify which integrations need improvement and where additional technical work may be useful.",
-      "These plans do not mean that every courier in our directory currently supports live tracking or that every planned integration and guide is already available.",
+      TRACKING_OUTCOMES_DEFINITION,
       "If a new feature introduces a significant change in the types of information processed or the way information is handled, we will update this Privacy Policy where appropriate.",
     ],
   },
@@ -162,9 +161,9 @@ const policySections = [
         and attempt to retrieve available shipment information.
       </>,
       <>
-        <strong>Hosting and deployment services:</strong> Host the
-        website and may process technical information required for
-        website operation.
+        <strong>Vercel (hosting):</strong> Hosts the website and
+        may process technical information required for website
+        operation, security and delivery.
       </>,
       <>
         <strong>Database services:</strong> Store operational records
@@ -172,40 +171,42 @@ const policySections = [
         Our operational tracking records use a Supabase-backed database.
       </>,
       <>
-        <strong>Content and website services:</strong> Support the
-        management and delivery of courier profiles, guides, and
-        other website content where configured.
+        <strong>Sanity (content management):</strong> Stores and
+        delivers courier profiles, guides, articles and their
+        images through its content delivery network.
       </>,
       <>
-        <strong>Security and performance services:</strong> Help
-        maintain website availability, security, and performance
-        where enabled.
+        <strong>Courier and postal systems:</strong> The relevant
+        courier&apos;s own systems may receive the tracking number
+        when a lookup is attempted and apply their own logging and
+        retention practices.
       </>,
       <>
-        <strong>Analytics and advertising services:</strong> May
-        process website usage information if those services are
-        configured.
+        <strong>Advertising:</strong> No advertising service is
+        currently enabled on TrackAllInOne (see section 10), so no
+        advertising provider currently receives information from
+        this website.
       </>,
     ],
     ending:
       "Third-party providers may process information under their own privacy policies, terms, and service agreements. Their data handling practices, retention periods, and processing locations may differ from ours. We do not control the independent privacy practices of external providers.",
   },
   {
-    title: "10. Cookies, Analytics, and Advertising",
+    title: "10. Cookies, Local Storage, and Advertising",
     paragraphs: [
-      "Cookies and similar technologies may be used by TrackAllInOne or third-party services to support website functionality, security, analytics, and advertising where applicable.",
-      "Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to TrackAllInOne and other websites. Google's use of advertising cookies enables Google and its partners to serve ads based on visits to this site and/or other sites on the internet.",
-      "Users may opt out of personalised advertising by visiting Google Ads Settings (https://adssettings.google.com). Users may also opt out of some third-party vendors' use of cookies for personalised advertising at https://www.aboutads.info/choices/.",
-      "Where required in the EEA, United Kingdom and Switzerland, advertising cookies and personalised ads are subject to consent through a Google-certified consent management platform before those cookies are used.",
-      "Operational tracking analytics are separate from browser cookie-based analytics. Our internal monitoring of tracking requests does not necessarily depend on cookies.",
-      "You can manage or restrict cookies through your browser settings where those controls are available. Disabling certain cookies may affect some website functionality.",
+      "TrackAllInOne does not currently display advertising. No Google AdSense script, ad units or advertising cookies are loaded by this website, and no consent management platform (CMP) is currently in use because there are no advertising cookies to consent to.",
+      "If advertising is introduced in future, this policy will be updated before it is enabled. Where required in the EEA, United Kingdom and Switzerland, personalised advertising would only be enabled with consent obtained through a Google-certified consent management platform integrated with the IAB Transparency and Consent Framework, before advertising cookies are used. Until that is implemented and described here, no such consent is claimed or collected.",
+      "Article ratings use your browser's local storage: a randomly generated visitor identifier (trackallinone_visitor_id) and a per-article flag recording that you have rated, so the same browser is not asked to rate twice. If you submit a rating, the rating, any optional comment and that identifier are sent to our database. Comments are feedback for us and are not published automatically. You can clear this storage at any time through your browser settings; clearing it means an article may offer the rating form again.",
+      "Restricted admin and studio areas use authentication cookies set by our database/authentication provider (Supabase) and content provider (Sanity) so authorised editors can sign in. These are not used to track public visitors.",
+      "Operational tracking analytics are separate from browser cookies. Our internal monitoring of tracking requests does not depend on advertising or analytics cookies, and no third-party web analytics tag is currently loaded for public visitors.",
+      "You can manage or restrict cookies and local storage through your browser settings where those controls are available. Disabling certain storage may affect some website functionality, such as article ratings or admin sign-in.",
     ],
   },
   {
     title: "11. Data Retention and Security",
     paragraphs: [
-      "Information should be retained only for as long as reasonably necessary for the purpose for which it was processed, including tracking operations, technical monitoring, responding to enquiries, maintaining security, and meeting applicable legal obligations.",
-      "Actual retention periods may depend on the configuration and policies of our hosting, database, tracking, and other third-party providers. We do not claim a single retention period applies to every category of information.",
+      "Information should be retained only for as long as reasonably necessary for the purpose for which it was processed, including tracking operations, technical monitoring, article feedback, responding to enquiries, maintaining security, and meeting applicable legal obligations.",
+      "Actual retention periods may depend on the configuration and policies of our hosting, database, content, tracking, and other third-party providers, which may process information in countries other than your own. We do not claim a single retention period applies to every category of information; contact us if you need detail about information you provided.",
       "We aim to use reasonable technical and organisational safeguards to protect information and restrict access to authorized personnel where appropriate.",
       "No website, database, or internet transmission can be guaranteed completely secure. Visitors should avoid submitting unnecessary personal or sensitive information through website forms.",
     ],
@@ -222,8 +223,8 @@ const policySections = [
     title: "13. Your Choices and Privacy Requests",
     paragraphs: [
       "You can choose not to submit a tracking number or contact message. You may also manage cookies through your browser settings where available.",
-      "If you have a question or request concerning information you have provided to us, you can contact us through our Contact page.",
-      "We will review privacy-related requests and respond as appropriate under applicable requirements. Some information may need to be retained for security, operational, or legal reasons.",
+      `Depending on where you live, you may have rights to ask what personal information we hold about you, to correct it, to ask for it to be deleted, or to object to or restrict its use. To make a request, email ${CONTACT_EMAIL} or use our Contact page.`,
+      "We will review privacy-related requests and respond as appropriate under applicable requirements. Some information may need to be retained for security, operational, or legal reasons, and information held only by a courier or tracking provider may need to be requested from them.",
     ],
   },
   {
@@ -263,7 +264,7 @@ export default function PrivacyPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-6">
               <div>
                 <p className="text-sm text-[#64748B]">
-                  Last updated: November 26, 2026
+                  Last updated: December 26, 2026
                 </p>
                 <p className="mt-1 text-xs text-[#94A3B8]">
                   TrackAllInOne
@@ -324,20 +325,14 @@ export default function PrivacyPage() {
               </h2>
 
               <p className="mt-4 leading-8 text-[#475569]">
-                TrackAllInOne maintains a courier and postal-service
-                directory containing approximately{" "}
-                <strong>{courierCount.toLocaleString()} listings</strong>.
-                The directory helps visitors discover delivery
-                companies and access information about their
-                services and operations.
+                {COUNTS_DEFINITION} The catalogue helps visitors
+                discover delivery companies, attempt tracking, and
+                access information about their services and
+                operations.
               </p>
 
               <p className="mt-4 leading-8 text-[#475569]">
-                The directory and the live tracking system serve
-                different purposes. Listing a courier on our
-                website does not necessarily mean that live
-                tracking is available for every shipment handled
-                by that courier.
+                {TRACKING_OUTCOMES_DEFINITION}
               </p>
 
               <p className="mt-4 leading-8 text-[#475569]">
@@ -353,10 +348,11 @@ export default function PrivacyPage() {
                 </h3>
 
                 <p className="mt-2 leading-7 text-[#475569]">
-                  The number of courier directory listings is
-                  not the number of confirmed live tracking
-                  integrations. We cannot guarantee a successful
-                  result for every tracking request.
+                  The {courierCount.toLocaleString()} figure is the
+                  size of the searchable tracking catalogue, not a
+                  promise that every number returns live events. We
+                  cannot guarantee a successful result for every
+                  tracking request.
                 </p>
               </div>
 
@@ -411,9 +407,14 @@ export default function PrivacyPage() {
 
               <p className="mt-4 leading-8 text-[#475569]">
                 For privacy questions, information requests,
-                or other enquiries about this policy, please
-                contact the TrackAllInOne team through our
-                Contact page.
+                or other enquiries about this policy, email{" "}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-semibold text-[#1D4ED8] hover:underline"
+                >
+                  {CONTACT_EMAIL}
+                </a>{" "}
+                or use our Contact page.
               </p>
 
               <Link

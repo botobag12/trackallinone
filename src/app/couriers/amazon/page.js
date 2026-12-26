@@ -144,8 +144,11 @@ export default function AmazonCourierPage() {
                 Many Amazon orders are carried by partner couriers. When
                 that happens, your order details show that carrier's
                 tracking number, and you can track it like any other
-                parcel — including here on TrackAllInOne, which supports
-                {TRACKING_COURIER_COUNT} couriers from one tracking bar. Common carriers for
+                parcel — including here on TrackAllInOne, where{" "}
+                {TRACKING_COURIER_COUNT} couriers and postal services
+                are searchable and selectable from one tracking bar
+                (a catalogue listing does not guarantee a live result
+                for every number). Common carriers for
                 Amazon orders include{" "}
                 <Link href="/couriers/usps" className={styles.articleLink}>
                   USPS

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import PageBanner from "@/components/PageBanner";
-import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
+import { CONTACT_EMAIL, COUNTS_DEFINITION, INDEPENDENCE_STATEMENT, TRACKING_COURIER_COUNT, TRACKING_OUTCOMES_DEFINITION } from "@/lib/site-stats";
 
 const courierCount = TRACKING_COURIER_COUNT;
 
@@ -48,7 +48,7 @@ export default function TermsPage() {
           <article className="rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-sm sm:p-8 md:p-12">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-[#64748B]">
-                Last updated: November 26, 2026
+                Last updated: December 26, 2026
               </p>
 
               <span className="rounded-full bg-[#EFF6FF] px-3 py-1 text-xs font-bold text-[#1D4ED8]">
@@ -100,13 +100,10 @@ export default function TermsPage() {
               </p>
 
               <p className="mt-4 leading-8 text-[#475569]">
-                Our courier directory contains approximately{" "}
-                {courierCount.toLocaleString()} courier and
-                postal-service listings from different countries.
-                Visitors can explore available listings and
-                individual company profiles to learn about
-                courier operations, services, delivery coverage,
-                and other relevant information.
+                {COUNTS_DEFINITION} Visitors can explore the
+                catalogue and individual company profiles to learn
+                about courier operations, services, delivery
+                coverage, and other relevant information.
               </p>
 
               <p className="mt-4 leading-8 text-[#475569]">
@@ -166,12 +163,7 @@ export default function TermsPage() {
                 </h3>
 
                 <p className="mt-2 leading-7 text-[#475569]">
-                  A courier appearing in our directory does
-                  not mean that its shipments are currently
-                  supported by our live tracking system.
-                  Directory availability and tracking
-                  integration availability are separate
-                  things.
+                  {TRACKING_OUTCOMES_DEFINITION}
                 </p>
               </div>
             </section>
@@ -192,21 +184,17 @@ export default function TermsPage() {
               </p>
 
               <p className="mt-4 leading-8 text-[#475569]">
-                Although our directory contains approximately{" "}
-                {courierCount.toLocaleString()} courier and
-                postal-service listings, this figure represents
-                directory coverage and does not represent the
-                number of couriers with confirmed live tracking
-                integrations.
+                {COUNTS_DEFINITION} The{" "}
+                {courierCount.toLocaleString()} figure is the size of
+                the searchable tracking catalogue, not a promise
+                that every tracking number returns live events.
               </p>
 
               <p className="mt-4 leading-8 text-[#475569]">
-                We are working toward broader tracking coverage
-                and improved tracking results across the
-                directory. However, integrations may be
-                introduced progressively and depend on
-                technical access, provider coverage, and
-                available courier data.
+                We are working toward improved tracking results
+                across the catalogue. Result quality depends on
+                technical access, provider coverage, and available
+                courier data, and may change over time.
               </p>
 
               <div className="mt-5 rounded-xl border border-[#E2E8F0] bg-white p-5">
@@ -394,11 +382,7 @@ export default function TermsPage() {
               </h2>
 
               <p className="mt-4 leading-8 text-[#475569]">
-                TrackAllInOne is an independent website.
-                Unless expressly stated otherwise, we are
-                not owned by, operated by, sponsored by,
-                or affiliated with the courier and postal
-                companies mentioned on our website.
+                {INDEPENDENCE_STATEMENT}
               </p>
 
               <p className="mt-4 leading-8 text-[#475569]">
@@ -501,9 +485,9 @@ export default function TermsPage() {
               <p className="mt-4 leading-8 text-[#475569]">
                 We aim to progressively improve tracking
                 capabilities across the courier and postal-service
-                directory, which currently contains approximately{" "}
-                {courierCount.toLocaleString()} listings.
-                The availability of individual integrations
+                catalogue of {courierCount.toLocaleString()}{" "}
+                searchable couriers and postal services.
+                The availability of individual results
                 depends on technical feasibility, external
                 provider coverage, and access to courier data.
               </p>
@@ -602,6 +586,17 @@ export default function TermsPage() {
                 on TrackAllInOne is for identification and
                 informational purposes and does not, by itself,
                 imply endorsement, sponsorship, or partnership.
+              </p>
+
+              <p className="mt-4 leading-8 text-[#475569]">
+                TrackAllInOne does not currently display
+                advertising. If advertising or a sponsored listing
+                is introduced in future, it will be clearly labelled
+                as advertising or sponsored, kept separate from
+                editorial content, and will not imply endorsement
+                by TrackAllInOne or by any courier named nearby.
+                Editorial guides and profiles are not sold as
+                advertising.
               </p>
             </section>
 
@@ -719,8 +714,16 @@ export default function TermsPage() {
 
               <p className="mt-4 leading-8 text-[#475569]">
                 If you have questions, feedback, or concerns
-                about these Terms &amp; Conditions, please
-                contact TrackAllInOne through our Contact page.
+                about these Terms &amp; Conditions, email{" "}
+                <a
+                  href={`mailto:${CONTACT_EMAIL}`}
+                  className="font-semibold text-[#1D4ED8] hover:underline"
+                >
+                  {CONTACT_EMAIL}
+                </a>{" "}
+                or use our Contact page. TrackAllInOne cannot
+                locate parcels or change deliveries; for a parcel
+                problem, contact your courier or seller.
               </p>
 
               <Link

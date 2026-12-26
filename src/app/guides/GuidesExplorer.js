@@ -291,11 +291,12 @@ const filteredCountries = useMemo(() => {
     </p>
 
     <p>
-      Browse {COUNTRY_GUIDE_COUNT} published country guides,{" "}
-      {DETAILED_COURIER_PROFILE_COUNT} detailed courier profiles.
-      Tracking covers {TRACKING_COURIER_COUNT} couriers and postal
-      services, with complete guides and support information for{" "}
-      {DETAILED_COURIER_PROFILE_COUNT} couriers.
+      Browse {COUNTRY_GUIDE_COUNT} published country guides and{" "}
+      {DETAILED_COURIER_PROFILE_COUNT} detailed courier profiles.{" "}
+      {TRACKING_COURIER_COUNT} couriers and postal services are
+      searchable and selectable in the tracking catalogue; a
+      catalogue listing does not guarantee a live result for every
+      tracking number.
     </p>
   </div>
 

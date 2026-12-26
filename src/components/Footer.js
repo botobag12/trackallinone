@@ -1,8 +1,8 @@
 import Link from "next/link";
 import {
   CONTACT_EMAIL,
-  DETAILED_COURIER_PROFILE_COUNT,
-  TRACKING_COURIER_COUNT,
+  COUNTS_DEFINITION,
+  INDEPENDENCE_STATEMENT,
 } from "@/lib/site-stats";
 
 const footerLinks = [
@@ -235,12 +235,8 @@ export default function Footer() {
             </h2>
 
             <p className="mt-5 text-sm leading-7 text-[#475569]">
-              An independent shipment tracking platform. We provide
-              tracking for {TRACKING_COURIER_COUNT} couriers and postal
-              services, with complete guides and support information for{" "}
-              {DETAILED_COURIER_PROFILE_COUNT} couriers.
-              Courier names, logos and tracking services belong to
-              their respective owners.
+              An independent shipment tracking platform.{" "}
+              {COUNTS_DEFINITION} {INDEPENDENCE_STATEMENT}
             </p>
 
             <div className="mt-5 flex flex-col gap-3">

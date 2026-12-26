@@ -1,6 +1,5 @@
 
 import "./globals.css";
-import Script from "next/script";
 import { CONTACT_EMAIL } from "@/lib/site-stats";
 
 export const viewport = {
@@ -124,14 +123,23 @@ export default function RootLayout({ children }) {
 
   return (
     <html lang="en">
-      <head>
-        <Script
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6861173378053371"
-          crossOrigin="anonymous"
-          strategy="beforeInteractive"
-        />
-      </head>
+      {/*
+        AdSense is deliberately DISABLED before approval: there are
+        no ad units, no ads.txt and no consent management platform
+        (CMP) yet, so the site-wide beforeInteractive adsbygoogle
+        script was removed (2026-12-26). Do not re-add it until ALL
+        of these are true: (1) the AdSense account/site is approved,
+        (2) a Google-certified TCF CMP (e.g. Google Privacy &
+        messaging) is live for EEA/UK/Switzerland with consent
+        before advertising cookies, (3) ads.txt is published with
+        the exact publisher ID from the account, and (4) manual,
+        reserved-height placements are approved away from the
+        tracking bar, courier dropdown, results, error states and
+        PDF/download buttons, excluding admin/studio/404. When
+        re-enabling, load with strategy="afterInteractive" (never
+        beforeInteractive) and only on monetisable templates.
+        Full checklist: docs/adsense-reenable.md
+      */}
 
       <body>
         <script
