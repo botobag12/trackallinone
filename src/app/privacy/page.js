@@ -4,29 +4,17 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import PageBanner from "@/components/PageBanner";
 import { CONTACT_EMAIL, COUNTS_DEFINITION, TRACKING_COURIER_COUNT, TRACKING_OUTCOMES_DEFINITION } from "@/lib/site-stats";
+import { buildPageMetadata } from "@/lib/metadata";
 
 const courierCount = TRACKING_COURIER_COUNT;
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Privacy Policy",
   description:
-    "Read how TrackAllInOne processes shipment tracking requests, operational analytics, website information, and data from its courier directory and tracking services.",
-  alternates: {
-    canonical: "https://www.trackallinone.com/privacy",
-  },
-  openGraph: {
-    title: "Privacy Policy | TrackAllInOne",
-    description:
-      "Understand how TrackAllInOne handles tracking requests, courier information, operational analytics, and website privacy.",
-    url: "https://www.trackallinone.com/privacy",
-    siteName: "TrackAllInOne",
-    type: "website",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+    "Read how TrackAllInOne processes shipment tracking requests, operational analytics, article feedback, and website information.",
+  path: "/privacy",
+  robots: { index: true, follow: true },
+});
 
 const policySections = [
   {

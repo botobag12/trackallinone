@@ -4,29 +4,17 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import PageBanner, { bannerPrimaryLinkClassName, bannerSecondaryLinkClassName } from "@/components/PageBanner";
 import { TRACKING_COURIER_COUNT, DETAILED_COURIER_PROFILE_COUNT, COUNTRY_GUIDE_COUNT, CONTACT_EMAIL, COUNTS_DEFINITION, INDEPENDENCE_STATEMENT, TRACKING_OUTCOMES_DEFINITION } from "@/lib/site-stats";
+import { buildPageMetadata } from "@/lib/metadata";
 
 const courierCount = TRACKING_COURIER_COUNT;
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "About Us | Global Courier Directory & Tracking",
   description:
-    "Learn about TrackAllInOne, our shipment tracking tools, global courier directory, delivery information, and plans for improved tracking coverage.",
-  alternates: {
-    canonical: "https://www.trackallinone.com/about",
-  },
-  openGraph: {
-    title: "About TrackAllInOne | Global Courier Directory & Tracking",
-    description:
-      "Discover our shipment tracking platform, courier directory, company profiles, and plans to make delivery information easier to access.",
-    url: "https://www.trackallinone.com/about",
-    siteName: "TrackAllInOne",
-    type: "website",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+    "Learn about TrackAllInOne, our shipment tracking tools, global courier catalogue, delivery information, and plans for improved tracking coverage.",
+  path: "/about",
+  robots: { index: true, follow: true },
+});
 
 function AboutIcon({ children, size = 22 }) {
   return (

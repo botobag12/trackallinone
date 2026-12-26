@@ -10,7 +10,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import PageBanner, { bannerPrimaryLinkClassName, bannerSecondaryLinkClassName } from "@/components/PageBanner";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbList, faqPage } from "@/lib/structured-data";
-import { stripTitleSuffix } from "@/lib/metadata";
+import { buildPageMetadata, stripTitleSuffix } from "@/lib/metadata";
 
 // ==========================================
 // GROQ: COURIER PROFILE
@@ -392,6 +392,7 @@ export async function generateMetadata({ params }) {
       title: "Courier Not Found",
       description:
         "The requested courier tracking page could not be found.",
+      robots: { index: false, follow: false },
     };
   }
 
@@ -412,45 +413,13 @@ export async function generateMetadata({ params }) {
     profile?.seoDescription?.trim() ||
     `Learn about ${courier.name} tracking, company information, delivery services, and shipment updates with TrackAllInOne.`;
 
-  const canonicalUrl =
-    `https://www.trackallinone.com/couriers/${courier.id}`;
-
-  return {
+  return buildPageMetadata({
     title,
     description,
-
-    alternates: {
-      canonical: canonicalUrl,
-    },
-
-    robots: {
-      index: true,
-      follow: true,
-    },
-
-    openGraph: {
-      title,
-      description,
-      url: canonicalUrl,
-      siteName: "TrackAllInOne",
-      type: "website",
-      images: [
-        {
-          url: "/TRACK.png",
-          width: 1200,
-          height: 630,
-          alt: `${courier.name} Tracking - TrackAllInOne`,
-        },
-      ],
-    },
-
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: ["/TRACK.png"],
-    },
-  };
+    path: `/couriers/${courier.id}`,
+    imageAlt: `${courier.name} Tracking - TrackAllInOne`,
+    robots: { index: true, follow: true },
+  });
 }
 
 // ==========================================

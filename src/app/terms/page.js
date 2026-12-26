@@ -4,29 +4,17 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import PageBanner from "@/components/PageBanner";
 import { CONTACT_EMAIL, COUNTS_DEFINITION, INDEPENDENCE_STATEMENT, TRACKING_COURIER_COUNT, TRACKING_OUTCOMES_DEFINITION } from "@/lib/site-stats";
+import { buildPageMetadata } from "@/lib/metadata";
 
 const courierCount = TRACKING_COURIER_COUNT;
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Terms & Conditions",
   description:
-    "Read TrackAllInOne's terms for shipment tracking, courier profiles, directory listings, third-party services, tracking limitations, and user responsibilities.",
-  alternates: {
-    canonical: "https://www.trackallinone.com/terms",
-  },
-  openGraph: {
-    title: "Terms & Conditions | TrackAllInOne",
-    description:
-      "Understand the terms, tracking limitations, courier directory information, and responsibilities associated with using TrackAllInOne.",
-    url: "https://www.trackallinone.com/terms",
-    siteName: "TrackAllInOne",
-    type: "website",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+    "Read TrackAllInOne's terms for shipment tracking, courier profiles, catalogue listings, third-party services, tracking limitations, and user responsibilities.",
+  path: "/terms",
+  robots: { index: true, follow: true },
+});
 
 export default function TermsPage() {
   return (

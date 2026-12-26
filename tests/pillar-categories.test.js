@@ -122,7 +122,11 @@ test("schema and routes are wired without touching tracking", () => {
   assert.match(guidesPage, /GuidesPillarSections/);
   assert.match(guidesPage, /revalidate = 86400/);
 
+  // Sitemap validation lives in the shared builder; the route only
+  // fetches (daily-cached) and delegates, so pillars are filtered by
+  // isPillarIndexable (published, due, not noindex) there.
   const sitemap = read("src/app/sitemap.js");
-  assert.match(sitemap, /isPillarIndexable/);
-  assert.match(sitemap, /noIndex != true/);
+  assert.match(sitemap, /buildSitemapUrls/);
+  const sitemapUrls = read("src/lib/sitemap-urls.js");
+  assert.match(sitemapUrls, /isPillarIndexable/);
 });

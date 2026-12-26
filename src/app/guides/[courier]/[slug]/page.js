@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { client } from "../../../../sanity/lib/client";
 import couriers from "../../../../data/couriers";
 import ArticleView from "@/components/ArticleView";
-import { stripTitleSuffix } from "@/lib/metadata";
+import { buildPageMetadata, stripTitleSuffix } from "@/lib/metadata";
 
 export const revalidate = 86400;
 
@@ -49,17 +49,20 @@ export async function generateMetadata({ params }) {
   const courier = couriers.find((item) => item.id === courierId);
 
   if (!courier) {
-    return { title: "Article Not Found" };
+    return {
+      title: "Article Not Found",
+      robots: { index: false, follow: false },
+    };
   }
 
   const article = await getArticle(courierId, slug);
 
   if (!article) {
-    return { title: "Article Not Found" };
+    return {
+      title: "Article Not Found",
+      robots: { index: false, follow: false },
+    };
   }
-
-  const canonical =
-    `https://www.trackallinone.com/guides/${courierId}/${article.slug}`;
 
   const title = stripTitleSuffix(
     article.seoTitle || `${article.title} | TrackAllInOne`
@@ -69,27 +72,16 @@ export async function generateMetadata({ params }) {
     article.excerpt ||
     `Read this ${courier.name} guide on TrackAllInOne.`;
 
-  return {
+  return buildPageMetadata({
     title,
     description,
-    alternates: { canonical },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      type: "article",
-      publishedTime: article.publishedAt,
-      modifiedTime: article.updatedAt || article.publishedAt,
-      ...(article.mainImage?.asset?.url && {
-        images: [
-          {
-            url: article.mainImage.asset.url,
-            alt: article.mainImage.alt || article.title,
-          },
-        ],
-      }),
-    },
-  };
+    path: `/guides/${courierId}/${article.slug}`,
+    type: "article",
+    image: article.mainImage?.asset?.url,
+    imageAlt: article.mainImage?.alt || article.title,
+    publishedTime: article.publishedAt,
+    modifiedTime: article.updatedAt || article.publishedAt,
+  });
 }
 
 export default async function ArticlePage({ params }) {

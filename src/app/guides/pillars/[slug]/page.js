@@ -6,7 +6,7 @@ import styles from "@/app/guides/guides.module.css";
 import { getPillarGuide, getPillarSlugs } from "@/lib/pillar-guides";
 import { getPillarCategory, pillarPath } from "@/lib/pillar-categories";
 import { articlePath } from "@/lib/article-url";
-import { stripTitleSuffix } from "@/lib/metadata";
+import { buildPageMetadata, stripTitleSuffix } from "@/lib/metadata";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -27,7 +27,6 @@ export async function generateMetadata({ params }) {
   }
 
   const category = getPillarCategory(pillar.categoryType);
-  const canonical = `https://www.trackallinone.com${pillarPath(pillar)}`;
   const title = stripTitleSuffix(
     pillar.seoTitle || `${pillar.title} | TrackAllInOne`
   );
@@ -36,28 +35,17 @@ export async function generateMetadata({ params }) {
     pillar.excerpt ||
     `In-depth ${category?.title || "courier"} pillar guide on TrackAllInOne.`;
 
-  return {
+  return buildPageMetadata({
     title,
     description,
-    alternates: { canonical },
+    path: pillarPath(pillar),
+    type: "article",
+    image: pillar.mainImage?.asset?.url,
+    imageAlt: pillar.mainImage?.alt || pillar.title,
+    publishedTime: pillar.publishedAt,
+    modifiedTime: pillar.updatedAt || pillar.publishedAt,
     robots: { index: pillar.noIndex !== true, follow: true },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      type: "article",
-      publishedTime: pillar.publishedAt,
-      modifiedTime: pillar.updatedAt || pillar.publishedAt,
-      ...(pillar.mainImage?.asset?.url && {
-        images: [
-          {
-            url: pillar.mainImage.asset.url,
-            alt: pillar.mainImage.alt || pillar.title,
-          },
-        ],
-      }),
-    },
-  };
+  });
 }
 
 export default async function PillarGuidePage({ params }) {

@@ -12,7 +12,7 @@ import { breadcrumbList, faqPage } from "@/lib/structured-data";
 import ArticleTableOfContents from "./[slug]/ArticleTableOfContents";
 import ArticleView from "@/components/ArticleView";
 import ReadingProgress from "@/components/ReadingProgress";
-import { stripTitleSuffix } from "@/lib/metadata";
+import { buildPageMetadata, stripTitleSuffix } from "@/lib/metadata";
 import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
 
 export const revalidate = 86400;
@@ -144,6 +144,10 @@ const richTextComponents = {
   },
 
   block: {
+    // The page banner owns the single <h1>; demote body h1s.
+    h1: ({ children }) => (
+      <h3 className={styles.guideRichHeading}>{children}</h3>
+    ),
     h2: ({ children }) => (
       <h3 className={styles.guideRichHeading}>{children}</h3>
     ),
@@ -325,8 +329,6 @@ export async function generateMetadata({ params }) {
       };
     }
 
-    const canonical =
-      `https://www.trackallinone.com/guides/${article.slug}`;
     const title = stripTitleSuffix(
       article.seoTitle || `${article.title} | TrackAllInOne`
     );
@@ -335,32 +337,19 @@ export async function generateMetadata({ params }) {
       article.excerpt ||
       "Read this tracking guide on TrackAllInOne.";
 
-    return {
+    return buildPageMetadata({
       title,
       description,
-      alternates: { canonical },
-      openGraph: {
-        title,
-        description,
-        url: canonical,
-        type: "article",
-        publishedTime: article.publishedAt,
-        modifiedTime: article.updatedAt || article.publishedAt,
-        ...(article.mainImage?.asset?.url && {
-          images: [
-            {
-              url: article.mainImage.asset.url,
-              alt: article.mainImage.alt || article.title,
-            },
-          ],
-        }),
-      },
-    };
+      path: `/guides/${article.slug}`,
+      type: "article",
+      image: article.mainImage?.asset?.url,
+      imageAlt: article.mainImage?.alt || article.title,
+      publishedTime: article.publishedAt,
+      modifiedTime: article.updatedAt || article.publishedAt,
+    });
   }
 
   const guide = await getCourierGuide(courierId);
-  const canonical =
-    `https://www.trackallinone.com/guides/${courierId}`;
 
   const title = stripTitleSuffix(
     guide?.seoTitle ||
@@ -371,21 +360,12 @@ export async function generateMetadata({ params }) {
     guide?.seoDescription ||
     `Learn how to track ${courier.name} shipments, understand delivery statuses, and resolve common tracking problems.`;
 
-  return {
+  return buildPageMetadata({
     title,
     description,
-    alternates: { canonical },
-    robots: {
-      index: Boolean(guide),
-      follow: true,
-    },
-    openGraph: {
-      title,
-      description,
-      url: canonical,
-      type: "website",
-    },
-  };
+    path: `/guides/${courierId}`,
+    robots: { index: Boolean(guide), follow: true },
+  });
 }
 
 export default async function CourierGuidePage({ params }) {

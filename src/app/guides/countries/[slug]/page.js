@@ -10,7 +10,7 @@ import PageBanner from "@/components/PageBanner";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbList } from "@/lib/structured-data";
 import styles from "./country-page.module.css";
-import { stripTitleSuffix } from "@/lib/metadata";
+import { buildPageMetadata, stripTitleSuffix } from "@/lib/metadata";
 
 export const revalidate = 86400;
 export const dynamicParams = true;
@@ -62,25 +62,17 @@ export async function generateMetadata({ params }) {
 
   const guide = await getCountryGuide(slug);
   const countryName = guide?.countryName || country.name;
-  const canonicalUrl =
-    `https://www.trackallinone.com/guides/countries/${country.slug}`;
-
   if (!guide) {
-    return {
+    return buildPageMetadata({
       title: `Courier Services in ${countryName}`,
       description:
         `Explore courier services, shipment tracking, and delivery information for ${countryName}. Our detailed country guide is being prepared.`,
-      alternates: {
-        canonical: canonicalUrl,
-      },
-      robots: {
-        index: false,
-        follow: true,
-      },
-    };
+      path: `/guides/countries/${country.slug}`,
+      robots: { index: false, follow: true },
+    });
   }
 
-  return {
+  return buildPageMetadata({
     title: stripTitleSuffix(
       guide.seoTitle ||
         `Courier Services and Tracking in ${countryName} | TrackAllInOne`
@@ -89,18 +81,11 @@ export async function generateMetadata({ params }) {
       guide.seoDescription ||
       guide.introduction ||
       `Learn about courier services and shipment delivery in ${countryName}.`,
-    alternates: {
-      canonical: canonicalUrl,
-    },
-    openGraph: {
-      title:
-        guide.seoTitle ||
-        `Courier Services in ${countryName} | TrackAllInOne`,
-      description: guide.seoDescription || guide.introduction || "",
-      url: canonicalUrl,
-      type: "article",
-    },
-  };
+    path: `/guides/countries/${country.slug}`,
+    type: "article",
+    publishedTime: guide.publishedAt,
+    modifiedTime: guide.lastVerifiedAt || guide.publishedAt,
+  });
 }
 
 // Additional names people may use when mentioning a courier.
@@ -297,6 +282,16 @@ function addCourierLinks(portableText) {
 
 const portableTextComponents = {
   block: {
+    // The banner owns the single <h1>; Sanity bodies sometimes
+    // contain h1-styled blocks, which must not create a second one.
+    h1: ({ children, value }) => (
+      <h2
+        id={`section-${value._key}`}
+        className={styles.articleH2}
+      >
+        {children}
+      </h2>
+    ),
     h2: ({ children, value }) => (
       <h2
         id={`section-${value._key}`}

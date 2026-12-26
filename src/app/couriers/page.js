@@ -15,28 +15,16 @@ import {
   DETAILED_COURIER_PROFILE_COUNT,
 } from "@/lib/site-stats";
 import styles from "./couriers.module.css";
+import { buildPageMetadata } from "@/lib/metadata";
 
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Global Courier Directory",
   description:
     "Explore courier company profiles, including company history, headquarters, delivery coverage, office networks, services and tracking information.",
-  alternates: {
-    canonical: "https://www.trackallinone.com/couriers",
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  openGraph: {
-    title: "Global Courier Directory | TrackAllInOne",
-    description:
-      "Explore courier company profiles, services, delivery coverage and tracking information.",
-    url: "https://www.trackallinone.com/couriers",
-    siteName: "TrackAllInOne",
-    type: "website",
-  },
-};
+  path: "/couriers",
+  robots: { index: true, follow: true },
+});
 
 function CourierIcon({ children, size = 22 }) {
   return (

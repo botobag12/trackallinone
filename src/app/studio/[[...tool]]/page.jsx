@@ -1,19 +1,26 @@
 /**
- * This route is responsible for the built-in authoring environment using Sanity Studio.
- * All routes under your studio path is handled by this file using Next.js' catch-all routes:
- * https://nextjs.org/docs/routing/dynamic-routes#catch-all-routes
- *
- * You can learn more about the next-sanity package here:
- * https://github.com/sanity-io/next-sanity
+ * Built-in Sanity Studio authoring environment:
+ * https://www.sanity.io/docs/studio
  */
+import { NextStudio } from "next-sanity/studio";
+import { metadata as studioMetadata } from "next-sanity/studio";
+import config from "../../../../sanity.config";
 
-import { NextStudio } from 'next-sanity/studio'
-import config from '../../../../sanity.config'
+export const dynamic = "force-static";
 
-export const dynamic = 'force-static'
+export { viewport } from "next-sanity/studio";
 
-export { metadata, viewport } from 'next-sanity/studio'
+export const metadata = {
+  ...studioMetadata,
+  title: "Studio | TrackAllInOne",
+  description: "Restricted TrackAllInOne content studio.",
+  // Utility pages must not inherit the homepage canonical/OG card.
+  alternates: { canonical: null },
+  openGraph: null,
+  twitter: null,
+  robots: { index: false, follow: false },
+};
 
 export default function StudioPage() {
-  return <NextStudio config={config} />
+  return <NextStudio config={config} />;
 }

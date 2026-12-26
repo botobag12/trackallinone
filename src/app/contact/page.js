@@ -4,23 +4,14 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import PageBanner from "@/components/PageBanner";
 import { CONTACT_EMAIL } from "@/lib/site-stats";
+import { buildPageMetadata } from "@/lib/metadata";
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Contact Us | Get in Touch",
   description:
-    "Contact Rahat Hussain at TrackAllInOne for questions, feedback, courier information, and website inquiries.",
-  alternates: {
-    canonical: "https://www.trackallinone.com/contact",
-  },
-  openGraph: {
-    title: "Contact TrackAllInOne",
-    description:
-      "Get in touch with TrackAllInOne for questions, feedback, and general inquiries.",
-    url: "https://www.trackallinone.com/contact",
-    siteName: "TrackAllInOne",
-    type: "website",
-  },
-};
+    "Contact Rahat Hussain at TrackAllInOne for questions, feedback, courier information corrections, and website inquiries.",
+  path: "/contact",
+});
 
 const contactDetails = [
   {

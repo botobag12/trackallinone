@@ -5,7 +5,10 @@ export default function robots() {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/studio/"],
+        // /api/ JSON is for the site's own fetch calls, not the index.
+        // /admin/ is deliberately NOT disallowed: crawlers must be
+        // able to fetch it to see its noindex metadata.
+        disallow: ["/studio/", "/api/"],
       },
     ],
     sitemap: "https://www.trackallinone.com/sitemap.xml",

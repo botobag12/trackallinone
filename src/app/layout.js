@@ -67,8 +67,8 @@ export const metadata = {
     images: [
       {
         url: "/TRACK.png",
-        width: 1200,
-        height: 630,
+        width: 900,
+        height: 600,
         alt: "TrackAllInOne - Universal Shipment Tracking",
       },
     ],

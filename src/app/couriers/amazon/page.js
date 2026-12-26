@@ -4,6 +4,7 @@ import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbList, faqPage } from "@/lib/structured-data";
 import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
+import { buildPageMetadata } from "@/lib/metadata";
 
 /* Dedicated Amazon tracking page. Amazon is not one of the 22
    featured couriers in src/data/couriers.js (adding it there would
@@ -12,21 +13,12 @@ import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
    explains honestly how Amazon tracking works and links to the
    detailed Amazon guides. */
 
-export const metadata = {
+export const metadata = buildPageMetadata({
   title: "Amazon Tracking: Track an Amazon Package & TBA Tracking ID",
   description:
     "Track an Amazon package: find your TBA tracking ID, check delivery status in Your Orders, and track orders shipped by USPS, UPS and other carriers.",
-  alternates: {
-    canonical: "https://www.trackallinone.com/couriers/amazon",
-  },
-  openGraph: {
-    title: "Amazon Tracking: Track an Amazon Package & TBA Tracking ID",
-    description:
-      "Find your Amazon TBA tracking ID, check delivery status, and track Amazon orders shipped by other carriers.",
-    url: "https://www.trackallinone.com/couriers/amazon",
-    type: "website",
-  },
-};
+  path: "/couriers/amazon",
+});
 
 const FAQS = [
   {

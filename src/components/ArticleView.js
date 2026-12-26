@@ -111,6 +111,15 @@ const portableTextComponents = {
   },
 
   block: {
+    // Article header owns the single <h1>; demote body h1 blocks.
+    h1: ({ children, value }) => (
+      <h2
+        id={`section-${value._key}`}
+        className={styles.articleH2}
+      >
+        {children}
+      </h2>
+    ),
     h2: ({ children, value }) => (
       <h2
         id={`section-${value._key}`}

@@ -5,9 +5,13 @@ import couriers from "@/data/couriers";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PageBanner, { bannerSecondaryLinkClassName } from "@/components/PageBanner";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbList } from "@/lib/structured-data";
+import { breadcrumbList, faqPage } from "@/lib/structured-data";
 import styles from "@/app/guides/guides.module.css";
-import { stripTitleSuffix } from "@/lib/metadata";
+import { buildPageMetadata, stripTitleSuffix } from "@/lib/metadata";
+import {
+  CATEGORY_CONTENT,
+  isCategoryIndexable,
+} from "@/lib/category-content";
 import { articlePath } from "@/lib/article-url";
 
 export const revalidate = 86400;
@@ -49,13 +53,8 @@ const CATEGORY_POSTS_QUERY = `*[
 }`;
 
 // Category documents carry no description field in Sanity, so the
-// short honest descriptions for these pages live here, keyed by slug.
-const CATEGORY_DESCRIPTIONS = {
-  "tracking-guides":
-    "Step-by-step tracking guides that explain how to track a parcel with each courier, read tracking statuses, and fix common delivery problems.",
-  "technical-support":
-    "Technical help for connecting couriers to your online store — e-commerce integrations, APIs, plugins, and troubleshooting.",
-};
+// unique editorial content for these pages lives in
+// src/lib/category-content.js, keyed by slug.
 
 async function getCategory(slug) {
   return client.fetch(
@@ -92,23 +91,20 @@ export async function generateMetadata({ params }) {
 
   const posts = await getCategoryPosts(category._id);
   const description =
-    CATEGORY_DESCRIPTIONS[category.slug] ||
+    CATEGORY_CONTENT[category.slug]?.description ||
     `Articles in the ${category.title} category on TrackAllInOne.`;
-  const canonical =
-    `https://www.trackallinone.com/guides/category/${category.slug}`;
 
-  return {
+  return buildPageMetadata({
     title: stripTitleSuffix(category.title),
     description,
-    alternates: { canonical },
-    robots: { index: posts.length >= 3, follow: true },
-    openGraph: {
-      title: `${category.title} | TrackAllInOne`,
-      description,
-      url: canonical,
-      type: "website",
+    path: `/guides/category/${category.slug}`,
+    // Thin listings must not be indexed: enriched unique content
+    // plus at least three published articles, or noindex,follow.
+    robots: {
+      index: isCategoryIndexable(category.slug, posts.length),
+      follow: true,
     },
-  };
+  });
 }
 
 function formatDate(date) {
@@ -126,21 +122,25 @@ export default async function CategoryPage({ params }) {
   if (!category) notFound();
 
   const articles = await getCategoryPosts(category._id);
-  const posts = await getCategoryPosts(category._id);
+  const content = CATEGORY_CONTENT[category.slug];
   const description =
-    CATEGORY_DESCRIPTIONS[category.slug] ||
+    content?.description ||
     `Articles in the ${category.title} category.`;
 
   return (
     <main>
       <JsonLd
-        data={breadcrumbList([
-          { name: "Guides", path: "/guides" },
-          {
-            name: category.title,
-            path: `/guides/category/${category.slug}`,
-          },
-        ])}
+        data={[
+          breadcrumbList([
+            { name: "Guides", path: "/guides" },
+            {
+              name: category.title,
+              path: `/guides/category/${category.slug}`,
+            },
+          ]),
+          // FAQ schema only for the FAQs visibly rendered below.
+          ...(content?.faqs?.length ? [faqPage(content.faqs)] : []),
+        ]}
       />
 
       <Breadcrumbs
@@ -179,6 +179,23 @@ export default async function CategoryPage({ params }) {
             View All Guides →
           </Link>
         </div>
+
+        {content && (
+          <section aria-label={`About ${category.title}`}>
+            {content.intro.map((paragraph) => (
+              <p key={paragraph} className={styles.articleExcerpt} style={{ marginTop: 12 }}>
+                {paragraph}
+              </p>
+            ))}
+
+            <h2 style={{ marginTop: 28 }}>How to use these guides</h2>
+            <ul className={styles.articleExcerpt} style={{ marginTop: 10, paddingLeft: 20, listStyle: "disc" }}>
+              {content.howToUse.map((item) => (
+                <li key={item} style={{ marginTop: 6 }}>{item}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         {articles.length > 0 ? (
           <div className={styles.grid}>
@@ -249,6 +266,22 @@ export default async function CategoryPage({ params }) {
           <p className={styles.articleExcerpt}>
             No articles in this category yet.
           </p>
+        )}
+
+        {content?.faqs?.length > 0 && (
+          <section aria-label="Frequently asked questions" style={{ marginTop: 36 }}>
+            <h2>Frequently asked questions</h2>
+            {content.faqs.map((faq) => (
+              <details key={faq.question} style={{ marginTop: 14 }}>
+                <summary style={{ fontWeight: 700, cursor: "pointer" }}>
+                  {faq.question}
+                </summary>
+                <p className={styles.articleExcerpt} style={{ marginTop: 8 }}>
+                  {faq.answer}
+                </p>
+              </details>
+            ))}
+          </section>
         )}
       </div>
     </main>
