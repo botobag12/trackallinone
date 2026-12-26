@@ -2,7 +2,6 @@
 "use client";
 
 import { useState } from "react";
-import { jsPDF } from "jspdf";
 import Header from "@/components/Header";
 import Link from "next/link";
 import TrackingTimeline from "@/components/TrackingTimeline";
@@ -164,12 +163,15 @@ function formatReceiptDate(value) {
    PDF TRACKING REPORT
 ------------------------------------------------------- */
 
-function downloadTrackingReceipt({
+async function downloadTrackingReceipt({
   trackingNumber,
   courierName,
   status,
   events,
 }) {
+  // Loaded on demand only: most visitors never download a PDF, so
+  // jspdf stays out of the homepage bundle. Generation is unchanged.
+  const { jsPDF } = await import("jspdf");
   const pdf = new jsPDF({
     orientation: "portrait",
     unit: "mm",
@@ -566,11 +568,11 @@ export default function Home({ latestGuides, browseByCourier, popularGuides, sta
      PDF DOWNLOAD
   ----------------------------------------------------- */
 
-  const handleDownloadReceipt = () => {
+  const handleDownloadReceipt = async () => {
     if (!trackingResult) return;
 
     try {
-      downloadTrackingReceipt({
+      await downloadTrackingReceipt({
         trackingNumber: trackingNumber.trim(),
         courierName: displayedCourier,
         status: displayedStatus,

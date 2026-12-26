@@ -3,6 +3,7 @@ import styles from "./guides.module.css";
 import { mergePillarCategories, pillarPath } from "@/lib/pillar-categories";
 import { articlePath } from "@/lib/article-url";
 import { formatArticleDate } from "@/components/ArticleView";
+import { optimisedImageUrl } from "@/lib/image-url";
 
 /**
  * Courier Category Pillars + General Courier Guides sections,
@@ -48,10 +49,13 @@ export default function GuidesPillarSections({ pillars, generalGuides }) {
                 {imageUrl ? (
                   <span className={styles.pillarCardImageWrap}>
                     <img
-                      src={imageUrl}
+                      src={optimisedImageUrl(imageUrl, 640)}
                       alt={pillar.mainImage.alt || category.title}
                       className={styles.pillarCardImage}
                       loading="lazy"
+                      decoding="async"
+                      width={640}
+                      height={400}
                     />
                   </span>
                 ) : (
@@ -160,7 +164,7 @@ export default function GuidesPillarSections({ pillars, generalGuides }) {
                   {imageUrl ? (
                     <span className={styles.pillarCardImageWrap}>
                       <img
-                        src={imageUrl}
+                        src={optimisedImageUrl(imageUrl, 640)}
                         alt={article.mainImage.alt || article.title}
                         className={styles.pillarCardImage}
                         loading="lazy"

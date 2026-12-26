@@ -1,5 +1,4 @@
 
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
 /* =========================================
@@ -72,8 +71,8 @@
   --color-success: var(--brand-success);
   --color-info: var(--brand-info);
 
-  --font-sans: "Inter", Arial, sans-serif;
-  --font-heading: "Manrope", Arial, sans-serif;
+  --font-sans: var(--font-inter), Arial, sans-serif;
+  --font-heading: var(--font-manrope), Arial, sans-serif;
   --font-mono: monospace;
 }
 
@@ -112,7 +111,7 @@ body {
   background: var(--background);
   color: var(--text-primary);
 
-  font-family: "Inter", Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), Arial, Helvetica, sans-serif;
   font-size: 16px;
   line-height: 1.7;
 
@@ -134,7 +133,7 @@ body {
   h5,
   h6 {
     color: var(--text-primary);
-    font-family: "Manrope", Arial, sans-serif;
+    font-family: var(--font-manrope), Arial, sans-serif;
     font-weight: 800;
     line-height: 1.25;
     letter-spacing: -0.025em;
@@ -381,7 +380,7 @@ hr {
   margin: 0.75rem 0 0;
   color: var(--text-primary);
 
-  font-family: "Manrope", Arial, sans-serif;
+  font-family: var(--font-manrope), Arial, sans-serif;
   font-size: clamp(1.65rem, 3vw, 2.25rem);
   font-weight: 800;
   letter-spacing: -0.035em;

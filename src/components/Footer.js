@@ -130,6 +130,10 @@ export default function Footer() {
               <img
                 src="/TRACK.png"
                 alt="TrackAllInOne"
+                width={66}
+                height={44}
+                loading="lazy"
+                decoding="async"
                 className="h-11 w-auto rounded-md border border-[#E2E8F0] bg-white object-contain p-1"
               />
             </Link>

@@ -3,6 +3,7 @@ import { PortableText } from "next-sanity";
 import styles from "@/app/guides/guides.module.css";
 import ArticleTableOfContents from "@/app/guides/[courier]/[slug]/ArticleTableOfContents";
 import ArticleRating from "@/components/ArticleRating";
+import { optimisedImageUrl } from "@/lib/image-url";
 import ReadingProgress from "@/components/ReadingProgress";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import JsonLd from "@/components/JsonLd";
@@ -97,9 +98,12 @@ const portableTextComponents = {
       return (
         <figure className={styles.articleInlineImage}>
           <img
-            src={imageUrl}
+            src={optimisedImageUrl(imageUrl, 1200)}
             alt={value.alt || "Article image"}
             loading="lazy"
+            decoding="async"
+            width={1200}
+            height={800}
           />
 
           {(value.caption || value.alt) && (
@@ -240,8 +244,13 @@ export default function ArticleView({
         {imageUrl && (
           <figure className={styles.articleFeatured}>
             <img
-              src={imageUrl}
+              src={optimisedImageUrl(imageUrl, 1200)}
               alt={article.mainImage?.alt || article.title}
+              loading="eager"
+              fetchPriority="high"
+              decoding="async"
+              width={1200}
+              height={800}
             />
             {article.mainImage?.caption && (
               <figcaption>{article.mainImage.caption}</figcaption>

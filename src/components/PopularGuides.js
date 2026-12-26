@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { optimisedImageUrl } from "@/lib/image-url";
 import { client } from "@/sanity/lib/client";
 import couriers from "@/data/couriers";
 import Reveal from "@/components/Reveal";
@@ -110,10 +111,13 @@ export default async function PopularGuides() {
               >
                 {article.mainImage?.asset?.url ? (
                   <img
-                    src={article.mainImage.asset.url}
+                    src={optimisedImageUrl(article.mainImage.asset.url, 640)}
                     alt={article.mainImage.alt || `Featured image for ${article.title}`}
                     className={styles.thumbnail}
                     loading="lazy"
+                    decoding="async"
+                    width={640}
+                    height={400}
                   />
                 ) : (
                   <div className={styles.thumbnailPlaceholder}>

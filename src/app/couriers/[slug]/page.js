@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import { optimisedImageUrl } from "@/lib/image-url";
 import { notFound } from "next/navigation";
 import couriers from "@/data/couriers";
 import { client } from "@/sanity/lib/client";
@@ -905,13 +906,16 @@ export default async function CourierPage({ params }) {
                       >
                         {article.mainImage?.asset?.url ? (
                           <img
-                            src={article.mainImage.asset.url}
+                            src={optimisedImageUrl(article.mainImage.asset.url, 640)}
                             alt={
                               article.mainImage.alt ||
                               `Featured image for ${article.title}`
                             }
                             className={styles.thumbnail}
                             loading="lazy"
+                            decoding="async"
+                            width={640}
+                            height={400}
                           />
                         ) : (
                           <div className={styles.thumbnailPlaceholder}>

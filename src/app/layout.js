@@ -1,5 +1,23 @@
 
 import "./globals.css";
+import { Inter, Manrope } from "next/font/google";
+
+// Self-hosted via next/font (subset + display:swap, preloaded):
+// replaces the render-blocking Google Fonts CSS @import and the
+// extra third-party origin. Variables feed globals.css.
+const inter = Inter({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-inter",
+});
+
+const manrope = Manrope({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+  variable: "--font-manrope",
+});
 import { CONTACT_EMAIL } from "@/lib/site-stats";
 
 export const viewport = {
@@ -122,7 +140,7 @@ export default function RootLayout({ children }) {
   };
 
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
       {/*
         AdSense is deliberately DISABLED before approval: there are
         no ad units, no ads.txt and no consent management platform

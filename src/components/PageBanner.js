@@ -28,6 +28,7 @@ export default function PageBanner({
             aria-hidden="true"
             className="absolute inset-0 -z-20 h-full w-full scale-110 object-cover opacity-35 blur-md"
             loading="eager"
+            decoding="async"
           />
           <img
             src={image}
@@ -35,6 +36,8 @@ export default function PageBanner({
             style={{ objectPosition: imagePosition }}
             className="absolute inset-0 -z-20 h-full w-full object-contain drop-shadow-[0_10px_24px_rgba(15,23,42,0.18)]"
             loading="eager"
+            fetchPriority="high"
+            decoding="async"
           />
         </>
       ) : (
@@ -44,6 +47,8 @@ export default function PageBanner({
           style={{ objectPosition: imagePosition }}
           className="absolute inset-0 -z-20 h-full w-full object-cover"
           loading="eager"
+          fetchPriority="high"
+          decoding="async"
         />
       )}
       {/* Soft blurred/light panel over the text side only. */}

@@ -7,12 +7,41 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
 
+// One observer shared by all Reveal instances (the homepage has
+// dozens); each element registers its reveal callback once.
+let sharedObserver = null;
+const revealCallbacks = new Map();
+
+function observeReveal(element, callback) {
+  if (!sharedObserver) {
+    sharedObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const reveal = revealCallbacks.get(entry.target);
+          revealCallbacks.delete(entry.target);
+          sharedObserver.unobserve(entry.target);
+          reveal?.();
+        }
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
+    );
+  }
+  revealCallbacks.set(element, callback);
+  sharedObserver.observe(element);
+  return () => {
+    revealCallbacks.delete(element);
+    sharedObserver?.unobserve(element);
+  };
+}
+
 /**
  * Reveal — scroll-reveal wrapper (homepage only).
  *
  * Wraps children and fades them in with a slight rise the first
- * time they enter the viewport, using a single IntersectionObserver
- * per instance. Once revealed, content stays visible — it is never
+ * time they enter the viewport, using one shared
+ * IntersectionObserver for every instance on the page. Once
+ * revealed, content stays visible — it is never
  * hidden again when scrolled out of view. Because the observer
  * fires on entry in either scroll direction, sections the user has
  * not seen yet animate in whether they scroll down to them or back
@@ -65,20 +94,7 @@ export default function Reveal({
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setVisible(true);
-            observer.disconnect();
-          }
-        }
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
+    return observeReveal(el, () => setVisible(true));
   }, []);
 
   const style =

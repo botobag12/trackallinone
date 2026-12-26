@@ -21,8 +21,8 @@ const TRACKING_COURIER_COUNT_FALLBACK = TRACKING_COURIER_COUNT;
 // IDs are translated through the shared reverse map before lookup
 // (src/lib/tracking/carrier-map.js).
 
-// Keep the homepage statistics fresh: counts are re-fetched
-// at most once a minute (they change as scheduled posts go live).
+// Daily ISR (cost discipline): homepage statistics are re-fetched
+// at most once a day, matching the Sanity fetch cache below.
 export const revalidate = 86400;
 
 const COUNTS_QUERY = `{

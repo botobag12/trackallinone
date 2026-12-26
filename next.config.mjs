@@ -50,6 +50,23 @@ const nextConfig = {
     ];
   },
 
+  // Long-lived caching for static public assets (banners, courier
+  // logos, brand image, favicon). Not immutable: filenames are not
+  // hashed, so a replaced asset must be able to refresh within a day.
+  async headers() {
+    const staticCache = [
+      {
+        key: "Cache-Control",
+        value: "public, max-age=86400, stale-while-revalidate=604800",
+      },
+    ];
+    return [
+      { source: "/images/:path*", headers: staticCache },
+      { source: "/TRACK.png", headers: staticCache },
+      { source: "/favicon.ico", headers: staticCache },
+    ];
+  },
+
   outputFileTracingIncludes: {
     "/api/track": [
       "./node_modules/@sparticuz/chromium/bin/**/*",

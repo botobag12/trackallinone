@@ -14,6 +14,7 @@ import ArticleView from "@/components/ArticleView";
 import ReadingProgress from "@/components/ReadingProgress";
 import { buildPageMetadata, stripTitleSuffix } from "@/lib/metadata";
 import { TRACKING_COURIER_COUNT } from "@/lib/site-stats";
+import { optimisedImageUrl } from "@/lib/image-url";
 
 export const revalidate = 86400;
 
@@ -133,9 +134,12 @@ const richTextComponents = {
       return (
         <figure className={styles.guideRichImage}>
           <img
-            src={imageUrl}
+            src={optimisedImageUrl(imageUrl, 1200)}
             alt={value.alt || "Guide illustration"}
             loading="lazy"
+            decoding="async"
+            width={1200}
+            height={800}
           />
           {value.alt && <figcaption>{value.alt}</figcaption>}
         </figure>
@@ -899,10 +903,13 @@ export default async function CourierGuidePage({ params }) {
                   >
                     {imageUrl ? (
                       <img
-                        src={imageUrl}
+                        src={optimisedImageUrl(imageUrl, 640)}
                         alt={article.mainImage?.alt || article.title}
                         className={styles.thumbnail}
                         loading="lazy"
+                        decoding="async"
+                        width={640}
+                        height={400}
                       />
                     ) : (
                       <div className={styles.thumbnailPlaceholder}>
