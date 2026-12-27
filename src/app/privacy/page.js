@@ -3,7 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import PageBanner from "@/components/PageBanner";
-import { CONTACT_EMAIL, COUNTS_DEFINITION, TRACKING_COURIER_COUNT, TRACKING_OUTCOMES_DEFINITION } from "@/lib/site-stats";
+import { CONTACT_EMAIL, CONTACT_MAILTO, COUNTS_DEFINITION, TRACKING_COURIER_COUNT, TRACKING_OUTCOMES_DEFINITION } from "@/lib/site-stats";
 import { buildPageMetadata } from "@/lib/metadata";
 
 const courierCount = TRACKING_COURIER_COUNT;
@@ -397,7 +397,7 @@ export default function PrivacyPage() {
                 For privacy questions, information requests,
                 or other enquiries about this policy, email{" "}
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={CONTACT_MAILTO}
                   className="font-semibold text-[#1D4ED8] hover:underline"
                 >
                   {CONTACT_EMAIL}

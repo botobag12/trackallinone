@@ -8,6 +8,7 @@ import { countries } from "../src/data/countries.js";
 import { PILLAR_CATEGORIES } from "../src/lib/pillar-categories.js";
 import {
   CONTACT_EMAIL,
+  CONTACT_MAILTO,
   COUNTRY_GUIDE_COUNT,
   DETAILED_COURIER_PROFILE_COUNT,
   PILLAR_CATEGORY_COUNT,
@@ -63,4 +64,36 @@ test("key public count wording uses shared constants", () => {
     );
     assert.match(source, /site-stats/, file);
   }
+});
+
+test("every mailto link carries the [TrackAllInOne] subject tag", () => {
+  assert.equal(
+    CONTACT_MAILTO,
+    "mailto:rahathussain.projects@gmail.com?subject=%5BTrackAllInOne%5D%20Website%20enquiry"
+  );
+
+  // The only mailto: literal in src is the central CONTACT_MAILTO
+  // definition; every page/component links via that constant, so no
+  // bare (untagged) mailto can slip in.
+  const files = sourceFiles(join(root, "src"));
+  for (const path of files) {
+    const source = readFileSync(path, "utf8");
+    if (path.endsWith("src/lib/site-stats.js")) continue;
+    assert.equal(source.includes("mailto:"), false, path);
+  }
+  for (const file of [
+    "src/app/about/page.js",
+    "src/app/contact/page.js",
+    "src/app/privacy/page.js",
+    "src/app/terms/page.js",
+    "src/components/Footer.js",
+  ]) {
+    assert.match(readFileSync(join(root, file), "utf8"), /CONTACT_MAILTO/, file);
+  }
+
+  // Visible address text stays the plain email, and JSON-LD schema
+  // email fields stay plain (no subject) in layout.
+  const layout = readFileSync(join(root, "src/app/layout.js"), "utf8");
+  assert.match(layout, /email: CONTACT_EMAIL,/);
+  assert.equal(layout.includes("CONTACT_MAILTO"), false);
 });

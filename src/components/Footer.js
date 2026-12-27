@@ -1,6 +1,6 @@
 import Link from "next/link";
 import {
-  CONTACT_EMAIL,
+  CONTACT_MAILTO,
   COUNTS_DEFINITION,
   INDEPENDENCE_STATEMENT,
 } from "@/lib/site-stats";
@@ -76,7 +76,7 @@ const contactLinks = [
   },
   {
     label: "Email",
-    href: `mailto:${CONTACT_EMAIL}`,
+    href: CONTACT_MAILTO,
     color: "hover:text-[#D97706]",
     icon: (
       <svg

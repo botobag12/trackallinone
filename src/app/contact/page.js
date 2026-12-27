@@ -3,7 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import PageBanner from "@/components/PageBanner";
-import { CONTACT_EMAIL } from "@/lib/site-stats";
+import { CONTACT_EMAIL, CONTACT_MAILTO } from "@/lib/site-stats";
 import { buildPageMetadata } from "@/lib/metadata";
 
 export const metadata = buildPageMetadata({
@@ -17,7 +17,7 @@ const contactDetails = [
   {
     title: "Email",
     value: CONTACT_EMAIL,
-    href: `mailto:${CONTACT_EMAIL}`,
+    href: CONTACT_MAILTO,
     description: "For website questions, corrections and feedback.",
     color: "bg-[#EFF6FF] text-[#1D4ED8]",
     icon: (
@@ -150,7 +150,7 @@ export default function ContactPage() {
                 For website feedback, courier information
                 corrections, or suggestions, email{" "}
                 <a
-                  href={`mailto:${CONTACT_EMAIL}`}
+                  href={CONTACT_MAILTO}
                   className="font-semibold text-[#1D4ED8] hover:underline"
                 >
                   {CONTACT_EMAIL}
