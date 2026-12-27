@@ -54,7 +54,7 @@ test("privacy and terms describe current functionality honestly", () => {
     assert.match(doc, /CONTACT_EMAIL/);
     assert.doesNotMatch(doc, /approximately/);
   }
-  assert.equal(CONTACT_EMAIL, "trackallinone86@gmail.com");
+  assert.equal(CONTACT_EMAIL, "rahathussain.projects@gmail.com");
   // No false CMP claim: CMP is explicitly not in use yet.
   assert.match(privacy, /no consent management platform \(CMP\) is currently in use/);
   assert.match(privacy, /No Google AdSense script, ad units or advertising cookies are loaded/);

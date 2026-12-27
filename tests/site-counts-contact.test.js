@@ -32,7 +32,7 @@ test("public count constants match their source collections", () => {
 });
 
 test("public contact email is centralised and personal email is absent", () => {
-  assert.equal(CONTACT_EMAIL, "trackallinone86@gmail.com");
+  assert.equal(CONTACT_EMAIL, "rahathussain.projects@gmail.com");
 
   const publicSource = sourceFiles(join(root, "src"))
     .filter((path) => !path.includes("/src/app/api/"))
