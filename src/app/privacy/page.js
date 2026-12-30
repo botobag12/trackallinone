@@ -5,6 +5,9 @@ import Header from "@/components/Header";
 import PageBanner from "@/components/PageBanner";
 import { CONTACT_EMAIL, CONTACT_MAILTO, COUNTS_DEFINITION, TRACKING_COURIER_COUNT, TRACKING_OUTCOMES_DEFINITION } from "@/lib/site-stats";
 import { buildPageMetadata } from "@/lib/metadata";
+import { getGoogleCmpConfig } from "@/lib/google-cmp";
+
+const googleCmpEnabled = getGoogleCmpConfig().enabled;
 
 const courierCount = TRACKING_COURIER_COUNT;
 
@@ -170,10 +173,10 @@ const policySections = [
         retention practices.
       </>,
       <>
-        <strong>Advertising:</strong> No advertising service is
-        currently enabled on TrackAllInOne (see section 10), so no
-        advertising provider currently receives information from
-        this website.
+        <strong>Advertising and consent:</strong>{" "}
+        {googleCmpEnabled
+          ? "Google Privacy & messaging provides the consent message described in section 10. No ad units are displayed until advertising is separately approved and enabled."
+          : "No advertising service is currently enabled on TrackAllInOne (see section 10), so no advertising provider currently receives information from this website."}
       </>,
     ],
     ending:
@@ -182,8 +185,12 @@ const policySections = [
   {
     title: "10. Cookies, Local Storage, and Advertising",
     paragraphs: [
-      "TrackAllInOne does not currently display advertising. No Google AdSense script, ad units or advertising cookies are loaded by this website, and no consent management platform (CMP) is currently in use because there are no advertising cookies to consent to.",
-      "If advertising is introduced in future, this policy will be updated before it is enabled. Where required in the EEA, United Kingdom and Switzerland, personalised advertising would only be enabled with consent obtained through a Google-certified consent management platform integrated with the IAB Transparency and Consent Framework, before advertising cookies are used. Until that is implemented and described here, no such consent is claimed or collected.",
+      googleCmpEnabled
+        ? "TrackAllInOne does not currently display ad units. The Google AdSense tag is loaded on public pages only to deliver Google Privacy & messaging, Google's certified consent management platform (CMP), and to verify the site. For visitors in the EEA, United Kingdom and Switzerland, the CMP asks for consent through the IAB Transparency and Consent Framework before personalised advertising cookies are used. Consent Mode defaults for advertising storage, advertising user data and advertising personalisation are denied in those regions until a choice is made. You can revisit or withdraw consent through Privacy and cookie settings in the footer."
+        : "TrackAllInOne does not currently display advertising. No Google AdSense script, ad units or advertising cookies are loaded by this website, and no consent management platform (CMP) is currently in use because there are no advertising cookies to consent to.",
+      googleCmpEnabled
+        ? "If advertising is later approved and enabled, Google and its advertising partners may process information according to the consent choices made in the CMP and their own privacy policies. Rejecting consent does not prevent use of the tracking service."
+        : "If advertising is introduced in future, this policy will be updated before it is enabled. Where required in the EEA, United Kingdom and Switzerland, personalised advertising would only be enabled with consent obtained through a Google-certified consent management platform integrated with the IAB Transparency and Consent Framework, before advertising cookies are used. Until that is implemented and described here, no such consent is claimed or collected.",
       "Article ratings use your browser's local storage: a randomly generated visitor identifier (trackallinone_visitor_id) and a per-article flag recording that you have rated, so the same browser is not asked to rate twice. If you submit a rating, the rating, any optional comment and that identifier are sent to our database. Comments are feedback for us and are not published automatically. You can clear this storage at any time through your browser settings; clearing it means an article may offer the rating form again.",
       "Restricted admin and studio areas use authentication cookies set by our database/authentication provider (Supabase) and content provider (Sanity) so authorised editors can sign in. These are not used to track public visitors.",
       "Operational tracking analytics are separate from browser cookies. Our internal monitoring of tracking requests does not depend on advertising or analytics cookies, and no third-party web analytics tag is currently loaded for public visitors.",
@@ -252,7 +259,7 @@ export default function PrivacyPage() {
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E2E8F0] pb-6">
               <div>
                 <p className="text-sm text-[#64748B]">
-                  Last updated: December 26, 2026
+                  Last updated: December 30, 2026
                 </p>
                 <p className="mt-1 text-xs text-[#94A3B8]">
                   TrackAllInOne

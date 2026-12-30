@@ -19,6 +19,11 @@ const manrope = Manrope({
   variable: "--font-manrope",
 });
 import { CONTACT_EMAIL } from "@/lib/site-stats";
+import GoogleCmp from "@/components/GoogleCmp";
+import Script from "next/script";
+import { GOOGLE_CMP_REGIONS, getGoogleCmpConfig } from "@/lib/google-cmp";
+
+const googleCmpConfig = getGoogleCmpConfig();
 
 export const viewport = {
   width: "device-width",
@@ -142,21 +147,12 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
       {/*
-        AdSense is deliberately DISABLED before approval: there are
-        no ad units, no ads.txt and no consent management platform
-        (CMP) yet, so the site-wide beforeInteractive adsbygoogle
-        script was removed (2026-12-26). Do not re-add it until ALL
-        of these are true: (1) the AdSense account/site is approved,
-        (2) a Google-certified TCF CMP (e.g. Google Privacy &
-        messaging) is live for EEA/UK/Switzerland with consent
-        before advertising cookies, (3) ads.txt is published with
-        the exact publisher ID from the account, and (4) manual,
-        reserved-height placements are approved away from the
-        tracking bar, courier dropdown, results, error states and
-        PDF/download buttons, excluding admin/studio/404. When
-        re-enabling, load with strategy="afterInteractive" (never
-        beforeInteractive) and only on monetisable templates.
-        Full checklist: docs/adsense-reenable.md
+        Google Privacy & messaging CMP is env-gated and OFF by
+        default. It loads only when NEXT_PUBLIC_GOOGLE_CMP_ENABLED
+        is "true" and a valid NEXT_PUBLIC_ADSENSE_PUBLISHER_ID is
+        configured. No ad units or Auto ads are implemented here;
+        keep Auto ads off in AdSense until site approval and
+        approved manual placements. See docs/google-cmp-setup.md.
       */}
 
       <body>
@@ -167,6 +163,25 @@ export default function RootLayout({ children }) {
           }}
         />
 
+        {googleCmpConfig.enabled ? (
+          <Script id="google-consent-defaults" strategy="beforeInteractive">
+            {`
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              gtag('consent', 'default', {
+                ad_storage: 'denied',
+                ad_user_data: 'denied',
+                ad_personalization: 'denied',
+                analytics_storage: 'denied',
+                region: ${JSON.stringify(GOOGLE_CMP_REGIONS)},
+                wait_for_update: 500
+              });
+              gtag('set', 'ads_data_redaction', true);
+              gtag('set', 'url_passthrough', false);
+            `}
+          </Script>
+        ) : null}
+        <GoogleCmp />
         {children}
       </body>
     </html>

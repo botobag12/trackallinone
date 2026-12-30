@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ConsentSettingsButton from "@/components/ConsentSettingsButton";
 import {
   CONTACT_MAILTO,
   COUNTS_DEFINITION,
@@ -250,6 +251,8 @@ export default function Footer() {
               >
                 Privacy Policy
               </Link>
+
+              <ConsentSettingsButton />
 
               <Link
                 href="/terms"

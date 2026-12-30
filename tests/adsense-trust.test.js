@@ -32,23 +32,53 @@ test("count definitions are consistent and distinct", () => {
   assert.match(INDEPENDENCE_STATEMENT, /trademarks belong to their respective owners/);
 });
 
-test("no AdSense script or ad placeholder is loaded pre-approval", () => {
+test("Google CMP tag is env-gated and no ad units exist pre-approval", async () => {
   const source = sourceFiles(join(root, "src"))
     .map((path) => readFileSync(path, "utf8"))
     .join("\n");
-  assert.equal(source.includes("pagead2.googlesyndication.com"), false);
-  assert.equal(source.includes("adsbygoogle"), true); // documented as removed in layout comment only
   assert.equal(/<ins[^>]*adsbygoogle/.test(source), false);
+  assert.doesNotMatch(source, /ca-pub-\d{16}/);
   const layout = read("src/app/layout.js");
-  assert.match(layout, /AdSense is deliberately DISABLED before approval/);
-  assert.match(layout, /docs\/adsense-reenable\.md/);
+  assert.match(layout, /Google Privacy & messaging CMP is env-gated/);
+  assert.match(layout, /docs\/google-cmp-setup\.md/);
+  const cmp = read("src/components/GoogleCmp.js");
+  assert.match(layout, /ad_storage: 'denied'/);
+  assert.match(layout, /ad_user_data: 'denied'/);
+  assert.match(layout, /ad_personalization: 'denied'/);
+  assert.match(cmp, /strategy="afterInteractive"/);
+  const { getGoogleCmpConfig, isCmpExcludedPath } = await import(
+    "../src/lib/google-cmp.js"
+  );
+  assert.equal(getGoogleCmpConfig({}).enabled, false);
+  assert.equal(
+    getGoogleCmpConfig({
+      NEXT_PUBLIC_GOOGLE_CMP_ENABLED: "true",
+      NEXT_PUBLIC_ADSENSE_PUBLISHER_ID: "pub-123",
+    }).enabled,
+    false,
+  );
+  assert.deepEqual(
+    getGoogleCmpConfig({
+      NEXT_PUBLIC_GOOGLE_CMP_ENABLED: "true",
+      NEXT_PUBLIC_ADSENSE_PUBLISHER_ID: "ca-pub-1234567890123456",
+    }),
+    {
+      enabled: true,
+      publisherId: "pub-1234567890123456",
+      clientId: "ca-pub-1234567890123456",
+    },
+  );
+  assert.equal(isCmpExcludedPath("/admin"), true);
+  assert.equal(isCmpExcludedPath("/studio"), true);
+  assert.equal(isCmpExcludedPath("/privacy"), false);
 });
 
 test("privacy and terms describe current functionality honestly", () => {
   const privacy = read("src/app/privacy/page.js");
   const terms = read("src/app/terms/page.js");
+  assert.match(privacy, /December 30, 2026/);
+  assert.match(terms, /December 26, 2026/);
   for (const doc of [privacy, terms]) {
-    assert.match(doc, /December 26, 2026/);
     assert.match(doc, /COUNTS_DEFINITION/);
     assert.match(doc, /TRACKING_OUTCOMES_DEFINITION/);
     assert.match(doc, /CONTACT_EMAIL/);
